@@ -1,5 +1,6 @@
-"""scoreboard.json + evidence.json + page.html -> index.html (one self-contained page; host it anywhere)."""
-import html, json, math, os, subprocess
+"""scoreboard.json + evidence.json + page.html -> index.html, which needs only the img/ folder next to it.
+With --lit FILE it also writes what render_art.py needs to redraw the pictures."""
+import html, json, os, subprocess, sys
 from linters import BIN, HERE
 D = json.load(open("scoreboard.json")); EV = json.load(open("evidence.json"))
 TOOLS = ["pgfence", "MigrationPilot", "Squawk", "Eugene"]
@@ -38,14 +39,6 @@ TABLE = {"t": "the table", "r": "the referenced table", "p_def": "the default pa
 TAGS = {"all": lambda s: True, "reads": lambda s: EV[s]["lock"] == "AccessExclusiveLock", "rewrite": lambda s: EV[s]["work"] == "rewrite", "depends": lambda s: s in D["depends"], "caught": lambda s: not bad(s)}
 TABNAME = {"all": "All", "reads": "Block reads too", "rewrite": "Rewrite the table", "depends": "Depend on your data", "caught": "Spotted by all four"}
 
-# An elephant is a dangerous change. Its size is how long Postgres held the lock (log scale); its colour says whether a tool spotted it.
-size = lambda s: .5 + .5 * math.log(EV[s]["ms"] / 34) / math.log(max(e["ms"] for e in EV.values()) / 34)
-ELE = '<svg viewBox="50 48 296 230" aria-hidden="true"><ellipse cx="196" cy="270" rx="128" ry="7" fill="#431833"/><use href="#leg" class="f a"/><use href="#leg" class="f b"/><use href="#body"/><use href="#leg" class="n c"/><use href="#leg" class="n d"/><use href="#ear"/></svg>'
-FIRST = "Eugene"; groups = [[] for _ in range(4)]   # four groups of seven with nearly equal total size, so every row fills the width at the same scale
-for s in sorted(danger, key=lambda s: -size(s)): min((g for g in groups if len(g) < n / 4), key=lambda g: sum(map(size, g))).append(s)
-walk = lambda g, k: [g[(i * 3 + k) % len(g)] for i in range(len(g))]   # mixes big and small along the row
-def elephant(s):
-    i = order.index(s); return (f'<button class="e {T[s][FIRST]}" data-c="{i}" style="--s:{size(s):.3f}" aria-label="{E(NAMES[s][0])}, blocked for {ms(EV[s]["ms"])}">{ELE}</button>')
 def quote(s, t):
     warned, said = EV[s]["said"][t]; v = T[s][t]; text = " ".join(E(x) for x in said)
     if v == "partly": text = (text or "No findings on this one.") + " It does catch some variants of this change."
@@ -54,25 +47,33 @@ def quote(s, t):
 def panel(s):
     e = EV[s]; when = f'<p>Only if {E(e["when"])}.</p>' if e["when"] else ""
     did = f'Postgres {"rewrote" if e["work"] == "rewrite" else "read every row of"} {TABLE[e["table"]]} under {e["lock"]}. {WAIT[e["lock"]]}' + (f' When the condition doesn\'t apply, it takes {ms(e["fast_ms"])}.' if e["fast_ms"] is not None else "")
-    return (f'<div class="pic cream" style="--s:{size(s):.3f}"><p><b>{ms(e["ms"])}</b>blocked, on a million rows</p>{ELE}</div><div class="txt"><h3>{E(NAMES[s][0])}</h3>{when}<code>{E(e["sql"])}</code><p>{did}</p><dl>{"".join(quote(s, t) for t in TOOLS)}</dl></div>')
+    return (f'<div class="pic {"re" if e["work"] == "rewrite" else "sc"}"><p><b>{ms(e["ms"])}</b>blocked, on a million rows</p></div><div class="txt"><h3>{E(NAMES[s][0])}</h3>{when}<code>{E(e["sql"])}</code><p>{did}</p><dl>{"".join(quote(s, t) for t in TOOLS)}</dl></div>')
 def row(i, s):
     e = EV[s]; when = f'<small>if {E(e["when"])}</small>' if e["when"] else ""
-    marks = "".join(f'<span class="k {T[s][t]}"><span class="vh">{t} {WORD[T[s][t]]}. </span><svg viewBox="50 48 296 230" aria-hidden="true"><use href="#mini"/></svg></span>' for t in TOOLS)
-    return f'<li data-i="{i}" data-ms="{e["ms"]}" data-tags="{" ".join(k for k, f in TAGS.items() if f(s))}"><button aria-expanded="false"><span class="nm" data-ms="{ms(e["ms"])}">{E(NAMES[s][0])}{when}</span><span class="ms">{ms(e["ms"])}</span>{marks}</button></li>'
+    marks = "".join(f'<span class="k {T[s][t]}"><span class="vh">{t} {WORD[T[s][t]]}. </span></span>' for t in TOOLS)
+    tags = [k for k, f in TAGS.items() if f(s)] + [f"no{k}" for k, t in enumerate(TOOLS) if T[s][t] != "yes"]
+    return f'<li data-i="{i}" data-ms="{e["ms"]}" data-tags="{" ".join(tags)}"><button aria-expanded="false"><span class="nm" data-ms="{ms(e["ms"])}">{E(NAMES[s][0])}{when}</span><span class="ms">{ms(e["ms"])}</span>{marks}</button></li>'
 def twin(s):
     e = EV[s]; y = [t for t in told if tw[s][t] == "yes"]; p = [t for t in told if tw[s][t] == "partly"]
-    who = " and ".join(y) or "no tool"; also = f"<i>{listed(p)} sometimes</i>" if p else ""
-    return f'<li class="{"got" if y else ""}"><div>{E(NAMES[s][0])}<small>slow if {E(e["when"])}</small></div><span>{ms(e["ms"])}</span><div><b>{who}</b>{also}</div></li>'
+    return f'<li><div>{E(NAMES[s][0])}<small>slow if {E(e["when"])}</small></div><span>{ms(e["ms"])}</span><b class="{"got" if y else ""}">{" and ".join(y) or "no tool"}{f"<small>{listed(p)} sometimes</small>" if p else ""}</b></li>'
 fa = [(t, D["false_alarms"][t]) for t in TOOLS]; fast_sql = EV["alter column type"]
+def linter(k, t):   # one tall card per tool; its picture is a tray with a lit tile for every change it spotted
+    part = sum(T[s][t] == "partly" for s in danger); no = n - seen[t] - part; f = len(D["false_alarms"][t])
+    text = (f"It missed {no}" + (f" and spotted {part} only sometimes" if part else "") + "." if no else "It missed none.") + (f" It also warned about {f} harmless change{'s' * (f > 1)}." if f else " It never warned about a harmless change.")
+    go = f"See what {t} missed" if no else "See all the changes"
+    return (f'<li><button data-go="{f"no{k}" if no else "all"}"><span class="shot"><img src="img/tray-{t.lower()}.webp" width="760" height="940" loading="lazy" alt="A tray of {n} tiles, {seen[t]} of them lit"></span><span class="nmr"><span>{t}</span><span>{seen[t]} of {n}</span></span><span class="tx">{text}</span><span class="go">{go}</span></button></li>')
 STEP = "add column identity"; se = EV[STEP]; assert se["work"] == "rewrite" and se["lock"] == "AccessExclusiveLock"   # the change followed in "How it works"
+assert [T[STEP][t] for t in TOOLS] == ["yes", "no", "yes", "no"]   # img/ask.webp shows exactly this
 assert fast_sql["sql"].endswith("varchar(100);") and max(EV[s]["fast_ms"] for s in tw) < 1 and told["pgfence"].count("partly") == 2
-fill = dict(judged=f"{D['judged']:,}", n=n, g=len(gaps), m=len(tw), et=told["Eugene"].count("yes"), nv=len(D["never"]), ele=ELE,
-    looks="".join(f'<button data-t="{k}" aria-pressed="{str(t == FIRST).lower()}">{t}<b>{seen[t]}</b></button>' for k, t in enumerate(TOOLS)), herd="".join(f"<div>{''.join(map(elephant, walk(g, k)))}</div>" for k, g in enumerate(groups)), say=f"{FIRST} spotted {seen[FIRST]} of {n}.",
+rw = sum(EV[s]["work"] == "rewrite" for s in danger)
+fill = dict(judged=f"{D['judged']:,}", n=n, g=len(gaps), m=len(tw), et=told["Eugene"].count("yes"), nv=len(D["never"]), rw=rw, sc=n - rw, reads=sum(map(TAGS["reads"], danger)), top=ms(max(EV[s]["ms"] for s in danger)),
+    linters="".join(linter(k, t) for k, t in enumerate(TOOLS)),
     tabs="".join(f'<button data-f="{k}" aria-pressed="{str(k == "all").lower()}">{TABNAME[k]} <span>{sum(map(f, danger))}</span></button>' for k, f in TAGS.items()), names="".join(f"<span><i>{t}</i></span>" for t in TOOLS),
     rows="".join(row(i, s) for i, s in enumerate(order)), fast=ms(fast_sql["fast_ms"]), slow=ms(fast_sql["ms"]), twins="".join(twin(s) for s in sorted(tw, key=lambda s: ("yes" not in tw[s].values(), -EV[s]["ms"]))),
-    ssql=E(se["sql"].replace("alter table t ", "alter table t\n  ").replace(" generated always ", "\n  generated always\n  ")), sms=ms(se["ms"]), sreply="".join(f'<li class="{T[STEP][t]}">{t}<b>{WORD[T[STEP][t]]}</b></li>' for t in TOOLS), smiss=listed([t for t in TOOLS if T[STEP][t] == "no"]),
+    ssql=E(se["sql"]), sms=ms(se["ms"]), shit=listed([t for t in TOOLS if T[STEP][t] == "yes"]), smiss=listed([t for t in TOOLS if T[STEP][t] == "no"]),
     fa="".join(f"<dt>{t}</dt><dd><b>{len(x)}</b> {listed([low(s) for s in x]) if x else 'none'}</dd>" for t, x in fa), vers=", ".join(f'<a href="https://github.com/{REPO[t]}">{t}</a> {VER[t]}' for t in TOOLS),
-    data=json.dumps(dict(tools=TOOLS, seen=[seen[t] for t in TOOLS], c=[dict(n=NAMES[s][0], ms=ms(EV[s]["ms"]), v=[T[s][t] for t in TOOLS], p=panel(s)) for s in order])).replace("<", "\\u003c"))
+    data=json.dumps(dict(tools=TOOLS, p=[panel(s) for s in order])).replace("<", "\\u003c"))
+if "--lit" in sys.argv: json.dump({t: [T[s][t] for s in order] for t in TOOLS}, open(sys.argv[sys.argv.index("--lit") + 1], "w"))
 page = open("page.html").read()
 for k, v in fill.items(): page = page.replace(f"@@{k}@@", str(v))
 assert "@@" not in page; open("index.html", "w").write(page); print("index.html", len(page), seen, {t: v.count("yes") for t, v in told.items()})

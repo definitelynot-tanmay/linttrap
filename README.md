@@ -4,7 +4,7 @@ Migration linters read a schema change and warn you if it could block your app. 
 
 It makes up random migrations and random databases, watches what Postgres does, asks four linters for their opinion, and shrinks every disagreement to the smallest example that still shows it.
 
-![The scoreboard page: a sunset poster with a herd of 28 elephants, one per dangerous change, gold where the chosen linter spotted it and dark where it missed it](docs/scoreboard.png)
+![The scoreboard page: a pale screen with a huge headline, "Three of four linters miss locks on your tables", and soft glass shapes drifting over it](docs/scoreboard.png)
 
 **18 of the 28 kinds of dangerous change it found got past at least one linter.** The full table is in `index.html`, with what each tool actually said.
 
@@ -20,7 +20,7 @@ MIT licensed. The four linters are separate projects with their own licences and
 | Never-slow kinds warned about anyway | 0/19 | 2/19 | 2/19 | 1/19 |
 | Twins told apart, with database access | 0/14 (2 partly) | 0/14 | no such mode | 8/14 |
 
-Details: `index.html` (page, built from `page.html` by `build_page.py`), `scoreboard_out.txt`, `scoreboard.json`. Which rules count as a blocking warning is listed in `linters.py`.
+Details: `index.html` (page, built from `page.html` by `build_page.py`; pictures in `img/`, drawn in Blender by `render_art.py`), `scoreboard_out.txt`, `scoreboard.json`. Which rules count as a blocking warning is listed in `linters.py`.
 Not tested: pgfence's Docker trace mode and MigrationPilot's simulate mode. Two-danger statements are left out of the scoring.
 
 ## Run it
@@ -35,6 +35,8 @@ bash run.sh fuzz.py --seed 1 --contexts 32                      # looks for new 
 ```
 
 `run.sh` starts a temporary Postgres server and deletes it afterwards, so it never touches your own databases. pgfence sends anonymous usage data by default; these scripts turn that off.
+
+The pictures show the results, so redraw the trays if the scores change: `build_page.py --lit lit.json`, then `render_art.py lit.json out/` in a Python 3.11 with `bpy==4.5.18`, and save them as WebP in `img/`.
 
 ## The generator
 1. `space.py` draws a random migration and, independently, random existing schemas. Any two schemas under one migration are "twins": same SQL, different database.
