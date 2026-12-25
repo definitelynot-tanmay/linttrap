@@ -4,7 +4,7 @@ Migration linters read a schema change and warn you if it could block your app. 
 
 It makes up random migrations and random databases, watches what Postgres does, asks four linters for their opinion, and shrinks every disagreement to the smallest example that still shows it.
 
-![The scoreboard: a row of 28 tiles for each linter, green where it warned about a dangerous change, amber and dropped out of line where it missed it](docs/scoreboard.png)
+![The scoreboard page: a sunset poster with a herd of 28 elephants, one per dangerous change, gold where the chosen linter spotted it and dark where it missed it](docs/scoreboard.png)
 
 **18 of the 28 kinds of dangerous change it found got past at least one linter.** The full table is in `index.html`, with what each tool actually said.
 
