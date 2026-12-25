@@ -10,6 +10,8 @@ It makes up random migrations and random databases, watches what Postgres does, 
 
 Made by [Tanmay Rai](https://github.com/TanmayRai001), with help from Claude Code.
 
+MIT licensed. The four linters are separate projects with their own licences and are not included here.
+
 ## Scoreboard (PostgreSQL 16, seed 1; seed 2 gave the same scores)
 | | pgfence 0.10.0 | MigrationPilot 1.6.4 | Squawk 2.77.0 | Eugene 0.8.5 |
 |---|---|---|---|---|
