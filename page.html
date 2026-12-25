@@ -1,77 +1,141 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>LintTrap scoreboard</title>
-<meta name="claude:search" content="Scoreboard comparing four PostgreSQL migration linters (pgfence, MigrationPilot, Squawk, Eugene) with what a real database does. One dark table lists 28 risky schema changes, how long each blocked a million-row table, and which tools missed it; open a row to read what each tool said, or sort by time. Below it, a same-SQL test and the method. Also: migration linter benchmark, leaderboard.">
-<meta name="viewport" content="width=device-width"><meta name="theme-color" content="#151617">
+<meta name="claude:search" content="Scoreboard comparing four PostgreSQL migration linters (pgfence, MigrationPilot, Squawk, Eugene) with what a real database does. A walnut brown page where each tool has a row of 28 tiles: sage green when it warned, amber and dropped out of line when it missed. Below: a table to filter, search and sort, a same-SQL test, and the method. Also: migration linter benchmark, leaderboard.">
+<meta name="viewport" content="width=device-width"><meta name="theme-color" content="#5A3E2B">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Red+Hat+Mono&display=swap">
 <style>
-/* Two inks. Blue is what Postgres did, red is what a tool missed. Everything else is grey. */
-:root{color-scheme:dark;--bg:#151617;--up:#1d1e20;--line:#2e3033;--ink:#ebeae6;--mid:#a3a4a3;--blue:#7ea6cb;--red:#e0502f}
+/* Three colours, one job each. Walnut: the ground. Sage: the tool warned. Amber: the tool missed it. */
+:root{color-scheme:dark;--walnut:#5A3E2B;--sage:#87A96B;--amber:#D5851F;--deep:#281B12;--up:#35251a;--line:#4b3626;--ink:#f3eee7;--mid:#c9b9a9;--dark:#1b110a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/24px "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-main,footer{max-width:1200px;margin-inline:auto;padding-inline:max(16px,4vw)}
-code{font:13px/20px "Red Hat Mono",Menlo,Consolas,monospace;overflow-wrap:anywhere}
-h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08;font-weight:600;letter-spacing:-.02em;margin:0;text-wrap:pretty}
-h2{font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance}
-p{margin:0 0 12px;max-width:66ch}a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--mid)}a:hover{text-decoration-color:currentColor}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.mid{color:var(--mid)}.vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-.name{padding-block:24px;font-weight:600;display:flex;justify-content:space-between;gap:16px}.by{font-weight:400;color:var(--mid)}.by a{color:var(--ink)}
-.top{display:grid;grid-template-columns:7fr 5fr;gap:24px 48px;align-items:end;padding-block:40px 48px}.top p:last-child{margin:0}
-.bar{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;font-size:14px}
-.sort{display:flex;gap:16px;align-items:center}.sort button{min-height:44px;color:var(--mid)}.sort button:hover{color:var(--ink)}.sort [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/24px "Instrument Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin-inline:auto;padding-inline:max(16px,3vw)}
+code,pre{font:14px/22px "Red Hat Mono",Menlo,Consolas,monospace}code{overflow-wrap:anywhere}pre{margin:0;overflow-x:auto}
+h1,h2,.num,.lane b{font-stretch:82%;font-weight:600;letter-spacing:-.015em}
+h1{font-size:clamp(36px,5vw,64px);line-height:1;margin:0;text-wrap:pretty}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.05;margin:0;text-wrap:balance}
+h3{font-size:18px;line-height:24px;font-weight:600;margin:0}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:left}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.hero{background:var(--walnut)}
+nav{display:flex;align-items:center;gap:32px;min-height:72px}nav a{text-decoration:none;padding-block:10px}nav a:hover{text-decoration:underline}nav a:last-child{margin-left:auto}
+.logo{display:flex;gap:10px;align-items:center;font-weight:600;font-size:20px;margin-right:16px}.logo:hover{text-decoration:none!important}
+.top{display:grid;grid-template-columns:8fr 5fr;gap:24px 56px;align-items:end;padding-block:40px 48px}
+.lane{display:grid;grid-template-columns:150px 112px 1fr;align-items:start;padding-block:12px 0;height:84px}
+.lane h3{line-height:44px}.lane p{line-height:44px;color:var(--mid);white-space:nowrap}.lane b{font-size:40px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(28,1fr);gap:4px}
+.tiles i{height:44px;background:var(--sage);cursor:pointer}.tiles .no{background:var(--amber);transform:translateY(20px)}
+.tiles .partly{background:linear-gradient(var(--sage) 50%,var(--amber) 0);transform:translateY(10px)}
+.tiles .on{box-shadow:0 0 0 3px var(--ink)}
+.say{padding-block:20px 28px;min-height:72px;max-width:none}
+@media(prefers-reduced-motion:no-preference){.tiles .no{animation:drop .5s cubic-bezier(.5,0,.8,.6) both;animation-delay:calc(.25s + var(--n,0)*18ms)}@keyframes drop{from{transform:none;background:var(--sage)}}}
+
+.results{padding-block:88px 96px}.head{display:grid;grid-template-columns:7fr 5fr;gap:16px 64px;align-items:end}
+.tools{display:flex;gap:16px;margin-top:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:0 32px;margin-top:40px}.tabs button{min-height:44px;color:var(--mid);border-bottom:2px solid transparent}.tabs button:hover{color:var(--ink)}.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}.tabs span{color:var(--mid);font-size:14px}
+.tools input,.tools select{height:44px;background:var(--up);border:1px solid #8b7361;border-radius:4px;padding-inline:12px;flex:1}.tools input::placeholder{color:var(--mid);opacity:1}
 table{border-collapse:collapse;width:100%;table-layout:fixed}
-.main .c1{width:36%}.main .ct{width:24%}
-thead th{position:sticky;top:0;z-index:1;background:var(--bg);font-size:14px;line-height:20px;font-weight:500;text-align:left;vertical-align:bottom;padding:12px 8px 12px 0;box-shadow:inset 0 -1px var(--mid)}
-thead b{display:block;font-size:28px;line-height:32px;font-weight:600;letter-spacing:-.02em}
-thead th:has(b){padding-left:8px}tbody{border-bottom:1px solid var(--line)}tbody th{font-weight:400;text-align:left;padding:0}td{padding:8px 8px 8px 0;vertical-align:middle}
-.row button{display:block;width:100%;padding:8px 16px 8px 0;line-height:20px}.row button span{display:block;font-size:14px;color:var(--mid)}.row .ms{display:none}
-.row:hover button>b,.open .row button>b{text-decoration:underline;text-decoration-color:var(--mid);text-underline-offset:3px}.row b{font-weight:500}
-.t{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;font-size:14px;color:var(--blue)}.t i{display:block;height:12px;background:var(--blue);min-width:1px}
-.m{padding:3px 3px 3px 0}.m span{display:block;height:36px;line-height:36px;padding-left:8px;font-size:14px}
-.no span{background:var(--red);color:#170501;font-weight:600}.partly span{box-shadow:inset 0 0 0 2px var(--red);color:var(--ink)}.yes span{color:#8a8d90}
-.more td{padding:4px 0 24px}.more[hidden]{display:none}
-.ev{display:grid;grid-template-columns:4fr 8fr;gap:16px 32px;background:var(--up);padding:20px}.ev p{font-size:14px;line-height:20px;margin:12px 0 0}.ev>div>code{color:var(--ink)}
-dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:12px 16px;font-size:14px;line-height:20px}dt{font-weight:500}dd{margin:0;color:var(--mid)}dt.x{color:#f07a5c}
-section{padding-top:96px}.side{display:grid;grid-template-columns:4fr 8fr;gap:16px 48px}
-.twin .c1{width:46%}.twin td,.twin tbody th{padding-block:10px;font-size:15px;line-height:20px}.twin tbody th span{display:block;color:var(--mid);font-size:14px}.twin .m{padding-block:3px}.twin .q{color:var(--blue)}.twin .yes span{background:var(--ink);color:var(--bg);font-weight:600}.twin .no span{background:none;color:#8a8d90;font-weight:400}.twin .partly span{box-shadow:inset 0 0 0 1px var(--mid)}
-.notes p{margin-bottom:16px}.notes p:last-child{margin:0}
-footer{padding-block:96px 48px;font-size:14px;color:var(--mid)}
-@media(max-width:860px){.top,.side{grid-template-columns:1fr;gap:16px}.top{padding-block:16px 32px}section{padding-top:64px}.ev{grid-template-columns:1fr}
- .main .ct,.main .tc{display:none}.main .c1{width:auto}.main .cm{width:102px}.main thead th{font-size:13px;padding-right:0}.row .ms{display:block;color:var(--blue)!important}}
-@media(max-width:600px){.main .cm{width:42px}.main .m span{padding:0;font-size:0}.main .yes span::before{content:'';display:block;width:6px;height:6px;margin:15px 0 0 8px;background:#5c5f62}.main thead th:nth-child(n+3) small{writing-mode:vertical-rl;transform:rotate(180deg);height:104px}
- thead b{font-size:20px;line-height:24px}.ev{padding:16px;margin-inline:0}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}
- .twin .c1{width:auto}.twin col{width:56px}.twin .tm{width:44px}.twin .m span{padding:0;text-align:center;font-size:13px}.twin .q{white-space:nowrap;font-size:13px}.twin thead small{font-size:13px}.twin thead th:nth-child(n+4) small{writing-mode:vertical-rl;transform:rotate(180deg);height:104px}.twin .m span{height:36px}}
-small{font-size:inherit;display:block}
-</style></head><body><main>
-<div class="name"><span>LintTrap</span><span class="by">by <a href="https://github.com/TanmayRai001">Tanmay Rai</a></span></div>
+.main{margin-top:16px}.main .c1{width:31%}.main .cl{width:13%}.main .ct{width:18%}
+thead th{font-size:14px;line-height:20px;font-weight:500;text-align:left;vertical-align:bottom;padding:12px 12px 12px 0}
+.main thead th{position:sticky;top:0;z-index:1;background:var(--deep);box-shadow:inset 0 -1px var(--mid)}
+.main thead b{display:none}thead small{font-size:inherit;display:block}thead th:has(b){padding-left:10px}td:last-child{padding-right:0}
+tbody{border-bottom:1px solid var(--line)}tbody[hidden]{display:none}tbody th{font-weight:400;text-align:left;padding:0}td{padding:8px 12px 8px 0;vertical-align:middle}
+.row button{display:block;width:100%;padding:11px 16px 11px 0;line-height:20px}.row button span{display:block;font-size:14px;color:var(--mid)}.row .ms{display:none}.row b{font-weight:500}
+.row:hover button>b,.open .row button>b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.lc{font-size:14px;line-height:20px;color:var(--mid)}
+.t{display:grid;grid-template-columns:60px 1fr;gap:8px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}.t i{display:block;height:10px;background:var(--ink);min-width:1px}
+.m{padding:3px 3px 3px 0}.m span{display:flow-root;height:38px;line-height:38px;padding-left:10px;font-size:14px}.m span::first-letter{text-transform:uppercase}
+.no span{background:var(--amber);color:var(--dark);font-weight:600}.partly span{box-shadow:inset 0 0 0 2px var(--amber)}.yes span{color:#a3c287}
+.more td{padding:4px 0 20px}.more[hidden]{display:none}
+.ev{display:grid;grid-template-columns:4fr 8fr;gap:16px 40px;background:var(--up);padding:24px}.ev p{font-size:15px;line-height:22px;margin:12px 0 0}
+dl{margin:0;display:grid;grid-template-columns:128px 1fr;gap:12px 16px;font-size:15px;line-height:22px}dt{font-weight:600}dd{margin:0;color:var(--mid)}.ev dt.x{color:#eba04a}
+.none{padding-block:32px;color:var(--mid)}
+
+.same{background:var(--sage);color:var(--dark);padding-block:88px 96px;--mid:#362414}.same :focus-visible{outline-color:var(--dark)}
+.same pre{font-size:clamp(17px,2.3vw,28px);line-height:1.4;margin-top:40px;white-space:pre-wrap}
+.race{margin-top:28px;display:grid;gap:20px}.race div{display:grid;grid-template-columns:repeat(2,auto);justify-content:space-between;align-items:baseline;gap:4px 24px}.race .num{font-size:clamp(28px,3.4vw,44px);line-height:1}.race i{grid-column:1/-1;height:44px;background:var(--dark);min-width:2px}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:16px 64px;margin-block:40px 48px}
+.twin .c1{width:46%}.twin thead th{border-bottom:1px solid var(--dark)}.twin tbody{border-color:#6f8f55}.twin td,.twin tbody th{padding-block:10px;line-height:20px}.twin tbody th span{display:block;font-size:14px;color:var(--mid)}
+.twin thead b{display:block;font-size:28px;line-height:32px;font-stretch:82%;font-weight:600}.twin .m{padding-block:4px}.twin td.m span,.twin .no span{background:none;color:var(--mid);font-weight:400;box-shadow:none}.twin td.yes span{background:var(--dark);color:var(--ink);font-weight:600}.twin td.partly span{box-shadow:inset 0 0 0 1px var(--dark)}.twin .q{font-variant-numeric:tabular-nums}
+
+.how{background:var(--walnut);padding-block:88px 96px}
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto 1fr;gap:0 32px}
+.steps>li{display:grid;grid-template-rows:subgrid;grid-row:span 3;border-top:2px solid var(--ink);padding-top:16px;gap:8px}.steps p{color:var(--ink)}
+.art{background:var(--deep);padding:20px;margin-top:16px;font-size:15px;line-height:22px}.art ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.art li{display:flex;justify-content:space-between;gap:12px}.art li b{font-weight:600}.art .yes b{color:#a3c287}.art .no b{background:var(--amber);color:var(--dark);padding-inline:8px}.art pre{font-size:13px;white-space:pre-wrap}.art .num{display:block;font-size:40px;line-height:44px}
+
+.notes{padding-block:88px;display:grid;grid-template-columns:1fr 1fr;gap:56px 64px}.notes h2{font-size:28px;margin-bottom:16px}.notes p+p{margin-top:12px}.notes p{color:var(--mid)}.notes dl{margin-top:16px;font-size:16px}.notes dd b{color:var(--ink);margin-right:6px}
+.notes pre{background:var(--up);padding:20px;margin-top:16px}
+footer{background:var(--walnut);padding-block:32px;line-height:28px}footer .w{display:flex;flex-wrap:wrap;gap:8px 48px;justify-content:space-between}
+
+@media(max-width:900px){.top,.head,.both,.notes{grid-template-columns:1fr;gap:16px}.notes{gap:48px}.top{padding-block:24px 32px}.results,.same,.how{padding-block:64px}.notes{padding-block:64px}
+ .lane{grid-template-columns:1fr auto;height:auto;padding-bottom:22px}.lane h3,.lane p{line-height:36px}.lane b{font-size:28px}.tiles{grid-column:1/-1;gap:2px}.tiles i{height:32px}.tiles .no{transform:translateY(12px)}.tiles .partly{transform:translateY(6px)}
+ .steps{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:40px 32px}.ev{grid-template-columns:1fr}
+ .main .cl,.main .lc,.main .ct,.main .tc{display:none}.main .c1{width:auto}.main .cm{width:104px}.twin .c1{width:auto}.twin col{width:76px}.twin .tm:last-child{width:106px}.twin tbody th{padding-right:12px}.main thead th{font-size:13px;padding-right:0}.row .ms{display:block;color:var(--ink)!important}}
+@media(max-width:600px){nav{gap:20px;min-height:64px}nav a:not(.logo):not(:last-child){display:none}.tabs{gap:0 20px}
+ .main .cm{width:42px}.main .m span{padding:0;font-size:0}.main .yes span::before{content:'';display:block;width:8px;height:8px;margin:15px 0 0 8px;background:var(--sage)}.main thead th:nth-child(n+4) small,.twin thead th:nth-child(n+4) small{writing-mode:vertical-rl;transform:rotate(180deg);height:104px}
+ .ev{padding:16px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}.steps{grid-template-columns:1fr}
+ .twin col{width:62px}.twin .tm,.twin .tm:last-child{width:44px}.twin col:nth-child(2),.twin tr>:nth-child(2){display:none}.twin .m span{padding:0;text-align:center;font-size:13px}.twin .q{white-space:nowrap;font-size:13px;padding-right:4px}.twin thead th{font-size:13px;padding-right:4px}.main thead th:has(b){padding-left:0}.twin thead b{font-size:20px}}
+</style></head><body>
+<header class="hero"><div class="w">
+<nav aria-label="Main"><a class="logo" href="#top" id="top"><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path fill="#87A96B" d="M0 0h8v16H0zM22 0h8v16h-8z"/><path fill="#D5851F" d="M11 8h8v16h-8z"/></svg>LintTrap</a><a href="#results">Results</a><a href="#same">Same SQL test</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="https://github.com/TanmayRai001/linttrap">GitHub</a></nav>
 <div class="top"><h1>Three of four Postgres migration linters miss changes that lock your table</h1>
-<div><p>A migration linter reads a schema change and warns you if it could block your app. LintTrap generated @@judged@@ cases, ran them on a real PostgreSQL 16 server, and compared what happened with what each tool said.</p>
-<p>It found @@n@@ kinds of change that can block writes for as long as Postgres is working through the table. @@g@@ of them got past at least one tool.</p></div></div>
-<div class="bar"><span class="mid">Red means the tool missed it. Open a row to read what each one said.</span><div class="sort"><span class="mid">Sort by</span><button id="s0" aria-pressed="true">most missed</button><button id="s1" aria-pressed="false">longest block</button></div></div>
-<table class="main" id="main"><colgroup><col class="c1"><col class="ct"><col class="cm"><col class="cm"><col class="cm"><col class="cm"></colgroup>
-<thead><tr><th scope="col">Schema change</th><th scope="col" class="tc">Time blocked, 1&nbsp;million rows</th>@@heads@@</tr></thead>@@rows@@</table>
+<p>A migration linter reads a schema change and warns you if it could block your app. LintTrap ran @@judged@@ test cases on a real PostgreSQL 16 server and compared what happened with what each tool said. It found @@n@@ kinds of change that can block a table. @@g@@ of them got past at least one tool.</p></div>
+<div id="lanes">@@lanes@@</div>
+<p class="say" id="say" aria-live="off">Each column is one kind of change. Where a tile has dropped out, that tool didn't warn about it.</p>
+</div></header>
 
-<section><div class="side"><h2>The same SQL can be instant or slow</h2><div>
-<p>Changing a column to varchar(100) took @@fast@@ on a varchar(50) column and @@slow@@ on a varchar(200) one. The statement is identical, so a linter that reads only the file can't know which it's looking at.</p>
-<p>Three of the tools can connect to your database and check. For @@m@@ kinds of change, each got pairs of databases, one where the statement is slow and one where it's quick. "Yes" means it warned about the slow one and kept quiet about the quick one in every pair. Eugene managed that for @@et@@ of the @@m@@, because it runs the migration and watches the locks. Squawk can't connect to a database.</p></div></div>
-<table class="twin" style="margin-top:32px"><colgroup><col class="c1"><col><col><col class="tm"><col class="tm"><col class="tm"></colgroup><thead><tr><th scope="col">Schema change</th><th scope="col"><small>When quick</small></th><th scope="col"><small>When slow</small></th>@@theads@@</tr></thead>@@twins@@</table></section>
+<main><section class="results w" id="results">
+<div class="head"><h2>What each tool said about the @@n@@ changes</h2><div><p>Open a row to read the exact messages. The time is how long Postgres held the lock on a table with a million rows.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search changes" aria-label="Search changes"><select id="sort" aria-label="Sort"><option value="i">Most missed</option><option value="ms">Longest block</option></select></div></div></div>
+<div class="tabs" role="group" aria-label="Show">@@tabs@@</div>
+<table class="main" id="main"><colgroup><col class="c1"><col class="cl"><col class="ct"><col class="cm"><col class="cm"><col class="cm"><col class="cm"></colgroup>
+<thead><tr><th scope="col">Schema change</th><th scope="col" class="lc">Lock</th><th scope="col" class="tc">Time blocked</th>@@heads@@</tr></thead>@@rows@@</table>
+<p class="none" id="none" hidden>No change matches that. Try "partition", "index" or "column".</p></section>
 
-<section class="side"><h2>Warnings about changes that were never slow</h2><div class="notes"><p>@@nv@@ kinds of change stayed quick in every database. @@fa@@</p></div></section>
-<section class="side"><h2>How a miss is decided</h2><div class="notes">
-<p>A change counts as dangerous if Postgres rewrote or read a whole table while holding a lock that stops other sessions writing to it. That comes from Postgres's own lock and statistics tables, not from a stopwatch.</p>
-<p>A tool gets credit for any rule that says the statement scans, rewrites or blocks. Advice about style or timeouts doesn't count for or against it. For two changes, MigrationPilot marks a long lock in its table and then prints "Migration is safe". It gets credit for the table.</p>
-<p>The times are medians of three runs on a table with two or three small columns, on one shared machine. Repeat runs moved by up to about 75% on the shortest ones, so read them as rough sizes. Real tables are usually wider and slower.</p></div></section>
-<section class="side"><h2>What this can't tell you</h2><div class="notes">
+<section class="same" id="same"><div class="w"><h2>The same SQL can be instant or slow</h2>
+<pre>ALTER TABLE t ALTER COLUMN a TYPE varchar(100);</pre>
+<div class="race"><div><span>If the column was varchar(50)</span><span class="num">@@fast@@</span><i style="width:@@fw@@%"></i></div><div><span>If the column was varchar(200)</span><span class="num">@@slow@@</span><i></i></div></div>
+<div class="both"><p>Growing the limit only changes a note in Postgres's catalog. Shrinking it means rewriting every row. The statement is identical, so a linter that reads only the file can't know which one it's looking at.</p>
+<p>Three of the tools can connect to your database and check. "Yes" below means the tool warned about the slow case and stayed quiet about the quick one, every time. Eugene did that for @@et@@ of @@m@@, because it runs the migration and watches the locks. Squawk can't connect to a database. The quick cases all took under a millisecond.</p></div>
+<table class="twin"><colgroup><col class="c1"><col><col><col class="tm"><col class="tm"><col class="tm"></colgroup><thead><tr><th scope="col">Schema change</th><th scope="col">When quick</th><th scope="col">When slow</th>@@theads@@</tr></thead>@@twins@@</table></div></section>
+
+<section class="how" id="how"><div class="w"><div class="head"><h2>One change, start to finish</h2><p>Every case goes through the same four steps. This one adds an auto-numbered column.</p></div>
+<ol class="steps">
+<li><h3>Make up a migration</h3><p>LintTrap writes a random schema change, and random databases to run it on.</p><div class="art"><pre>@@ssql@@</pre></div></li>
+<li><h3>Run it on real Postgres</h3><p>It watches which locks are held, and whether the table was read or copied in full.</p><div class="art"><span class="num">@@sms@@</span>Whole table rewritten. Reads and writes wait until it's done.</div></li>
+<li><h3>Ask the four linters</h3><p>Each one gets the same file, with the timeouts it recommends already set.</p><div class="art"><ul>@@sreply@@</ul></div></li>
+<li><h3>Shrink the disagreement</h3><p>If a tool and Postgres disagree, the example is cut down to the smallest one that still shows it.</p><div class="art">Missed by @@smiss@@, on any table that has rows. No special setup needed.</div></li>
+</ol></div></section>
+
+<section class="notes w">
+<div><h2>Warnings about changes that were never slow</h2><p>@@nv@@ kinds of change stayed quick in every database. Some tools warned about a few of them anyway.</p><dl>@@fa@@</dl></div>
+<div><h2>How a miss is decided</h2>
+<p>A change is dangerous if Postgres rewrote or read a whole table while holding a lock that stops other sessions writing to it. That comes from Postgres's own lock and statistics tables, not from a stopwatch.</p>
+<p>A tool gets credit for any rule that says the statement scans, rewrites or blocks. Style and timeout advice isn't scored. For two changes, MigrationPilot marks a long lock in its table and then prints "Migration is safe". It gets credit for the table.</p></div>
+<div><h2>What this can't tell you</h2>
 <p>These aren't accuracy rates. A change you'll make once in your career counts the same as one you make every week.</p>
-<p>It covers PostgreSQL 16, one statement at a time, using the tables and types the generator knows about. pgfence's Docker trace mode and MigrationPilot's simulate mode weren't tested. All four tools also check for things that aren't scored here, such as data loss.</p>
-<p>A second run with a different random seed gave the same scores.</p></div></section>
-</main><footer><a href="https://github.com/TanmayRai001/linttrap">Code, data and how to run it</a><br>Tested versions: @@vers@@</footer>
+<p>Times are medians of three runs on a small, narrow table, on one shared machine. The shortest ones moved by up to about 75% between runs, so read them as rough sizes. Real tables are usually slower.</p>
+<p>It covers PostgreSQL 16 and one statement at a time. pgfence's Docker trace mode and MigrationPilot's simulate mode weren't tested. A second run with a different random seed gave the same scores.</p></div>
+<div id="run"><h2>Run it yourself</h2><p>You need PostgreSQL 16, Python 3.10+, Node 20+ and Rust. It starts a temporary Postgres server and never touches your own databases.</p>
+<pre>bash setup.sh
+bash run.sh scoreboard.py --seed 1 \
+  --contexts 32 --out scoreboard</pre></div>
+</section></main>
+<footer><div class="w"><span>Made by <a href="https://github.com/TanmayRai001">Tanmay Rai</a></span><span>Tested: @@vers@@</span></div></footer>
 <script>{
-const T=document.getElementById('main'),R=[...T.tBodies],S=[document.getElementById('s0'),document.getElementById('s1')];
-for(const b of R){const k=b.querySelector('button'),d=b.querySelector('.more');k.onclick=()=>{d.hidden=!d.hidden;k.setAttribute('aria-expanded',!d.hidden);b.classList.toggle('open',!d.hidden)}}
-// the time column is hidden on small screens, so opened rows span one column less
-const small=matchMedia('(max-width:860px)'),span=()=>{for(const c of T.querySelectorAll('.more td'))c.colSpan=small.matches?5:6};small.addEventListener('change',span);span();
-const by=[(a,b)=>a.dataset.i-b.dataset.i,(a,b)=>b.dataset.ms-a.dataset.ms];
-S.forEach((s,i)=>s.onclick=()=>{T.append(...[...R].sort(by[i]));S.forEach((x,j)=>x.setAttribute('aria-pressed',i===j))})
+const $=i=>document.getElementById(i),T=$('main'),R=[...T.tBodies],info=@@info@@,say=$('say'),idle=say.textContent,tiles=[...document.querySelectorAll('.tiles i')];
+const set=(b,o)=>{b.querySelector('.more').hidden=!o;b.querySelector('button').setAttribute('aria-expanded',o);b.classList.toggle('open',o)};
+for(const b of R)b.querySelector('button').onclick=()=>set(b,b.querySelector('.more').hidden);
+// columns that are hidden on small screens don't count towards the opened row's width
+const small=matchMedia('(max-width:900px)'),span=()=>{for(const c of T.querySelectorAll('.more td'))c.colSpan=small.matches?5:7};small.addEventListener('change',span);span();
+let f='all';const tabs=[...document.querySelectorAll('.tabs button')];
+const show=()=>{const q=$('q').value.trim().toLowerCase();let k=0;for(const b of R){const on=b.dataset.tags.split(' ').includes(f)&&b.textContent.toLowerCase().includes(q);b.hidden=!on;k+=on}$('none').hidden=k>0;T.hidden=!k};
+const pick=x=>{f=x;for(const t of tabs)t.setAttribute('aria-pressed',t.dataset.f===x);show()};
+for(const t of tabs)t.onclick=()=>pick(t.dataset.f);$('q').oninput=show;
+$('sort').onchange=e=>T.append(...[...R].sort(e.target.value==='ms'?(a,b)=>b.dataset.ms-a.dataset.ms:(a,b)=>a.dataset.i-b.dataset.i));
+for(const t of tiles){const c=+t.dataset.c;t.style.setProperty('--n',c);
+ t.onpointerenter=()=>{const [name,ms,no,part]=info[c];say.textContent=`${name}: blocked for ${ms}. `+(no?`Missed by ${no}.`:part?'':'Caught by all four.')+(part?` ${part} caught it only sometimes.`:'');for(const x of tiles)x.classList.toggle('on',x.dataset.c===t.dataset.c)};
+ t.onclick=()=>{$('q').value='';pick('all');const b=$('c'+c);set(b,true);b.scrollIntoView({block:'center'})}}
+$('lanes').onpointerleave=()=>{say.textContent=idle;for(const x of tiles)x.classList.remove('on')};
 }</script></body></html>
