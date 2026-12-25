@@ -1,0 +1,2 @@
+squawk-cli==2.77.0
+psycopg[binary]==3.3.11

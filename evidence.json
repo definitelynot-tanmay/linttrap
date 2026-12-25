@@ -1,0 +1,941 @@
+{
+ "add check": {
+  "sql": "alter table t add constraint c9 check (id is not null);",
+  "when": null,
+  "work": "scan",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 46.4,
+  "fast_ms": null,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "by default new constraints require a table scan and block writes to the table while that scan occurs"
+    ]
+   ],
+   "Eugene": [
+    true,
+    [
+     "Statement takes `AccessExclusiveLock` on `public.t`, blocking reads until constraint `c9` is validated"
+    ]
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD CHECK \"c9\" without NOT VALID: acquires ACCESS EXCLUSIVE lock and scans entire table, blocking reads and writes"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "CHECK constraint \"c9\" on \"t\" without NOT VALID scans the entire table under ACCESS EXCLUSIVE lock, blocking all reads and writes."
+    ]
+   ]
+  }
+ },
+ "add column +check": {
+  "sql": "alter table t add column x int check (x is null or x is not null);",
+  "when": null,
+  "work": "scan",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 63.0,
+  "fast_ms": null,
+  "said": {
+   "Squawk": [
+    false,
+    [
+     "missing `if not exists`, the migration can't be rerun if it fails part way through",
+     "using 32-bit integer fields can result in hitting the max `int` limit"
+    ]
+   ],
+   "Eugene": [
+    true,
+    [
+     "Statement takes `AccessExclusiveLock` on `public.t` until new constraint on column `x` is validated."
+    ]
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD COLUMN \"x\" with inline CHECK \"t_x_check\" without NOT VALID: acquires ACCESS EXCLUSIVE lock and scans the entire table to validate the constraint, blocking reads and writes"
+    ]
+   ],
+   "MigrationPilot": [
+    false,
+    []
+   ]
+  }
+ },
+ "add column +unique": {
+  "sql": "alter table t add column x int unique;",
+  "when": null,
+  "work": "scan",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 178.2,
+  "fast_ms": null,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "adding a `unique` constraint requires an `access exclusive` lock which blocks reads and writes to the table while the index is built"
+    ]
+   ],
+   "Eugene": [
+    false,
+    []
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD COLUMN \"x\" with inline UNIQUE: builds a unique index over the whole table under ACCESS EXCLUSIVE lock"
+    ]
+   ],
+   "MigrationPilot": [
+    false,
+    []
+   ]
+  }
+ },
+ "add column default +references": {
+  "sql": "alter table t add column x int default 1 references r(id);",
+  "when": null,
+  "work": "scan",
+  "table": "r",
+  "lock": "AccessExclusiveLock",
+  "ms": 326.3,
+  "fast_ms": null,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "adding a foreign key constraint requires a table scan and a `share row exclusive` lock on both tables, which blocks writes to each table"
+    ]
+   ],
+   "Eugene": [
+    true,
+    [
+     "Statement takes `AccessExclusiveLock` on `public.t` until new constraint on column `x` is validated."
+    ]
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD COLUMN \"x\" with REFERENCES \"r\"(id) without NOT VALID: acquires ACCESS EXCLUSIVE lock on \"t\" and also takes SHARE ROW EXCLUSIVE lock on \"r\", and checks every existing row while both are held"
+    ]
+   ],
+   "MigrationPilot": [
+    false,
+    []
+   ]
+  }
+ },
+ "add column default volatile": {
+  "sql": "alter table t add column x uuid default gen_random_uuid();",
+  "when": null,
+  "work": "rewrite",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 2664.4,
+  "fast_ms": null,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "adding a column with a volatile default rewrites the table under an `access exclusive` lock"
+    ]
+   ],
+   "Eugene": [
+    false,
+    []
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD COLUMN \"x\" with non-constant DEFAULT: causes table rewrite under ACCESS EXCLUSIVE lock"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "ADD COLUMN \"x\" DEFAULT gen_random_uuid() on \"t\" uses a volatile default, so PostgreSQL rewrites the entire table and every index on it while holding ACCESS EXCLUSIVE. gen_random_uuid() has to be evaluated once per existing row, which rules out the pg_attribute.attmissingval fast path a constant default takes."
+    ]
+   ]
+  }
+ },
+ "add column generated stored": {
+  "sql": "alter table t add column x bigint generated always as (id*2) stored;",
+  "when": null,
+  "work": "rewrite",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 559.0,
+  "fast_ms": null,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "adding a generated column rewrites the table under an `access exclusive` lock"
+    ]
+   ],
+   "Eugene": [
+    true,
+    [
+     "Added column `x` with type that will force table rewrite  in `.t`. `serial` types and `GENERATED ALWAYS as ... STORED` columns require a full table rewrite with `AccessExclusiveLock`"
+    ]
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD COLUMN \"x\" with GENERATED ALWAYS AS ... STORED: causes a full table rewrite under ACCESS EXCLUSIVE lock"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "Adding stored generated column \"x\" to \"t\" causes a full table rewrite. Use a regular column with a trigger, or a virtual generated column (PG 17+)."
+    ]
+   ]
+  }
+ },
+ "add column identity": {
+  "sql": "alter table t add column x bigint generated always as identity;",
+  "when": null,
+  "work": "rewrite",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 1108.6,
+  "fast_ms": null,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "adding a generated column rewrites the table under an `access exclusive` lock"
+    ]
+   ],
+   "Eugene": [
+    false,
+    []
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD COLUMN \"x\" with IDENTITY: rewrites existing rows to populate the sequence-backed identity value under ACCESS EXCLUSIVE lock"
+    ]
+   ],
+   "MigrationPilot": [
+    false,
+    []
+   ]
+  }
+ },
+ "add column serial": {
+  "sql": "alter table t add column x bigserial;",
+  "when": null,
+  "work": "rewrite",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 1020.1,
+  "fast_ms": null,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "adding a `serial` column rewrites the table under an `access exclusive` lock"
+    ]
+   ],
+   "Eugene": [
+    true,
+    [
+     "Added column `x` with type that will force table rewrite  in `.t`. `serial` types and `GENERATED ALWAYS as ... STORED` columns require a full table rewrite with `AccessExclusiveLock`"
+    ]
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD COLUMN \"x\" with bigserial: expands to DEFAULT nextval(...) NOT NULL, a volatile default, so the whole table is rewritten under ACCESS EXCLUSIVE lock"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "ADD COLUMN \"x\" with BIGSERIAL on \"t\" creates an implicit sequence and may cause table rewrite."
+    ]
+   ]
+  }
+ },
+ "add exclusion": {
+  "sql": "alter table t add constraint x9 exclude using btree (id with =);",
+  "when": null,
+  "work": "scan",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 1127.8,
+  "fast_ms": null,
+  "said": {
+   "Squawk": [
+    false,
+    [
+     "missing transaction, the migration can't be rerun if it fails part way through"
+    ]
+   ],
+   "Eugene": [
+    true,
+    [
+     "Statement takes `AccessExclusiveLock` on `public.t`, blocking reads and writes until constraint `x9` is validated and has created index"
+    ]
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD EXCLUDE \"x9\": acquires ACCESS EXCLUSIVE lock, blocking reads and writes"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "EXCLUSION constraint \"x9\" on \"t\" builds a GiST index under ACCESS EXCLUSIVE lock. This cannot use NOT VALID and blocks all reads and writes for the full scan."
+    ]
+   ]
+  }
+ },
+ "add foreign key": {
+  "sql": "alter table t add constraint fk9 foreign key (id) references r(id);",
+  "when": null,
+  "work": "scan",
+  "table": "r",
+  "lock": "ShareRowExclusiveLock",
+  "ms": 530.9,
+  "fast_ms": null,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "by default new constraints require a table scan and block writes to the table while that scan occurs",
+     "adding a foreign key constraint requires a table scan and a `share row exclusive` lock on both tables, which blocks writes to each table"
+    ]
+   ],
+   "Eugene": [
+    true,
+    [
+     "Statement takes `AccessExclusiveLock` on `public.t`, blocking reads until constraint `fk9` is validated"
+    ]
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD FOREIGN KEY \"fk9\" without NOT VALID: acquires SHARE ROW EXCLUSIVE lock on \"t\" and \"r\", blocks writes on both tables"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "FK constraint \"fk9\" on \"t\" \u2192 \"r\" without NOT VALID. This scans the entire table under ACCESS EXCLUSIVE lock, blocking all reads and writes."
+    ]
+   ]
+  }
+ },
+ "add primary key": {
+  "sql": "alter table t add primary key (id);",
+  "when": null,
+  "work": "scan",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 214.1,
+  "fast_ms": null,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "adding a primary key constraint requires an `access exclusive` lock that will block all reads and writes to the table while the primary key index is built"
+    ]
+   ],
+   "Eugene": [
+    true,
+    [
+     "New constraint  creates implicit index on `public.t`, blocking writes until index is created and validated"
+    ]
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD PRIMARY KEY \"<unnamed>\" without USING INDEX: acquires ACCESS EXCLUSIVE lock with full table scan, blocking reads and writes"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "No rule fired. Its risk table lists the lock as: ACCESS EXCLUSIVE (long-held)"
+    ]
+   ]
+  }
+ },
+ "add unique": {
+  "sql": "alter table t add constraint u9 unique (id);",
+  "when": null,
+  "work": "scan",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 246.4,
+  "fast_ms": null,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "adding a `unique` constraint requires an `access exclusive` lock which blocks reads and writes to the table while the index is built"
+    ]
+   ],
+   "Eugene": [
+    true,
+    [
+     "New constraint u9 creates implicit index on `public.t`, blocking writes until index is created and validated"
+    ]
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD UNIQUE \"u9\": acquires ACCESS EXCLUSIVE lock with full table scan, blocking reads and writes"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "Adding UNIQUE constraint \"u9\" on \"t\" scans the entire table under ACCESS EXCLUSIVE lock. Create the index concurrently first, then use USING INDEX."
+    ]
+   ]
+  }
+ },
+ "cluster": {
+  "sql": "cluster t using t_idx;",
+  "when": null,
+  "work": "rewrite",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 567.8,
+  "fast_ms": null,
+  "said": {
+   "Squawk": [
+    false,
+    []
+   ],
+   "Eugene": [
+    false,
+    []
+   ],
+   "pgfence": [
+    true,
+    [
+     "CLUSTER t ON t_idx: rewrites the entire table while holding ACCESS EXCLUSIVE. Reads and writes are blocked for the full duration of the rewrite. Same blast radius as VACUUM FULL."
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "CLUSTER on \"t\" USING \"t_idx\" rewrites the entire table under ACCESS EXCLUSIVE lock. This blocks ALL reads and writes for the entire duration."
+    ]
+   ]
+  }
+ },
+ "create index": {
+  "sql": "create index i9 on t(id);",
+  "when": null,
+  "work": "scan",
+  "table": "t",
+  "lock": "ShareLock",
+  "ms": 216.8,
+  "fast_ms": null,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "during normal index creation, table updates are blocked, but reads are still allowed"
+    ]
+   ],
+   "Eugene": [
+    true,
+    [
+     "Statement takes `ShareLock` on `public.t`, blocking writes while creating index `public.i9`"
+    ]
+   ],
+   "pgfence": [
+    true,
+    [
+     "CREATE INDEX \"i9\" without CONCURRENTLY: acquires SHARE lock, blocking all writes on \"t\""
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "CREATE INDEX \"i9\" without CONCURRENTLY will lock all writes on \"t\" for the entire duration of index creation."
+    ]
+   ]
+  }
+ },
+ "add column (domain)": {
+  "sql": "alter table t add column x d;",
+  "when": "the custom type has a CHECK or NOT NULL rule",
+  "work": "rewrite",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 939.0,
+  "fast_ms": 0.2,
+  "said": {
+   "Squawk": [
+    false,
+    [
+     "missing `if not exists`, the migration can't be rerun if it fails part way through"
+    ]
+   ],
+   "Eugene": [
+    false,
+    []
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD COLUMN \"x\" uses unresolved custom type \"d\": pgfence cannot rule out a constrained domain without a schema snapshot"
+    ]
+   ],
+   "MigrationPilot": [
+    false,
+    []
+   ]
+  }
+ },
+ "add column default f()": {
+  "sql": "alter table t add column x int default f();",
+  "when": "the function is VOLATILE, which is the default",
+  "work": "rewrite",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 1255.1,
+  "fast_ms": 0.5,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "adding a column with a volatile default rewrites the table under an `access exclusive` lock"
+    ]
+   ],
+   "Eugene": [
+    false,
+    []
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD COLUMN \"x\" with non-constant DEFAULT: causes table rewrite under ACCESS EXCLUSIVE lock"
+    ]
+   ],
+   "MigrationPilot": [
+    false,
+    []
+   ]
+  }
+ },
+ "add primary key using index": {
+  "sql": "alter table t add constraint t_pk primary key using index t_idx;",
+  "when": "the column still allows NULL",
+  "work": "scan",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 36.8,
+  "fast_ms": 0.2,
+  "said": {
+   "Squawk": [
+    false,
+    [
+     "missing transaction, the migration can't be rerun if it fails part way through"
+    ]
+   ],
+   "Eugene": [
+    true,
+    [
+     "New primary key constraint using index on `public.t`, may cause postgres to `SET NOT NULL` on columns in the index. This lint may be a false positive if the columns are already `NOT NULL`, ignore it by commenting the statement with `-- eugene: ignore W14`"
+    ]
+   ],
+   "pgfence": [
+    true,
+    [
+     "ADD PRIMARY KEY \"t_pk\" USING INDEX \"t_idx\": may need to set indexed columns NOT NULL, which can scan the table if nullability is not already proven"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "No rule fired. Its risk table lists the lock as: ACCESS EXCLUSIVE (long-held)"
+    ]
+   ]
+  }
+ },
+ "alter column type": {
+  "sql": "alter table t alter column a type varchar(100);",
+  "when": "the old type is longer, or stored differently",
+  "work": "rewrite",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 722.3,
+  "fast_ms": 0.2,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "changing a column type rewrites the table under an `access exclusive` lock"
+    ]
+   ],
+   "Eugene": [
+    true,
+    [
+     "Changed type of column `a` to `pg_catalog.varchar` in `.t`. This operation requires a full table rewrite with `AccessExclusiveLock` if `pg_catalog.varchar` is not binary compatible with the previous type of `a`. Prefer adding a new column with the new type, then dropping/renaming."
+    ]
+   ],
+   "pgfence": [
+    true,
+    [
+     "ALTER COLUMN \"a\" TYPE varchar(100): source type is unknown, this may require a table rewrite"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "ALTER COLUMN TYPE on \"t\".\"a\" rewrites the entire table under ACCESS EXCLUSIVE lock, blocking all reads and writes."
+    ]
+   ]
+  }
+ },
+ "attach default partition": {
+  "sql": "alter table p attach partition t default;",
+  "when": "the parent already has another partition",
+  "work": "scan",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 34.7,
+  "fast_ms": 0.2,
+  "said": {
+   "Squawk": [
+    false,
+    [
+     "missing transaction, the migration can't be rerun if it fails part way through"
+    ]
+   ],
+   "Eugene": [
+    false,
+    []
+   ],
+   "pgfence": [
+    true,
+    [
+     "ATTACH PARTITION \"t\" to \"p\": acquires SHARE UPDATE EXCLUSIVE lock on parent \"p\" and ACCESS EXCLUSIVE lock on partition \"t\" while validating the partition constraint. A default partition, if there is one, is locked with ACCESS EXCLUSIVE and scanned too"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "ATTACH PARTITION \"t\" to \"p\" scans the DEFAULT partition under ACCESS EXCLUSIVE lock. Ensure the default partition is small or empty.",
+     "ATTACH PARTITION \"t\" onto \"p\" has no matching CHECK constraint on \"t\", so PostgreSQL scans the whole table to validate the bound while holding ACCESS EXCLUSIVE on both tables."
+    ]
+   ]
+  }
+ },
+ "attach partition": {
+  "sql": "alter table p attach partition t for values from (0) to (1000000000);",
+  "when": "no CHECK proves the range, or a default partition holds rows",
+  "work": "scan",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 44.7,
+  "fast_ms": 0.2,
+  "said": {
+   "Squawk": [
+    false,
+    [
+     "missing transaction, the migration can't be rerun if it fails part way through"
+    ]
+   ],
+   "Eugene": [
+    false,
+    []
+   ],
+   "pgfence": [
+    true,
+    [
+     "ATTACH PARTITION \"t\" to \"p\": acquires SHARE UPDATE EXCLUSIVE lock on parent \"p\" and ACCESS EXCLUSIVE lock on partition \"t\" while validating the partition constraint. A default partition, if there is one, is locked with ACCESS EXCLUSIVE and scanned too"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "ATTACH PARTITION \"t\" to \"p\" scans the DEFAULT partition under ACCESS EXCLUSIVE lock. Ensure the default partition is small or empty.",
+     "ATTACH PARTITION \"t\" onto \"p\" has no matching CHECK constraint on \"t\", so PostgreSQL scans the whole table to validate the bound while holding ACCESS EXCLUSIVE on both tables."
+    ]
+   ]
+  }
+ },
+ "create index on partitioned": {
+  "sql": "create index i9 on p(id);",
+  "when": "any partition holds rows",
+  "work": "scan",
+  "table": "p_def",
+  "lock": "ShareLock",
+  "ms": 214.8,
+  "fast_ms": 0.2,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "during normal index creation, table updates are blocked, but reads are still allowed"
+    ]
+   ],
+   "Eugene": [
+    true,
+    [
+     "Statement takes `ShareLock` on `public.p`, blocking writes while creating index `public.i9`"
+    ]
+   ],
+   "pgfence": [
+    true,
+    [
+     "CREATE INDEX \"i9\" without CONCURRENTLY: acquires SHARE lock, blocking all writes on \"p\""
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "CREATE INDEX \"i9\" without CONCURRENTLY will lock all writes on \"p\" for the entire duration of index creation."
+    ]
+   ]
+  }
+ },
+ "create partition of": {
+  "sql": "create table p_new partition of p for values from (1000000000) to (1100000000);",
+  "when": "the default partition holds rows",
+  "work": "scan",
+  "table": "p_def",
+  "lock": "AccessExclusiveLock",
+  "ms": 58.8,
+  "fast_ms": 0.6,
+  "said": {
+   "Squawk": [
+    false,
+    [
+     "missing `if not exists`, the migration can't be rerun if it fails part way through"
+    ]
+   ],
+   "Eugene": [
+    false,
+    []
+   ],
+   "pgfence": [
+    true,
+    [
+     "CREATE TABLE \"p_new\" PARTITION OF \"p\": takes ACCESS EXCLUSIVE on \"p\", blocking reads and writes on the whole partitioned table. If it has a default partition, that one is locked and scanned too"
+    ]
+   ],
+   "MigrationPilot": [
+    false,
+    [
+     "CREATE TABLE \"p_new\" without IF NOT EXISTS will fail if the table already exists. Use IF NOT EXISTS for idempotent migrations."
+    ]
+   ]
+  }
+ },
+ "domain add check": {
+  "sql": "alter domain d add constraint d9 check (length(value) < 99);",
+  "when": "a table has a column of that type",
+  "work": "scan",
+  "table": "t",
+  "lock": "ShareLock",
+  "ms": 65.6,
+  "fast_ms": 0.2,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "domains with constraints have poor support for online migrations"
+    ]
+   ],
+   "Eugene": [
+    false,
+    []
+   ],
+   "pgfence": [
+    true,
+    [
+     "ALTER DOMAIN \"d\" ADD CONSTRAINT: validates against all columns using this domain, blocking writes on those tables. Domains with constraints have poor support for online migrations"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "ALTER DOMAIN \"d\" ADD CONSTRAINT validates against ALL columns using this domain, potentially scanning many tables."
+    ]
+   ]
+  }
+ },
+ "domain set not null": {
+  "sql": "alter domain d set not null;",
+  "when": "a table has a column of that type",
+  "work": "scan",
+  "table": "t",
+  "lock": "ShareLock",
+  "ms": 43.0,
+  "fast_ms": 0.2,
+  "said": {
+   "Squawk": [
+    false,
+    []
+   ],
+   "Eugene": [
+    false,
+    []
+   ],
+   "pgfence": [
+    true,
+    [
+     "ALTER DOMAIN \"d\" SET NOT NULL: scans every table that has a column of this domain under SHARE lock, so writes to all of them wait"
+    ]
+   ],
+   "MigrationPilot": [
+    false,
+    []
+   ]
+  }
+ },
+ "reindex table": {
+  "sql": "reindex table t;",
+  "when": "the table has an index",
+  "work": "scan",
+  "table": "t",
+  "lock": "ShareLock",
+  "ms": 186.6,
+  "fast_ms": 0.3,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "reindexing a table or index without `concurrently` blocks reads and writes"
+    ]
+   ],
+   "Eugene": [
+    false,
+    []
+   ],
+   "pgfence": [
+    true,
+    [
+     "REINDEX TABLE \"t\": acquires SHARE lock on the table and ACCESS EXCLUSIVE on each index. Writes wait, and so does nearly every read, because planning a query locks all indexes of the table"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "REINDEX TABLE \"t\" without CONCURRENTLY blocks all writes (or reads for tables). On PostgreSQL 16, use REINDEX CONCURRENTLY instead."
+    ]
+   ]
+  }
+ },
+ "set logged": {
+  "sql": "alter table t set logged;",
+  "when": "the table is unlogged",
+  "work": "rewrite",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 805.3,
+  "fast_ms": 0.1,
+  "said": {
+   "Squawk": [
+    false,
+    [
+     "missing transaction, the migration can't be rerun if it fails part way through"
+    ]
+   ],
+   "Eugene": [
+    false,
+    []
+   ],
+   "pgfence": [
+    true,
+    [
+     "SET LOGGED on \"t\": rewrites entire table, acquires ACCESS EXCLUSIVE lock for full duration"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "SET LOGGED on \"t\" rewrites the entire table under ACCESS EXCLUSIVE lock. This blocks all reads and writes for the full duration."
+    ]
+   ]
+  }
+ },
+ "set not null": {
+  "sql": "alter table t alter column a set not null;",
+  "when": "no valid CHECK proves it already",
+  "work": "scan",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 34.8,
+  "fast_ms": 0.2,
+  "said": {
+   "Squawk": [
+    true,
+    [
+     "setting a column `not null` blocks reads while the table is scanned"
+    ]
+   ],
+   "Eugene": [
+    true,
+    [
+     "Statement takes `AccessExclusiveLock` on `public.t` by setting `a` to `NOT NULL` blocking reads until all rows are validated"
+    ]
+   ],
+   "pgfence": [
+    true,
+    [
+     "ALTER COLUMN \"a\" SET NOT NULL: scans entire table under ACCESS EXCLUSIVE lock"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "SET NOT NULL on \"t\".\"a\" requires a full table scan under ACCESS EXCLUSIVE lock. Use the CHECK constraint pattern for zero-downtime.",
+     "SET NOT NULL on \"t\".\"a\" scans the entire table under ACCESS EXCLUSIVE lock to verify no NULLs."
+    ]
+   ]
+  }
+ },
+ "set unlogged": {
+  "sql": "alter table t set unlogged;",
+  "when": "the table is logged",
+  "work": "rewrite",
+  "table": "t",
+  "lock": "AccessExclusiveLock",
+  "ms": 178.7,
+  "fast_ms": 0.1,
+  "said": {
+   "Squawk": [
+    false,
+    [
+     "missing transaction, the migration can't be rerun if it fails part way through"
+    ]
+   ],
+   "Eugene": [
+    false,
+    []
+   ],
+   "pgfence": [
+    true,
+    [
+     "SET UNLOGGED on \"t\": rewrites entire table, acquires ACCESS EXCLUSIVE lock for full duration"
+    ]
+   ],
+   "MigrationPilot": [
+    true,
+    [
+     "SET UNLOGGED on \"t\" rewrites the entire table under ACCESS EXCLUSIVE lock. This blocks all reads and writes for the full duration. UNLOGGED tables lose all data on crash."
+    ]
+   ]
+  }
+ }
+}

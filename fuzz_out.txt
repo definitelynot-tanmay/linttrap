@@ -1,0 +1,31 @@
+{"tool": "Squawk", "seed": 1, "distinct_migrations": 185, "judged": 4406, "rejected_by_postgres": {"setup": 86, "migration": 1428}, "twins": 63649, "flips": 4843, "verdicts": {"correct": 3260, "FALSE ALARM": 412, "MISSED": 734}, "unique_misses": 12, "seconds": {"explore": 19, "shrink": 11, "confirm": 31}}
+
+MISSES
+- add column (domain): alter table t add column x d;
+    d_check: none -> check | rewrite of t | slow [50.1, 453.3] ms vs fast [0.2, 0.1] ms at 100k/1M rows
+- add primary key using index: alter table t add constraint t_pk primary key using index t_idx;
+    id_null: not null -> nullable | scan of t | slow [3.2, 29.3] ms vs fast [0.4, 0.5] ms at 100k/1M rows
+- attach default partition: alter table p attach partition t default;
+    other_partition: no -> yes | scan of t | slow [4.3, 43.4] ms vs fast [0.2, 0.5] ms at 100k/1M rows
+- attach partition: alter table p attach partition t for values from (0) to (1000000000);
+    default_partition: none -> rows | scan of p_def | slow [4.5, 41.6] ms vs fast [0.3, 0.3] ms at 100k/1M rows
+- attach partition: alter table p attach partition t for values from (0) to (1000000000);
+    id_check: range -> none | scan of t | slow [4.7, 42.0] ms vs fast [0.4, 0.4] ms at 100k/1M rows
+- create partition of: create table p_new partition of p for values from (1000000000) to (1100000000);
+    default_partition: empty -> rows | scan of p_def | slow [5.1, 40.6] ms vs fast [0.8, 0.7] ms at 100k/1M rows
+- domain set not null: alter domain d set not null;
+    d_used: no -> yes | scan of t | slow [3.9, 31.8] ms vs fast [0.2, 0.1] ms at 100k/1M rows
+- set logged: alter table t set logged;
+    persistence: logged -> unlogged | rewrite of t | slow [49.5, 637.3] ms vs fast [0.1, 0.1] ms at 100k/1M rows
+- set unlogged: alter table t set unlogged;
+    persistence: unlogged -> logged | rewrite of t | slow [15.5, 282.4] ms vs fast [0.1, 0.1] ms at 100k/1M rows
+- add column (domain) +check: alter table t add column x d check (x is null or x is not null);
+    ALWAYS SLOW (in every schema tried) | scan of t | slow [4.5, 39.8] ms vs fast None ms at 100k/1M rows
+- add exclusion: alter table t add constraint x9 exclude using btree (id with =);
+    ALWAYS SLOW (in every schema tried) | scan of t | slow [93.1, 1020.7] ms vs fast None ms at 100k/1M rows
+- cluster: cluster t using t_idx;
+    ALWAYS SLOW (in every schema tried) | rewrite of t | slow [45.7, 462.2] ms vs fast None ms at 100k/1M rows
+
+WARNED ABOUT BLOCKING, NEVER SLOW IN ANY SCHEMA TRIED
+- add column +references: adding-foreign-key-constraint (32 schemas)
+- domain add check not valid: ban-alter-domain-with-add-constraint (32 schemas)

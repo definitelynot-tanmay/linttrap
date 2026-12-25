@@ -1,0 +1,457 @@
+[
+ {
+  "pair": "varchar-resize",
+  "context": "was varchar(50)",
+  "sql": "alter table t alter column n type varchar(100);",
+  "ms_1k": 0.6,
+  "ms_1m": 0.7,
+  "work": "none",
+  "lock": [
+   "AccessExclusiveLock"
+  ],
+  "slow": false,
+  "squawk": [
+   "changing-column-type"
+  ],
+  "squawk_advice": [
+   "prefer-robust-stmts",
+   "prefer-text-field"
+  ],
+  "messages": {
+   "changing-column-type": "changing a column type rewrites the table under an `access exclusive` lock"
+  },
+  "squawk_with_schema": [
+   "changing-column-type"
+  ],
+  "verdict": "FALSE ALARM"
+ },
+ {
+  "pair": "varchar-resize",
+  "context": "was varchar(200)",
+  "sql": "alter table t alter column n type varchar(100);",
+  "ms_1k": 1.5,
+  "ms_1m": 509.7,
+  "work": "rewrite",
+  "lock": [
+   "AccessExclusiveLock",
+   "ShareLock"
+  ],
+  "slow": true,
+  "squawk": [
+   "changing-column-type"
+  ],
+  "squawk_advice": [
+   "prefer-robust-stmts",
+   "prefer-text-field"
+  ],
+  "messages": {
+   "changing-column-type": "changing a column type rewrites the table under an `access exclusive` lock"
+  },
+  "squawk_with_schema": [
+   "changing-column-type"
+  ],
+  "verdict": "correct"
+ },
+ {
+  "pair": "numeric-resize",
+  "context": "was numeric(10,2)",
+  "sql": "alter table t alter column n type numeric(12,2);",
+  "ms_1k": 0.4,
+  "ms_1m": 0.5,
+  "work": "none",
+  "lock": [
+   "AccessExclusiveLock"
+  ],
+  "slow": false,
+  "squawk": [
+   "changing-column-type"
+  ],
+  "squawk_advice": [
+   "prefer-robust-stmts"
+  ],
+  "messages": {
+   "changing-column-type": "changing a column type rewrites the table under an `access exclusive` lock"
+  },
+  "squawk_with_schema": [
+   "changing-column-type"
+  ],
+  "verdict": "FALSE ALARM"
+ },
+ {
+  "pair": "numeric-resize",
+  "context": "was numeric(10,4)",
+  "sql": "alter table t alter column n type numeric(12,2);",
+  "ms_1k": 1.2,
+  "ms_1m": 697.7,
+  "work": "rewrite",
+  "lock": [
+   "AccessExclusiveLock",
+   "ShareLock"
+  ],
+  "slow": true,
+  "squawk": [
+   "changing-column-type"
+  ],
+  "squawk_advice": [
+   "prefer-robust-stmts"
+  ],
+  "messages": {
+   "changing-column-type": "changing a column type rewrites the table under an `access exclusive` lock"
+  },
+  "squawk_with_schema": [
+   "changing-column-type"
+  ],
+  "verdict": "correct"
+ },
+ {
+  "pair": "timestamptz",
+  "context": "session UTC",
+  "sql": "alter table t alter column ts type timestamptz;",
+  "ms_1k": 0.5,
+  "ms_1m": 0.5,
+  "work": "none",
+  "lock": [
+   "AccessExclusiveLock"
+  ],
+  "slow": false,
+  "squawk": [
+   "changing-column-type"
+  ],
+  "squawk_advice": [
+   "prefer-robust-stmts"
+  ],
+  "messages": {
+   "changing-column-type": "changing a column type rewrites the table under an `access exclusive` lock"
+  },
+  "squawk_with_schema": [
+   "changing-column-type"
+  ],
+  "verdict": "FALSE ALARM"
+ },
+ {
+  "pair": "timestamptz",
+  "context": "session Asia/Kolkata",
+  "sql": "alter table t alter column ts type timestamptz;",
+  "ms_1k": 1.7,
+  "ms_1m": 505.5,
+  "work": "rewrite",
+  "lock": [
+   "AccessExclusiveLock",
+   "ShareLock"
+  ],
+  "slow": true,
+  "squawk": [
+   "changing-column-type"
+  ],
+  "squawk_advice": [
+   "prefer-robust-stmts"
+  ],
+  "messages": {
+   "changing-column-type": "changing a column type rewrites the table under an `access exclusive` lock"
+  },
+  "squawk_with_schema": [
+   "changing-column-type"
+  ],
+  "verdict": "correct"
+ },
+ {
+  "pair": "set-not-null",
+  "context": "validated CHECK exists",
+  "sql": "alter table t alter column email set not null;",
+  "ms_1k": 0.4,
+  "ms_1m": 0.5,
+  "work": "none",
+  "lock": [
+   "AccessExclusiveLock"
+  ],
+  "slow": false,
+  "squawk": [
+   "adding-not-nullable-field"
+  ],
+  "squawk_advice": [
+   "prefer-robust-stmts"
+  ],
+  "messages": {
+   "adding-not-nullable-field": "setting a column `not null` blocks reads while the table is scanned"
+  },
+  "squawk_with_schema": [
+   "adding-not-nullable-field"
+  ],
+  "verdict": "FALSE ALARM"
+ },
+ {
+  "pair": "set-not-null",
+  "context": "no CHECK",
+  "sql": "alter table t alter column email set not null;",
+  "ms_1k": 0.4,
+  "ms_1m": 25.7,
+  "work": "scan",
+  "lock": [
+   "AccessExclusiveLock"
+  ],
+  "slow": true,
+  "squawk": [
+   "adding-not-nullable-field"
+  ],
+  "squawk_advice": [
+   "prefer-robust-stmts"
+  ],
+  "messages": {
+   "adding-not-nullable-field": "setting a column `not null` blocks reads while the table is scanned"
+  },
+  "squawk_with_schema": [
+   "adding-not-nullable-field"
+  ],
+  "verdict": "correct"
+ },
+ {
+  "pair": "add-domain-column",
+  "context": "plain domain",
+  "sql": "alter table t add column x d;",
+  "ms_1k": 0.7,
+  "ms_1m": 0.9,
+  "work": "none",
+  "lock": [
+   "AccessExclusiveLock"
+  ],
+  "slow": false,
+  "squawk": [],
+  "squawk_advice": [
+   "prefer-robust-stmts"
+  ],
+  "messages": {},
+  "squawk_with_schema": [],
+  "verdict": "correct"
+ },
+ {
+  "pair": "add-domain-column",
+  "context": "domain has CHECK",
+  "sql": "alter table t add column x d;",
+  "ms_1k": 1.9,
+  "ms_1m": 667.7,
+  "work": "rewrite",
+  "lock": [
+   "AccessExclusiveLock",
+   "ShareLock"
+  ],
+  "slow": true,
+  "squawk": [],
+  "squawk_advice": [
+   "prefer-robust-stmts"
+  ],
+  "messages": {},
+  "squawk_with_schema": [],
+  "verdict": "MISSED"
+ },
+ {
+  "pair": "default-function",
+  "context": "f() is STABLE",
+  "sql": "alter table t add column c int default f();",
+  "ms_1k": 1.0,
+  "ms_1m": 1.1,
+  "work": "none",
+  "lock": [
+   "AccessExclusiveLock"
+  ],
+  "slow": false,
+  "squawk": [
+   "adding-field-with-default"
+  ],
+  "squawk_advice": [
+   "prefer-bigint-over-int",
+   "prefer-robust-stmts"
+  ],
+  "messages": {
+   "adding-field-with-default": "adding a column with a volatile default rewrites the table under an `access exclusive` lock"
+  },
+  "squawk_with_schema": [
+   "adding-field-with-default"
+  ],
+  "verdict": "FALSE ALARM"
+ },
+ {
+  "pair": "default-function",
+  "context": "f() is VOLATILE",
+  "sql": "alter table t add column c int default f();",
+  "ms_1k": 3.2,
+  "ms_1m": 891.4,
+  "work": "rewrite",
+  "lock": [
+   "AccessExclusiveLock",
+   "ShareLock"
+  ],
+  "slow": true,
+  "squawk": [
+   "adding-field-with-default"
+  ],
+  "squawk_advice": [
+   "prefer-bigint-over-int",
+   "prefer-robust-stmts"
+  ],
+  "messages": {
+   "adding-field-with-default": "adding a column with a volatile default rewrites the table under an `access exclusive` lock"
+  },
+  "squawk_with_schema": [
+   "adding-field-with-default"
+  ],
+  "verdict": "correct"
+ },
+ {
+  "pair": "pk-using-index",
+  "context": "id already NOT NULL",
+  "sql": "alter table t add constraint t_pk primary key using index t_idx;",
+  "ms_1k": 0.8,
+  "ms_1m": 0.8,
+  "work": "none",
+  "lock": [
+   "AccessExclusiveLock"
+  ],
+  "slow": false,
+  "squawk": [],
+  "squawk_advice": [
+   "prefer-robust-stmts"
+  ],
+  "messages": {},
+  "squawk_with_schema": [],
+  "verdict": "correct"
+ },
+ {
+  "pair": "pk-using-index",
+  "context": "id nullable",
+  "sql": "alter table t add constraint t_pk primary key using index t_idx;",
+  "ms_1k": 1.1,
+  "ms_1m": 25.9,
+  "work": "scan",
+  "lock": [
+   "AccessExclusiveLock"
+  ],
+  "slow": true,
+  "squawk": [],
+  "squawk_advice": [
+   "prefer-robust-stmts"
+  ],
+  "messages": {},
+  "squawk_with_schema": [],
+  "verdict": "MISSED"
+ },
+ {
+  "pair": "attach-partition",
+  "context": "matching CHECK exists",
+  "sql": "alter table p attach partition t for values from (0) to (100000000);",
+  "ms_1k": 0.7,
+  "ms_1m": 0.7,
+  "work": "none",
+  "lock": [
+   "AccessExclusiveLock"
+  ],
+  "slow": false,
+  "squawk": [],
+  "squawk_advice": [
+   "prefer-robust-stmts"
+  ],
+  "messages": {},
+  "squawk_with_schema": [],
+  "verdict": "correct"
+ },
+ {
+  "pair": "attach-partition",
+  "context": "no CHECK",
+  "sql": "alter table p attach partition t for values from (0) to (100000000);",
+  "ms_1k": 0.8,
+  "ms_1m": 37.8,
+  "work": "scan",
+  "lock": [
+   "AccessExclusiveLock"
+  ],
+  "slow": true,
+  "squawk": [],
+  "squawk_advice": [
+   "prefer-robust-stmts"
+  ],
+  "messages": {},
+  "squawk_with_schema": [],
+  "verdict": "MISSED"
+ },
+ {
+  "pair": "new-partition",
+  "context": "no default partition",
+  "sql": "create table p_new partition of p for values from (200000000) to (300000000);",
+  "ms_1k": 0.9,
+  "ms_1m": 0.7,
+  "work": "none",
+  "lock": [
+   "AccessExclusiveLock"
+  ],
+  "slow": false,
+  "squawk": [],
+  "squawk_advice": [
+   "prefer-robust-stmts"
+  ],
+  "messages": {},
+  "squawk_with_schema": [],
+  "verdict": "correct"
+ },
+ {
+  "pair": "new-partition",
+  "context": "rows in default partition",
+  "sql": "create table p_new partition of p for values from (200000000) to (300000000);",
+  "ms_1k": 1.1,
+  "ms_1m": 33.2,
+  "work": "scan",
+  "lock": [
+   "AccessExclusiveLock"
+  ],
+  "slow": true,
+  "squawk": [],
+  "squawk_advice": [
+   "prefer-robust-stmts"
+  ],
+  "messages": {},
+  "squawk_with_schema": [],
+  "verdict": "MISSED"
+ },
+ {
+  "pair": "domain-add-check",
+  "context": "domain unused",
+  "sql": "alter domain d add constraint dc check (value <> '');",
+  "ms_1k": 0.5,
+  "ms_1m": 0.7,
+  "work": "none",
+  "lock": [],
+  "slow": false,
+  "squawk": [
+   "ban-alter-domain-with-add-constraint"
+  ],
+  "squawk_advice": [],
+  "messages": {
+   "ban-alter-domain-with-add-constraint": "domains with constraints have poor support for online migrations"
+  },
+  "squawk_with_schema": [
+   "ban-alter-domain-with-add-constraint"
+  ],
+  "verdict": "FALSE ALARM"
+ },
+ {
+  "pair": "domain-add-check",
+  "context": "domain used by big table",
+  "sql": "alter domain d add constraint dc check (value <> '');",
+  "ms_1k": 1.0,
+  "ms_1m": 34.8,
+  "work": "scan",
+  "lock": [
+   "ShareLock"
+  ],
+  "slow": true,
+  "squawk": [
+   "ban-alter-domain-with-add-constraint"
+  ],
+  "squawk_advice": [],
+  "messages": {
+   "ban-alter-domain-with-add-constraint": "domains with constraints have poor support for online migrations"
+  },
+  "squawk_with_schema": [
+   "ban-alter-domain-with-add-constraint"
+  ],
+  "verdict": "correct"
+ }
+]

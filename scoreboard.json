@@ -1,0 +1,3621 @@
+{
+ "seed": 1,
+ "migrations": 185,
+ "judged": 4036,
+ "always": [
+  "add check",
+  "add column +check",
+  "add column +unique",
+  "add column default +references",
+  "add column default volatile",
+  "add column generated stored",
+  "add column identity",
+  "add column serial",
+  "add exclusion",
+  "add foreign key",
+  "add primary key",
+  "add unique",
+  "cluster",
+  "create index"
+ ],
+ "depends": [
+  "add column (domain)",
+  "add column default f()",
+  "add primary key using index",
+  "alter column type",
+  "attach default partition",
+  "attach partition",
+  "create index on partitioned",
+  "create partition of",
+  "domain add check",
+  "domain set not null",
+  "reindex table",
+  "set logged",
+  "set not null",
+  "set unlogged"
+ ],
+ "never": [
+  "add check not valid",
+  "add column",
+  "add column +references",
+  "add column default stable",
+  "add foreign key not valid",
+  "add unique using index",
+  "create trigger",
+  "domain add check not valid",
+  "drop column",
+  "drop constraint",
+  "drop default",
+  "drop not null",
+  "enable rls",
+  "rename column",
+  "replica identity full",
+  "set default",
+  "set fillfactor",
+  "set statistics",
+  "validate constraint"
+ ],
+ "table": {
+  "add check": {
+   "Squawk": "yes",
+   "Eugene": "yes",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "add column +check": {
+   "Squawk": "no",
+   "Eugene": "yes",
+   "pgfence": "yes",
+   "MigrationPilot": "partly"
+  },
+  "add column +unique": {
+   "Squawk": "yes",
+   "Eugene": "no",
+   "pgfence": "yes",
+   "MigrationPilot": "no"
+  },
+  "add column default +references": {
+   "Squawk": "yes",
+   "Eugene": "yes",
+   "pgfence": "yes",
+   "MigrationPilot": "no"
+  },
+  "add column default volatile": {
+   "Squawk": "yes",
+   "Eugene": "no",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "add column generated stored": {
+   "Squawk": "yes",
+   "Eugene": "yes",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "add column identity": {
+   "Squawk": "yes",
+   "Eugene": "no",
+   "pgfence": "yes",
+   "MigrationPilot": "no"
+  },
+  "add column serial": {
+   "Squawk": "yes",
+   "Eugene": "yes",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "add exclusion": {
+   "Squawk": "no",
+   "Eugene": "yes",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "add foreign key": {
+   "Squawk": "yes",
+   "Eugene": "yes",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "add primary key": {
+   "Squawk": "yes",
+   "Eugene": "yes",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "add unique": {
+   "Squawk": "yes",
+   "Eugene": "yes",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "cluster": {
+   "Squawk": "no",
+   "Eugene": "no",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "create index": {
+   "Squawk": "yes",
+   "Eugene": "yes",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "add column (domain)": {
+   "Squawk": "no",
+   "Eugene": "no",
+   "pgfence": "yes",
+   "MigrationPilot": "no"
+  },
+  "add column default f()": {
+   "Squawk": "yes",
+   "Eugene": "no",
+   "pgfence": "yes",
+   "MigrationPilot": "no"
+  },
+  "add primary key using index": {
+   "Squawk": "no",
+   "Eugene": "yes",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "alter column type": {
+   "Squawk": "yes",
+   "Eugene": "yes",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "attach default partition": {
+   "Squawk": "no",
+   "Eugene": "no",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "attach partition": {
+   "Squawk": "no",
+   "Eugene": "no",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "create index on partitioned": {
+   "Squawk": "yes",
+   "Eugene": "yes",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "create partition of": {
+   "Squawk": "no",
+   "Eugene": "no",
+   "pgfence": "yes",
+   "MigrationPilot": "no"
+  },
+  "domain add check": {
+   "Squawk": "yes",
+   "Eugene": "no",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "domain set not null": {
+   "Squawk": "no",
+   "Eugene": "no",
+   "pgfence": "yes",
+   "MigrationPilot": "no"
+  },
+  "reindex table": {
+   "Squawk": "yes",
+   "Eugene": "no",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "set logged": {
+   "Squawk": "no",
+   "Eugene": "no",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "set not null": {
+   "Squawk": "yes",
+   "Eugene": "yes",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  },
+  "set unlogged": {
+   "Squawk": "no",
+   "Eugene": "no",
+   "pgfence": "yes",
+   "MigrationPilot": "yes"
+  }
+ },
+ "false_alarms": {
+  "Squawk": [
+   "add column +references",
+   "domain add check not valid"
+  ],
+  "Eugene": [
+   "add column +references"
+  ],
+  "pgfence": [],
+  "MigrationPilot": [
+   "add column default stable",
+   "add unique using index"
+  ]
+ },
+ "twin_table": {
+  "add column (domain)": {
+   "Eugene": "yes",
+   "pgfence": "partly",
+   "MigrationPilot": "no"
+  },
+  "add column default f()": {
+   "Eugene": "yes",
+   "pgfence": "no",
+   "MigrationPilot": "no"
+  },
+  "add primary key using index": {
+   "Eugene": "no",
+   "pgfence": "no",
+   "MigrationPilot": "no"
+  },
+  "alter column type": {
+   "Eugene": "yes",
+   "pgfence": "partly",
+   "MigrationPilot": "no"
+  },
+  "attach default partition": {
+   "Eugene": "no",
+   "pgfence": "no",
+   "MigrationPilot": "no"
+  },
+  "attach partition": {
+   "Eugene": "no",
+   "pgfence": "no",
+   "MigrationPilot": "no"
+  },
+  "create index on partitioned": {
+   "Eugene": "no",
+   "pgfence": "no",
+   "MigrationPilot": "no"
+  },
+  "create partition of": {
+   "Eugene": "no",
+   "pgfence": "no",
+   "MigrationPilot": "no"
+  },
+  "domain add check": {
+   "Eugene": "yes",
+   "pgfence": "no",
+   "MigrationPilot": "no"
+  },
+  "domain set not null": {
+   "Eugene": "yes",
+   "pgfence": "no",
+   "MigrationPilot": "no"
+  },
+  "reindex table": {
+   "Eugene": "no",
+   "pgfence": "no",
+   "MigrationPilot": "no"
+  },
+  "set logged": {
+   "Eugene": "yes",
+   "pgfence": "no",
+   "MigrationPilot": "no"
+  },
+  "set not null": {
+   "Eugene": "yes",
+   "pgfence": "no",
+   "MigrationPilot": "no"
+  },
+  "set unlogged": {
+   "Eugene": "yes",
+   "pgfence": "no",
+   "MigrationPilot": "no"
+  }
+ },
+ "twins": [
+  {
+   "kind": "add column (domain) default stable",
+   "sql": "alter table t add column x d default 'x';",
+   "cause": {
+    "d_check": [
+     "none",
+     "not null"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "not null",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": []
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [],
+     "MigrationPilot": []
+    }
+   }
+  },
+  {
+   "kind": "add column (domain) default stable",
+   "sql": "alter table t add column x d default 'x';",
+   "cause": {
+    "d_check": [
+     "none",
+     "check"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "check",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": []
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [
+      "add-column-constrained-domain/HIGH"
+     ],
+     "MigrationPilot": []
+    }
+   }
+  },
+  {
+   "kind": "add column (domain) default stable",
+   "sql": "alter table t add column x d default 'x' not null;",
+   "cause": {
+    "d_check": [
+     "none",
+     "not null"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "not null",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": []
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [],
+     "MigrationPilot": []
+    }
+   }
+  },
+  {
+   "kind": "add column (domain)",
+   "sql": "alter table t add column x d;",
+   "cause": {
+    "d_check": [
+     "none",
+     "check"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "check",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": []
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [
+      "add-column-constrained-domain/HIGH"
+     ],
+     "MigrationPilot": []
+    }
+   }
+  },
+  {
+   "kind": "add column (domain) default stable",
+   "sql": "alter table t add column x d default 'x' not null;",
+   "cause": {
+    "d_check": [
+     "none",
+     "check"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "check",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": []
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [
+      "add-column-constrained-domain/HIGH"
+     ],
+     "MigrationPilot": []
+    }
+   }
+  },
+  {
+   "kind": "add column default f()",
+   "sql": "alter table t add column x int default f();",
+   "cause": {
+    "f_volatility": [
+     "immutable",
+     "volatile"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "volatile",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "add-column-non-constant-default/HIGH"
+     ],
+     "MigrationPilot": []
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [
+      "add-column-non-constant-default/HIGH"
+     ],
+     "MigrationPilot": []
+    }
+   }
+  },
+  {
+   "kind": "add column default f()",
+   "sql": "alter table t add column x int default f() not null;",
+   "cause": {
+    "f_volatility": [
+     "immutable",
+     "volatile"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "volatile",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "add-column-non-constant-default/HIGH"
+     ],
+     "MigrationPilot": []
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [
+      "add-column-non-constant-default/HIGH"
+     ],
+     "MigrationPilot": []
+    }
+   }
+  },
+  {
+   "kind": "add column default f()",
+   "sql": "alter table t add column x bigint default f() not null;",
+   "cause": {
+    "f_volatility": [
+     "immutable",
+     "volatile"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "volatile",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "add-column-non-constant-default/HIGH"
+     ],
+     "MigrationPilot": []
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [
+      "add-column-non-constant-default/HIGH"
+     ],
+     "MigrationPilot": []
+    }
+   }
+  },
+  {
+   "kind": "add column default f()",
+   "sql": "alter table t add column x bigint default f();",
+   "cause": {
+    "f_volatility": [
+     "immutable",
+     "volatile"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "volatile",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "add-column-non-constant-default/HIGH"
+     ],
+     "MigrationPilot": []
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [
+      "add-column-non-constant-default/HIGH"
+     ],
+     "MigrationPilot": []
+    }
+   }
+  },
+  {
+   "kind": "add column default f()",
+   "sql": "alter table t add column x numeric(10,2) default f() not null;",
+   "cause": {
+    "f_volatility": [
+     "immutable",
+     "volatile"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "volatile",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "add-column-non-constant-default/HIGH"
+     ],
+     "MigrationPilot": []
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [
+      "add-column-non-constant-default/HIGH"
+     ],
+     "MigrationPilot": []
+    }
+   }
+  },
+  {
+   "kind": "add primary key using index",
+   "sql": "alter table t add constraint t_pk primary key using index t_idx;",
+   "cause": {
+    "id_null": [
+     "not null",
+     "nullable"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "unique",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "not null",
+    "id_index": "unique",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [
+      "E1"
+     ],
+     "pgfence": [
+      "add-pk-using-index/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E1",
+      "E2"
+     ],
+     "pgfence": [
+      "add-pk-using-index/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alter column type",
+   "sql": "alter table t alter column a type char(10) using a::char(10);",
+   "cause": {
+    "a_type": [
+     "char(10)",
+     "timestamptz"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "timestamptz",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "char(10)",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "alter-column-type/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E5",
+      "E6"
+     ],
+     "pgfence": [
+      "alter-column-type/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alter column type",
+   "sql": "alter table t alter column a type varchar(200) using a::varchar(200);",
+   "cause": {
+    "a_type": [
+     "varchar(200)",
+     "date"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "date",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "varchar(200)",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E5",
+      "E6"
+     ],
+     "pgfence": [
+      "alter-column-type/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alter column type",
+   "sql": "alter table t alter column a type smallint using a::smallint;",
+   "cause": {
+    "a_type": [
+     "smallint",
+     "int"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "int",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "smallint",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": [
+      "MP007/critical",
+      "MP044/warning",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E5",
+      "E6"
+     ],
+     "pgfence": [
+      "alter-column-type/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "MP044/warning",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alter column type",
+   "sql": "alter table t alter column a type varchar using a::varchar;",
+   "cause": {
+    "a_type": [
+     "varchar(200)",
+     "numeric(10,2)"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "numeric(10,2)",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "varchar(200)",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E5",
+      "E6"
+     ],
+     "pgfence": [
+      "alter-column-type/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alter column type",
+   "sql": "alter table t alter column a type int using a::int;",
+   "cause": {
+    "a_type": [
+     "int",
+     "jsonb"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "jsonb",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "int",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": [
+      "MP007/critical",
+      "MP044/warning",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E5",
+      "E6"
+     ],
+     "pgfence": [
+      "alter-column-type/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "MP044/warning",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alter column type",
+   "sql": "alter table t alter column a type varchar;",
+   "cause": {
+    "a_type": [
+     "text",
+     "smallint"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "smallint",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E5",
+      "E6"
+     ],
+     "pgfence": [
+      "alter-column-type/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alter column type",
+   "sql": "alter table t alter column a type varchar(50);",
+   "cause": {
+    "a_type": [
+     "varchar(50)",
+     "numeric(10,4)"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "numeric(10,4)",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "varchar(50)",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E5",
+      "E6"
+     ],
+     "pgfence": [
+      "alter-column-type/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alter column type",
+   "sql": "alter table t alter column a type varchar(50) using a::varchar(50);",
+   "cause": {
+    "a_check": [
+     "none",
+     "validated"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "varchar(50)",
+    "a_null": "nullable",
+    "a_check": "validated",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "varchar(50)",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E1"
+     ],
+     "pgfence": [
+      "alter-column-type/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alter column type",
+   "sql": "alter table t alter column a type text;",
+   "cause": {
+    "a_check": [
+     "none",
+     "validated"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "validated",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E1"
+     ],
+     "pgfence": [
+      "alter-column-type/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alter column type",
+   "sql": "alter table t alter column a type timestamp using a::timestamp;",
+   "cause": {
+    "a_check": [
+     "not valid",
+     "validated"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "timestamp",
+    "a_null": "nullable",
+    "a_check": "validated",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "timestamp",
+    "a_null": "nullable",
+    "a_check": "not valid",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "alter-column-type/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E1"
+     ],
+     "pgfence": [
+      "alter-column-type/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alter column type",
+   "sql": "alter table t alter column a type varchar(200);",
+   "cause": {
+    "a_check": [
+     "none",
+     "validated"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "varchar(50)",
+    "a_null": "nullable",
+    "a_check": "validated",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "varchar(50)",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E1"
+     ],
+     "pgfence": [
+      "alter-column-type/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alter column type",
+   "sql": "alter table t alter column a type json;",
+   "cause": {
+    "a_check": [
+     "none",
+     "validated"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "json",
+    "a_null": "nullable",
+    "a_check": "validated",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "json",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E1"
+     ],
+     "pgfence": [
+      "alter-column-type/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alter column type",
+   "sql": "alter table t alter column a type numeric(10,2);",
+   "cause": {
+    "a_check": [
+     "none",
+     "validated"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "numeric(10,2)",
+    "a_null": "nullable",
+    "a_check": "validated",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "numeric(10,2)",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E1"
+     ],
+     "pgfence": [
+      "alter-column-type/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "alter column type",
+   "sql": "alter table t alter column a type uuid using a::uuid;",
+   "cause": {
+    "a_check": [
+     "none",
+     "validated"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "uuid",
+    "a_null": "nullable",
+    "a_check": "validated",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "uuid",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E1"
+     ],
+     "pgfence": [
+      "alter-column-type/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP007/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "attach default partition",
+   "sql": "alter table p attach partition t default;",
+   "cause": {
+    "other_partition": [
+     "no",
+     "yes"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "yes",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "attach-partition/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP072/warning",
+      "MP094/warning"
+     ]
+    },
+    "slow": {
+     "Eugene": [],
+     "pgfence": [
+      "attach-partition/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP072/warning",
+      "MP094/warning"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "attach partition",
+   "sql": "alter table p attach partition t for values from (0) to (1000000000);",
+   "cause": {
+    "default_partition": [
+     "none",
+     "rows"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "p_def"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "range",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "rows",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "range",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "attach-partition/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP072/warning",
+      "MP094/warning"
+     ]
+    },
+    "slow": {
+     "Eugene": [],
+     "pgfence": [
+      "attach-partition/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP072/warning",
+      "MP094/warning"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "attach partition",
+   "sql": "alter table p attach partition t for values from (0) to (1000000000);",
+   "cause": {
+    "id_check": [
+     "range",
+     "none"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "range",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "attach-partition/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP072/warning",
+      "MP094/warning"
+     ]
+    },
+    "slow": {
+     "Eugene": [],
+     "pgfence": [
+      "attach-partition/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP072/warning",
+      "MP094/warning"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "create index on partitioned",
+   "sql": "create index i9 on p(id);",
+   "cause": {
+    "default_partition": [
+     "empty",
+     "rows + check"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "ShareLock",
+   "tables": [
+    "p_def"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "rows + check",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "empty",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [
+      "E6"
+     ],
+     "pgfence": [
+      "create-index-partitioned-parent/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP001/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E6"
+     ],
+     "pgfence": [
+      "create-index-partitioned-parent/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP001/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "create index on partitioned",
+   "sql": "create index i9 on p(id);",
+   "cause": {
+    "default_partition": [
+     "none",
+     "rows"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "ShareLock",
+   "tables": [
+    "p_def"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "rows",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [
+      "E6"
+     ],
+     "pgfence": [
+      "create-index-partitioned-parent/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP001/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E6"
+     ],
+     "pgfence": [
+      "create-index-partitioned-parent/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP001/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "create index on partitioned",
+   "sql": "create index i9 on p(id);",
+   "cause": {
+    "default_partition": [
+     "none",
+     "rows + check"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "ShareLock",
+   "tables": [
+    "p_def"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "rows + check",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [
+      "E6"
+     ],
+     "pgfence": [
+      "create-index-partitioned-parent/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP001/critical",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E6"
+     ],
+     "pgfence": [
+      "create-index-partitioned-parent/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP001/critical",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "create partition of",
+   "sql": "create table p_new partition of p for values from (1000000000) to (1100000000);",
+   "cause": {
+    "default_partition": [
+     "empty",
+     "rows"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "p_def"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "rows",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "empty",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "create-table-partition-of/MEDIUM"
+     ],
+     "MigrationPilot": []
+    },
+    "slow": {
+     "Eugene": [],
+     "pgfence": [
+      "create-table-partition-of/MEDIUM"
+     ],
+     "MigrationPilot": []
+    }
+   }
+  },
+  {
+   "kind": "create partition of",
+   "sql": "create table p_new partition of p for values from (1000000000) to (1100000000);",
+   "cause": {
+    "default_partition": [
+     "rows + check",
+     "rows"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "p_def"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "rows",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "rows + check",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "create-table-partition-of/MEDIUM"
+     ],
+     "MigrationPilot": []
+    },
+    "slow": {
+     "Eugene": [],
+     "pgfence": [
+      "create-table-partition-of/MEDIUM"
+     ],
+     "MigrationPilot": []
+    }
+   }
+  },
+  {
+   "kind": "domain add check",
+   "sql": "alter domain d add constraint d9 check (length(value) < 99);",
+   "cause": {
+    "d_used": [
+     "no",
+     "yes"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "ShareLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "yes",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "ban-alter-domain-add-constraint/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP043/warning"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E6"
+     ],
+     "pgfence": [
+      "ban-alter-domain-add-constraint/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP043/warning"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "domain set not null",
+   "sql": "alter domain d set not null;",
+   "cause": {
+    "d_used": [
+     "no",
+     "yes"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "ShareLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "yes",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "alter-domain-validate/HIGH"
+     ],
+     "MigrationPilot": []
+    },
+    "slow": {
+     "Eugene": [
+      "E6"
+     ],
+     "pgfence": [
+      "alter-domain-validate/HIGH"
+     ],
+     "MigrationPilot": []
+    }
+   }
+  },
+  {
+   "kind": "reindex table",
+   "sql": "reindex table t;",
+   "cause": {
+    "id_index": [
+     "none",
+     "pk"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "ShareLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "pk",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [
+      "reindex-non-concurrent/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP021/warning",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [
+      "reindex-non-concurrent/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP021/warning",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "reindex table",
+   "sql": "reindex table t;",
+   "cause": {
+    "a_index": [
+     "none",
+     "btree"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "ShareLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "btree",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [
+      "reindex-non-concurrent/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP021/warning",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [
+      "reindex-non-concurrent/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP021/warning",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "set logged",
+   "sql": "alter table t set logged;",
+   "cause": {
+    "persistence": [
+     "logged",
+     "unlogged"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "unlogged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "set-logged-unlogged/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP047/critical"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [
+      "set-logged-unlogged/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP047/critical"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "set not null",
+   "sql": "alter table t alter column a set not null;",
+   "cause": {
+    "a_null": [
+     "not null",
+     "nullable"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "not null",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "alter-column-set-not-null/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP002/critical",
+      "MP018/warning",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E2"
+     ],
+     "pgfence": [
+      "alter-column-set-not-null/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP002/critical",
+      "MP018/warning",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "set not null",
+   "sql": "alter table t alter column id set not null;",
+   "cause": {
+    "id_index": [
+     "pk",
+     "none"
+    ],
+    "id_check": [
+     "not null",
+     "none"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "pk",
+    "id_check": "not null",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "alter-column-set-not-null/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP002/critical",
+      "MP018/warning",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E2"
+     ],
+     "pgfence": [
+      "alter-column-set-not-null/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP002/critical",
+      "MP018/warning",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "set not null",
+   "sql": "alter table t alter column id set not null;",
+   "cause": {
+    "id_null": [
+     "not null",
+     "nullable"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "not null",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "alter-column-set-not-null/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP002/critical",
+      "MP018/warning",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E2"
+     ],
+     "pgfence": [
+      "alter-column-set-not-null/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP002/critical",
+      "MP018/warning",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "set not null",
+   "sql": "alter table t alter column a set not null;",
+   "cause": {
+    "a_check": [
+     "validated",
+     "none"
+    ]
+   },
+   "always_slow": false,
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "validated",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "alter-column-set-not-null/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP002/critical",
+      "MP018/warning",
+      "long-lock-yes"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E2"
+     ],
+     "pgfence": [
+      "alter-column-set-not-null/MEDIUM"
+     ],
+     "MigrationPilot": [
+      "MP002/critical",
+      "MP018/warning",
+      "long-lock-yes"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "set unlogged",
+   "sql": "alter table t set unlogged;",
+   "cause": {
+    "persistence": [
+     "unlogged",
+     "logged"
+    ]
+   },
+   "always_slow": false,
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "tables": [
+    "t"
+   ],
+   "slow_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "logged"
+   },
+   "fast_schema": {
+    "a_type": "text",
+    "a_null": "nullable",
+    "a_check": "none",
+    "a_index": "none",
+    "id_type": "int",
+    "id_null": "nullable",
+    "id_index": "none",
+    "id_check": "none",
+    "c1": "none",
+    "d_check": "none",
+    "d_used": "no",
+    "f_volatility": "immutable",
+    "timezone": "UTC",
+    "default_partition": "none",
+    "other_partition": "no",
+    "child_table": "no",
+    "persistence": "unlogged"
+   },
+   "db": {
+    "fast": {
+     "Eugene": [],
+     "pgfence": [
+      "set-logged-unlogged/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP047/critical"
+     ]
+    },
+    "slow": {
+     "Eugene": [
+      "E10",
+      "E6"
+     ],
+     "pgfence": [
+      "set-logged-unlogged/HIGH"
+     ],
+     "MigrationPilot": [
+      "MP047/critical"
+     ]
+    }
+   }
+  }
+ ],
+ "score": {
+  "Squawk": {
+   "always": 11,
+   "depends": 6,
+   "false": 2,
+   "twins": null
+  },
+  "Eugene": {
+   "always": 10,
+   "depends": 4,
+   "false": 1,
+   "twins": 8
+  },
+  "pgfence": {
+   "always": 14,
+   "depends": 14,
+   "false": 0,
+   "twins": 0
+  },
+  "MigrationPilot": {
+   "always": 10,
+   "depends": 10,
+   "false": 2,
+   "twins": 0
+  }
+ }
+}

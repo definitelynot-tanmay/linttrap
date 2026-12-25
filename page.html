@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LintTrap scoreboard</title>
+<meta name="claude:search" content="Scoreboard comparing four PostgreSQL migration linters (pgfence, MigrationPilot, Squawk, Eugene) with what a real database does. One dark table lists 28 risky schema changes, how long each blocked a million-row table, and which tools missed it; open a row to read what each tool said, or sort by time. Below it, a same-SQL test and the method. Also: migration linter benchmark, leaderboard.">
+<meta name="viewport" content="width=device-width"><meta name="theme-color" content="#151617">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Two inks. Blue is what Postgres did, red is what a tool missed. Everything else is grey. */
+:root{color-scheme:dark;--bg:#151617;--up:#1d1e20;--line:#2e3033;--ink:#ebeae6;--mid:#a3a4a3;--blue:#7ea6cb;--red:#e0502f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/24px "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+main,footer{max-width:1200px;margin-inline:auto;padding-inline:max(16px,4vw)}
+code{font:13px/20px "Red Hat Mono",Menlo,Consolas,monospace;overflow-wrap:anywhere}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08;font-weight:600;letter-spacing:-.02em;margin:0;text-wrap:pretty}
+h2{font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0 0 12px;max-width:66ch}a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--mid)}a:hover{text-decoration-color:currentColor}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.mid{color:var(--mid)}.vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.name{padding-block:24px;font-weight:600;display:flex;justify-content:space-between;gap:16px}.by{font-weight:400;color:var(--mid)}.by a{color:var(--ink)}
+.top{display:grid;grid-template-columns:7fr 5fr;gap:24px 48px;align-items:end;padding-block:40px 48px}.top p:last-child{margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;font-size:14px}
+.sort{display:flex;gap:16px;align-items:center}.sort button{min-height:44px;color:var(--mid)}.sort button:hover{color:var(--ink)}.sort [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+.main .c1{width:36%}.main .ct{width:24%}
+thead th{position:sticky;top:0;z-index:1;background:var(--bg);font-size:14px;line-height:20px;font-weight:500;text-align:left;vertical-align:bottom;padding:12px 8px 12px 0;box-shadow:inset 0 -1px var(--mid)}
+thead b{display:block;font-size:28px;line-height:32px;font-weight:600;letter-spacing:-.02em}
+thead th:has(b){padding-left:8px}tbody{border-bottom:1px solid var(--line)}tbody th{font-weight:400;text-align:left;padding:0}td{padding:8px 8px 8px 0;vertical-align:middle}
+.row button{display:block;width:100%;padding:8px 16px 8px 0;line-height:20px}.row button span{display:block;font-size:14px;color:var(--mid)}.row .ms{display:none}
+.row:hover button>b,.open .row button>b{text-decoration:underline;text-decoration-color:var(--mid);text-underline-offset:3px}.row b{font-weight:500}
+.t{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;font-size:14px;color:var(--blue)}.t i{display:block;height:12px;background:var(--blue);min-width:1px}
+.m{padding:3px 3px 3px 0}.m span{display:block;height:36px;line-height:36px;padding-left:8px;font-size:14px}
+.no span{background:var(--red);color:#170501;font-weight:600}.partly span{box-shadow:inset 0 0 0 2px var(--red);color:var(--ink)}.yes span{color:#8a8d90}
+.more td{padding:4px 0 24px}.more[hidden]{display:none}
+.ev{display:grid;grid-template-columns:4fr 8fr;gap:16px 32px;background:var(--up);padding:20px}.ev p{font-size:14px;line-height:20px;margin:12px 0 0}.ev>div>code{color:var(--ink)}
+dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:12px 16px;font-size:14px;line-height:20px}dt{font-weight:500}dd{margin:0;color:var(--mid)}dt.x{color:#f07a5c}
+section{padding-top:96px}.side{display:grid;grid-template-columns:4fr 8fr;gap:16px 48px}
+.twin .c1{width:46%}.twin td,.twin tbody th{padding-block:10px;font-size:15px;line-height:20px}.twin tbody th span{display:block;color:var(--mid);font-size:14px}.twin .m{padding-block:3px}.twin .q{color:var(--blue)}.twin .yes span{background:var(--ink);color:var(--bg);font-weight:600}.twin .no span{background:none;color:#8a8d90;font-weight:400}.twin .partly span{box-shadow:inset 0 0 0 1px var(--mid)}
+.notes p{margin-bottom:16px}.notes p:last-child{margin:0}
+footer{padding-block:96px 48px;font-size:14px;color:var(--mid)}
+@media(max-width:860px){.top,.side{grid-template-columns:1fr;gap:16px}.top{padding-block:16px 32px}section{padding-top:64px}.ev{grid-template-columns:1fr}
+ .main .ct,.main .tc{display:none}.main .c1{width:auto}.main .cm{width:102px}.main thead th{font-size:13px;padding-right:0}.row .ms{display:block;color:var(--blue)!important}}
+@media(max-width:600px){.main .cm{width:42px}.main .m span{padding:0;font-size:0}.main .yes span::before{content:'';display:block;width:6px;height:6px;margin:15px 0 0 8px;background:#5c5f62}.main thead th:nth-child(n+3) small{writing-mode:vertical-rl;transform:rotate(180deg);height:104px}
+ thead b{font-size:20px;line-height:24px}.ev{padding:16px;margin-inline:0}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}
+ .twin .c1{width:auto}.twin col{width:56px}.twin .tm{width:44px}.twin .m span{padding:0;text-align:center;font-size:13px}.twin .q{white-space:nowrap;font-size:13px}.twin thead small{font-size:13px}.twin thead th:nth-child(n+4) small{writing-mode:vertical-rl;transform:rotate(180deg);height:104px}.twin .m span{height:36px}}
+small{font-size:inherit;display:block}
+</style></head><body><main>
+<div class="name"><span>LintTrap</span><span class="by">by <a href="https://github.com/TanmayRai001">Tanmay Rai</a></span></div>
+<div class="top"><h1>Three of four Postgres migration linters miss changes that lock your table</h1>
+<div><p>A migration linter reads a schema change and warns you if it could block your app. LintTrap generated @@judged@@ cases, ran them on a real PostgreSQL 16 server, and compared what happened with what each tool said.</p>
+<p>It found @@n@@ kinds of change that can block writes for as long as Postgres is working through the table. @@g@@ of them got past at least one tool.</p></div></div>
+<div class="bar"><span class="mid">Red means the tool missed it. Open a row to read what each one said.</span><div class="sort"><span class="mid">Sort by</span><button id="s0" aria-pressed="true">most missed</button><button id="s1" aria-pressed="false">longest block</button></div></div>
+<table class="main" id="main"><colgroup><col class="c1"><col class="ct"><col class="cm"><col class="cm"><col class="cm"><col class="cm"></colgroup>
+<thead><tr><th scope="col">Schema change</th><th scope="col" class="tc">Time blocked, 1&nbsp;million rows</th>@@heads@@</tr></thead>@@rows@@</table>
+
+<section><div class="side"><h2>The same SQL can be instant or slow</h2><div>
+<p>Changing a column to varchar(100) took @@fast@@ on a varchar(50) column and @@slow@@ on a varchar(200) one. The statement is identical, so a linter that reads only the file can't know which it's looking at.</p>
+<p>Three of the tools can connect to your database and check. For @@m@@ kinds of change, each got pairs of databases, one where the statement is slow and one where it's quick. "Yes" means it warned about the slow one and kept quiet about the quick one in every pair. Eugene managed that for @@et@@ of the @@m@@, because it runs the migration and watches the locks. Squawk can't connect to a database.</p></div></div>
+<table class="twin" style="margin-top:32px"><colgroup><col class="c1"><col><col><col class="tm"><col class="tm"><col class="tm"></colgroup><thead><tr><th scope="col">Schema change</th><th scope="col"><small>When quick</small></th><th scope="col"><small>When slow</small></th>@@theads@@</tr></thead>@@twins@@</table></section>
+
+<section class="side"><h2>Warnings about changes that were never slow</h2><div class="notes"><p>@@nv@@ kinds of change stayed quick in every database. @@fa@@</p></div></section>
+<section class="side"><h2>How a miss is decided</h2><div class="notes">
+<p>A change counts as dangerous if Postgres rewrote or read a whole table while holding a lock that stops other sessions writing to it. That comes from Postgres's own lock and statistics tables, not from a stopwatch.</p>
+<p>A tool gets credit for any rule that says the statement scans, rewrites or blocks. Advice about style or timeouts doesn't count for or against it. For two changes, MigrationPilot marks a long lock in its table and then prints "Migration is safe". It gets credit for the table.</p>
+<p>The times are medians of three runs on a table with two or three small columns, on one shared machine. Repeat runs moved by up to about 75% on the shortest ones, so read them as rough sizes. Real tables are usually wider and slower.</p></div></section>
+<section class="side"><h2>What this can't tell you</h2><div class="notes">
+<p>These aren't accuracy rates. A change you'll make once in your career counts the same as one you make every week.</p>
+<p>It covers PostgreSQL 16, one statement at a time, using the tables and types the generator knows about. pgfence's Docker trace mode and MigrationPilot's simulate mode weren't tested. All four tools also check for things that aren't scored here, such as data loss.</p>
+<p>A second run with a different random seed gave the same scores.</p></div></section>
+</main><footer><a href="https://github.com/TanmayRai001/linttrap">Code, data and how to run it</a><br>Tested versions: @@vers@@</footer>
+<script>{
+const T=document.getElementById('main'),R=[...T.tBodies],S=[document.getElementById('s0'),document.getElementById('s1')];
+for(const b of R){const k=b.querySelector('button'),d=b.querySelector('.more');k.onclick=()=>{d.hidden=!d.hidden;k.setAttribute('aria-expanded',!d.hidden);b.classList.toggle('open',!d.hidden)}}
+// the time column is hidden on small screens, so opened rows span one column less
+const small=matchMedia('(max-width:860px)'),span=()=>{for(const c of T.querySelectorAll('.more td'))c.colSpan=small.matches?5:6};small.addEventListener('change',span);span();
+const by=[(a,b)=>a.dataset.i-b.dataset.i,(a,b)=>b.dataset.ms-a.dataset.ms];
+S.forEach((s,i)=>s.onclick=()=>{T.append(...[...R].sort(by[i]));S.forEach((x,j)=>x.setAttribute('aria-pressed',i===j))})
+}</script></body></html>

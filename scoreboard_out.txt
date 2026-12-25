@@ -1,0 +1,44 @@
+seed 1: 4036 judged cases, 185 migrations, 14 always-slow / 14 schema-dependent / 19 never-slow shapes, 82s
+                                                  Squawk          Eugene         pgfence  MigrationPilot
+always slow: warned                                11/14           10/14           14/14           10/14
+schema-dependent: warned                            6/14            4/14           14/14           10/14
+never slow: warned anyway                           2/19            1/19            0/19            2/19
+twins told apart, with db access            no such mode            8/14            0/14            0/14
+
+NOT FULLY CAUGHT
+  always  add column +check                             no             yes             yes          partly
+  always  add column +unique                           yes              no             yes              no
+  always  add column default +references               yes             yes             yes              no
+  always  add column default volatile                  yes              no             yes             yes
+  always  add column identity                          yes              no             yes              no
+  always  add exclusion                                 no             yes             yes             yes
+  always  cluster                                       no              no             yes             yes
+  depends add column (domain)                           no              no             yes              no
+  depends add column default f()                       yes              no             yes              no
+  depends add primary key using index                   no             yes             yes             yes
+  depends attach default partition                      no              no             yes             yes
+  depends attach partition                              no              no             yes             yes
+  depends create partition of                           no              no             yes              no
+  depends domain add check                             yes              no             yes             yes
+  depends domain set not null                           no              no             yes              no
+  depends reindex table                                yes              no             yes             yes
+  depends set logged                                    no              no             yes             yes
+  depends set unlogged                                  no              no             yes             yes
+
+WARNED, NEVER SLOW: {"Squawk": ["add column +references", "domain add check not valid"], "Eugene": ["add column +references"], "pgfence": [], "MigrationPilot": ["add column default stable", "add unique using index"]}
+
+TWINS TOLD APART, WITH DATABASE ACCESS (43 pairs; yes = every pair: warned on the slow twin, quiet on the fast one)
+  add column (domain)                                  yes          partly              no
+  add column default f()                               yes              no              no
+  add primary key using index                           no              no              no
+  alter column type                                    yes          partly              no
+  attach default partition                              no              no              no
+  attach partition                                      no              no              no
+  create index on partitioned                           no              no              no
+  create partition of                                   no              no              no
+  domain add check                                     yes              no              no
+  domain set not null                                  yes              no              no
+  reindex table                                         no              no              no
+  set logged                                           yes              no              no
+  set not null                                         yes              no              no
+  set unlogged                                         yes              no              no
