@@ -1,12 +1,8 @@
-"""scoreboard.json + evidence.json + page.html -> index.html, which needs only the img/ folder next to it.
-With --lit FILE it also writes what render_art.py needs to redraw the pictures."""
-import html, json, os, subprocess, sys
-from linters import BIN, HERE
-D = json.load(open("scoreboard.json")); EV = json.load(open("evidence.json"))
+"""scoreboard.json + evidence.json + history.json + page.html -> index.html, which needs only the img/ folder next to it.
+Also fills in the scores in README.md, and lit.json, which says what the pictures must show. Prints the pictures that have to be redrawn."""
+import datetime, html, json, os, re
+D, EV, VER, HIST = (json.load(open(f + ".json")) for f in ("scoreboard", "evidence", "versions", "history"))
 TOOLS = ["pgfence", "MigrationPilot", "Squawk", "Eugene"]
-pkg = lambda p: json.load(open(f"{HERE}/tools/node_modules/{p}/package.json"))["version"]
-ver = lambda t: subprocess.run([BIN[t], "--version"], text=True, capture_output=True).stdout.split()[-1]
-VER = {"pgfence": pkg("@flvmnt/pgfence"), "MigrationPilot": pkg("migrationpilot"), "Squawk": ver("Squawk"), "Eugene": ver("Eugene")}
 NAMES = {  # shape -> (plain name, example)
  "add check": ("Add a CHECK rule", "ADD CONSTRAINT c CHECK (…)"), "add column +check": ("Add a column with a CHECK rule", "ADD COLUMN x int CHECK (…)"),
  "add column +unique": ("Add a unique column", "ADD COLUMN x int UNIQUE"), "add column default +references": ("Add a linked column with a default", "ADD COLUMN x int DEFAULT 1 REFERENCES r(id)"),
@@ -24,12 +20,14 @@ NAMES = {  # shape -> (plain name, example)
 E = html.escape; T = D["table"]; danger = D["always"] + D["depends"]; n = len(danger); seen = {t: sum(T[s][t] == "yes" for s in danger) for t in TOOLS}
 REPO = {"pgfence": "flvmnt/pgfence", "MigrationPilot": "mickelsamuel/migrationpilot", "Squawk": "sbdchd/squawk", "Eugene": "kaaveland/eugene"}
 bad = lambda s: sum(T[s][t] != "yes" for t in TOOLS)
-low = lambda s: E(NAMES[s][0][0].lower() + NAMES[s][0][1:])
+name = lambda s: NAMES[s][0] if s in NAMES else s[0].upper() + s[1:]
+low = lambda s: E(name(s)[0].lower() + name(s)[1:])
 def listed(x): return x[0] if len(x) == 1 else ", ".join(x[:-1]) + " and " + x[-1]
 gaps = [s for s in danger if bad(s)]; clean = [s for s in danger if not bad(s)]
 tw = D["twin_table"]; told = {t: [v[t] for v in tw.values()] for t in TOOLS if t != "Squawk"}
-# The headlines state results, so refuse to build if a new run changes them.
-assert [t for t in TOOLS if seen[t] == n] == ["pgfence"] and [t for t in told if "yes" in told[t]] == ["Eugene"] and min(seen, key=seen.get) == "Eugene", "results changed: rewrite the headlines"
+behind = sum(seen[t] < n for t in TOOLS); assert behind, "no linter misses anything any more: write a new headline"
+HEAD = {1: ("One of four", "linters misses"), 2: ("Two of four", "linters miss"), 3: ("Three of four", "linters miss"), 4: ("All four", "linters miss")}[behind]
+NUM = lambda k: ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][k] if k < 10 else str(k)
 
 def ms(x): return f"{x/1000:.1f} s" if x >= 995 else f"{float(f'{x:.2g}'):g} ms"
 WORD = {"yes": "spotted", "no": "missed", "partly": "spotted sometimes"}
@@ -63,17 +61,59 @@ def linter(k, t):   # one tall card per tool; its picture is a tray with a lit t
     go = f"See what {t} missed" if no else "See all the changes"
     return (f'<li><button data-go="{f"no{k}" if no else "all"}"><span class="shot"><img src="img/tray-{t.lower()}.webp" width="760" height="940" loading="lazy" alt="A tray of {n} tiles, {seen[t]} of them lit"></span><span class="nmr"><span>{t}</span><span>{seen[t]} of {n}</span></span><span class="tx">{text}</span><span class="go">{go}</span></button></li>')
 STEP = "add column identity"; se = EV[STEP]; assert se["work"] == "rewrite" and se["lock"] == "AccessExclusiveLock"   # the change followed in "How it works"
-assert [T[STEP][t] for t in TOOLS] == ["yes", "no", "yes", "no"]   # img/ask.webp shows exactly this
-assert fast_sql["sql"].endswith("varchar(100);") and max(EV[s]["fast_ms"] for s in tw) < 1 and told["pgfence"].count("partly") == 2
+assert fast_sql["sql"].endswith("varchar(100);") and max(EV[s]["fast_ms"] for s in tw) < 1
+hit, miss = [t for t in TOOLS if se["said"][t][0]], [t for t in TOOLS if not se["said"][t][0]]
+asked = f"{listed(hit)} warned about it. {listed(miss)} didn't." if hit and miss else "All four warned about it." if hit else "None of them warned about it."
+askalt = "Four spheres facing one glowing row; " + (f"{listed([['the first', 'the second', 'the third', 'the fourth'][TOOLS.index(t)] for t in hit])} {'is' if len(hit) == 1 else 'are'} lit" if hit else "none are lit")
+def managed(t):
+    y, p = told[t].count("yes"), told[t].count("partly"); return " and ".join(([f"for {NUM(y)}"] if y else []) + ([f"sometimes for {NUM(p)}"] if p else [])) or "for none"
+best, *rest = sorted(told, key=lambda t: (-told[t].count("yes"), -told[t].count("partly")))
+twintext = f"Of {len(tw)} changes like this, {best} warned about the slow case and stayed quiet about the quick one {managed(best)}. " + f"{rest[0]} managed it {managed(rest[0])}, and {rest[1]} {managed(rest[1])}."
+tabled = sum(any(x.startswith("No rule fired. Its risk table") for x in EV[s]["said"]["MigrationPilot"][1]) for s in danger)
+mpnote = f' For {NUM(tabled)} change{"s" * (tabled > 1)}, MigrationPilot marks a long lock in its table although none of its rules fire. It gets credit for the table.' if tabled else ""
+
+def day(iso, year=True): d = datetime.date.fromisoformat(iso); return f"{d.day} {d:%B}" + (f" {d.year}" if year else "")
+SAYS = {"yes": "now spots", "no": "now misses", "partly": "now only sometimes spots"}
+def news(h, p):   # what changed in run h compared with run p, in words
+    out = [f"PostgreSQL went from {p['postgres']} to {h['postgres']}."] if h["postgres"] != p["postgres"] else []
+    for t in TOOLS:
+        for k, w in SAYS.items():
+            if x := [low(c["change"]) for c in h["changes"] if c["tool"] == t and c.get("now") == k]: out.append(f"{t} {w}: {listed(x)}.")
+        for k, w in ((True, "now also warns about the harmless"), (False, "no longer warns about the harmless")):
+            if x := [low(c["change"]) for c in h["changes"] if c["tool"] == t and c.get("false_alarm") == k]: out.append(f"{t} {w}: {listed(x)}.")
+        if h["versions"][t] != p["versions"][t] and not any(c["tool"] == t for c in h["changes"]): out.append(f"{t} {E(h['versions'][t])} came out and scored the same.")
+    return out
+def runs():   # one card per run that brought something new, newest first; quiet runs are only counted
+    cards = []
+    for i, h in enumerate(HIST):
+        p = HIST[i - 1] if i else h; x = news(h, p) if i else ["The first run."]
+        if x: cards.append([h, p, x, 0])
+        else: cards[-1][3] += 1
+    out = ""
+    for h, p, x, quiet in cards[:-13:-1]:
+        cells = "".join(f'<div{" class=new" if (h["versions"][t], h["score"][t]) != (p["versions"][t], p["score"][t]) else ""}><b>{h["score"][t]["spotted"]}</b>{t}<small>{E(h["versions"][t])}</small></div>' for t in TOOLS)
+        same = f'<small>Same result in {quiet} later run{"s" * (quiet > 1)}.</small>' if quiet else ""
+        out += f'<li><div class="when"><h3>{day(h["date"])}</h3>{same}</div>{cells}<p>{"".join(f"<span>{y}</span>" for y in x)}</p></li>'
+    return out
+H = HIST[-1]; calm = len(HIST) > 1 and not news(H, HIST[-2])
+last = f'The last run was on {day(H["date"])}' + (", and nothing had changed." if calm else ".") + "".join(f" {t} {E(v)} is out, but it isn't scored yet." for t, v in H["held"].items())
 rw = sum(EV[s]["work"] == "rewrite" for s in danger)
-fill = dict(judged=f"{D['judged']:,}", n=n, g=len(gaps), m=len(tw), et=told["Eugene"].count("yes"), nv=len(D["never"]), rw=rw, sc=n - rw, reads=sum(map(TAGS["reads"], danger)), top=ms(max(EV[s]["ms"] for s in danger)),
+fill = dict(judged=f"{D['judged']:,}", n=n, g=len(gaps), m=len(tw), twintext=twintext, nv=len(D["never"]), rw=rw, sc=n - rw, reads=sum(map(TAGS["reads"], danger)), top=ms(max(EV[s]["ms"] for s in danger)),
     linters="".join(linter(k, t) for k, t in enumerate(TOOLS)),
     tabs="".join(f'<button data-f="{k}" aria-pressed="{str(k == "all").lower()}">{TABNAME[k]} <span>{sum(map(f, danger))}</span></button>' for k, f in TAGS.items()), names="".join(f"<span><i>{t}</i></span>" for t in TOOLS),
     rows="".join(row(i, s) for i, s in enumerate(order)), fast=ms(fast_sql["fast_ms"]), slow=ms(fast_sql["ms"]), twins="".join(twin(s) for s in sorted(tw, key=lambda s: ("yes" not in tw[s].values(), -EV[s]["ms"]))),
-    ssql=E(se["sql"]), sms=ms(se["ms"]), shit=listed([t for t in TOOLS if T[STEP][t] == "yes"]), smiss=listed([t for t in TOOLS if T[STEP][t] == "no"]),
+    ssql=E(se["sql"]), sms=ms(se["ms"]), asked=asked, askalt=askalt, mpnote=mpnote, head1=HEAD[0], head2=HEAD[1], runs=runs(), last=last,
     fa="".join(f"<dt>{t}</dt><dd><b>{len(x)}</b> {listed([low(s) for s in x]) if x else 'none'}</dd>" for t, x in fa), vers=", ".join(f'<a href="https://github.com/{REPO[t]}">{t}</a> {VER[t]}' for t in TOOLS),
     data=json.dumps(dict(tools=TOOLS, p=[panel(s) for s in order])).replace("<", "\\u003c"))
-if "--lit" in sys.argv: json.dump({t: [T[s][t] for s in order] for t in TOOLS}, open(sys.argv[sys.argv.index("--lit") + 1], "w"))
+lit = {**{t: [T[s][t] for s in order] for t in TOOLS}, "ask": [t in hit for t in TOOLS]}; old = json.load(open("lit.json")) if os.path.exists("lit.json") else {}
+redraw = ["ask" if k == "ask" else f"tray-{k.lower()}" for k in lit if lit[k] != old.get(k)]
+json.dump(lit, open("lit.json", "w")); open("redraw.txt", "w").write(" ".join(redraw))   # redraw.txt is not kept in git
 page = open("page.html").read()
 for k, v in fill.items(): page = page.replace(f"@@{k}@@", str(v))
-assert "@@" not in page; open("index.html", "w").write(page); print("index.html", len(page), seen, {t: v.count("yes") for t, v in told.items()})
+assert "@@" not in page; open("index.html", "w").write(page); print("index.html", len(page), seen, {t: v.count("yes") for t, v in told.items()}, "redraw:", redraw or "nothing")
+sc = D["score"]; a, d, nv = len(D["always"]), len(D["depends"]), len(D["never"])
+def twins_cell(t): return "no such mode" if t not in told else f"{told[t].count('yes')}/{len(tw)}" + (f" ({p} partly)" if (p := told[t].count("partly")) else "")
+rows = [("Always-slow kinds of change warned about", lambda t: f"{sc[t]['always']}/{a}"), ("Schema-dependent kinds warned about", lambda t: f"{sc[t]['depends']}/{d}"), ("Never-slow kinds warned about anyway", lambda t: f"{sc[t]['false']}/{nv}"), ("Twins told apart, with database access", twins_cell)]
+table = "\n".join(["| | " + " | ".join(f"{t} {VER[t]}" for t in TOOLS) + " |", "|---" * 5 + "|"] + [f"| {k} | " + " | ".join(f(t) for t in TOOLS) + " |" for k, f in rows])
+block = f"**{len(gaps)} of the {n} kinds of dangerous change it found get past at least one linter.** Last run: {day(H['date'])}, PostgreSQL {H['postgres']}.\n\n{table}"
+readme, k = re.subn(r"(<!-- scores: build_page.py writes this part -->\n).*?(\n<!-- /scores -->)", lambda m: m[1] + block + m[2], open("README.md").read(), flags=re.S); assert k == 1; open("README.md", "w").write(readme)

@@ -1,0 +1,94 @@
+# Scores the newest release of each linter every Monday and saves the result. See "The weekly run" in README.md.
+name: Weekly run
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      redraw:
+        description: Redraw the trays even if no score changed
+        type: boolean
+        default: false
+  push:   # also try it out when the run itself is changed
+    branches: [main]
+    paths: [.github/workflows/weekly.yml, weekly.py]
+permissions: {}
+concurrency:
+  group: weekly
+jobs:
+  # Runs other people's packages, so it can only read this repository.
+  score:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Score the newest releases
+        run: python3 weekly.py
+      - name: List the pictures to redraw
+        id: art
+        env:
+          ALL: ${{ inputs.redraw }}
+        run: |
+          [ "$ALL" = true ] && echo "ask tray-pgfence tray-migrationpilot tray-squawk tray-eugene" > redraw.txt
+          echo "scenes=$(cat redraw.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.art.outputs.scenes != ''
+        with:
+          python-version: "3.11"
+      - name: Redraw them
+        if: steps.art.outputs.scenes != ''
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq libegl1 libgl1 libice6 libsm6 libx11-6 libxext6 libxfixes3 libxi6 libxkbcommon0 libxrender1 libxxf86vm1
+          python -m venv .blender
+          .blender/bin/pip install -q bpy==4.5.18
+          .blender/bin/python render_art.py lit.json img --samples 44 $(cat redraw.txt)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: results
+          path: |
+            README.md
+            evidence.json
+            history.json
+            img/*.webp
+            index.html
+            lit.json
+            needs_you.txt
+            scoreboard.json
+            scoreboard_out.txt
+            versions.json
+
+  # Only this job can write, and it runs nothing but git.
+  save:
+    needs: score
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: results
+          path: ${{ runner.temp }}/results
+      - name: Save the results
+        run: |
+          cd "$RUNNER_TEMP/results"
+          cp README.md evidence.json history.json index.html lit.json scoreboard.json scoreboard_out.txt versions.json "$GITHUB_WORKSPACE/"
+          cp img/*.webp "$GITHUB_WORKSPACE/img/"
+          cd "$GITHUB_WORKSPACE"
+          git add README.md evidence.json history.json img index.html lit.json scoreboard.json scoreboard_out.txt versions.json
+          if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Weekly run, $(date -u +%F)"
+          git pull -q --rebase
+          git push -q
+      - name: Ask for help if something could not be scored
+        run: |
+          f="$RUNNER_TEMP/results/needs_you.txt"
+          if [ -f "$f" ]; then tee -a "$GITHUB_STEP_SUMMARY" < "$f"; exit 1; fi

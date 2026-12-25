@@ -2,3 +2,6 @@
 tools/
 __pycache__/
 .lint_cache.json
+needs_you.txt
+redraw.txt
+.blender/

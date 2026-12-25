@@ -43,6 +43,11 @@ def warns(tool, fired):
         elif rule not in n: raise SystemExit(f"unclassified rule: {tool} {f}")
     return out
 
+def check(fired):
+    """Stop with every rule that still has to be sorted into BLOCKING or NOT_BLOCKING, instead of only the first."""
+    new = sorted({f"{t} {f}" for t, by in fired.items() for fs in by.values() for f in fs if not {f, f.split("/")[0]} & (BLOCKING[t] | NOT_BLOCKING[t])})
+    if new: raise SystemExit("unclassified rule: " + ", ".join(new))
+
 def run(*a): return subprocess.run(a, text=True, capture_output=True, env=ENV, cwd=tempfile.gettempdir())
 def load(r, tool):
     try: return json.JSONDecoder().raw_decode(r.stdout.lstrip())[0]
@@ -57,13 +62,14 @@ def mp_rules(d):
     return {f"{v['ruleId']}/{v['severity']}" for v in d["violations"]} | ({"long-lock-yes"} if any("(long-held)" in f["detail"] for f in d["riskFactors"]) else set())
 
 def lint_all(sqls):
-    """Cached on disk (delete .lint_cache.json after changing tool versions)."""
-    path = f"{HERE}/.lint_cache.json"; c = json.load(open(path)) if os.path.exists(path) else {}
+    """Cached on disk for the versions in versions.json."""
+    path = f"{HERE}/.lint_cache.json"; now = json.load(open(f"{HERE}/versions.json")); c = json.load(open(path)) if os.path.exists(path) else {}
+    c = c["rules"] if c.get("versions") == now else {}
     new = [s for s in sqls if s not in c]
     if new:
         r = lint_fresh(new)
         for s in new: c[s] = {t: sorted(r[t][s]) for t in r}
-        json.dump(c, open(path, "w"))
+        json.dump(dict(versions=now, rules=c), open(path, "w"))
     return {t: {s: set(c[s][t]) for s in sqls} for t in BIN}
 
 def lint_fresh(sqls):

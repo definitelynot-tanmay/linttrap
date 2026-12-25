@@ -6,19 +6,25 @@ It makes up random migrations and random databases, watches what Postgres does, 
 
 ![The scoreboard page: a pale screen with a huge headline, "Three of four linters miss locks on your tables", and soft glass shapes drifting over it](docs/scoreboard.png)
 
-**18 of the 28 kinds of dangerous change it found got past at least one linter.** The full table is in `index.html`, with what each tool actually said.
+The full table is in `index.html`, with what each tool actually said.
 
 Made by [Tanmay Rai](https://github.com/TanmayRai001), with help from Claude Code.
 
 MIT licensed. The four linters are separate projects with their own licences and are not included here.
 
-## Scoreboard (PostgreSQL 16, seed 1; seed 2 gave the same scores)
+## Scoreboard
+<!-- scores: build_page.py writes this part -->
+**18 of the 28 kinds of dangerous change it found get past at least one linter.** Last run: 25 December 2026, PostgreSQL 16.16.
+
 | | pgfence 0.10.0 | MigrationPilot 1.6.4 | Squawk 2.77.0 | Eugene 0.8.5 |
 |---|---|---|---|---|
 | Always-slow kinds of change warned about | 14/14 | 10/14 | 11/14 | 10/14 |
 | Schema-dependent kinds warned about | 14/14 | 10/14 | 6/14 | 4/14 |
 | Never-slow kinds warned about anyway | 0/19 | 2/19 | 2/19 | 1/19 |
 | Twins told apart, with database access | 0/14 (2 partly) | 0/14 | no such mode | 8/14 |
+<!-- /scores -->
+
+On 25 December 2026, seed 2 gave the same scores as seed 1.
 
 Details: `index.html` (page, built from `page.html` by `build_page.py`; pictures in `img/`, drawn in Blender by `render_art.py`), `scoreboard_out.txt`, `scoreboard.json`. Which rules count as a blocking warning is listed in `linters.py`.
 Not tested: pgfence's Docker trace mode and MigrationPilot's simulate mode. Two-danger statements are left out of the scoring.
@@ -36,7 +42,16 @@ bash run.sh fuzz.py --seed 1 --contexts 32                      # looks for new 
 
 `run.sh` starts a temporary Postgres server and deletes it afterwards, so it never touches your own databases. pgfence sends anonymous usage data by default; these scripts turn that off.
 
-The pictures show the results, so redraw the trays if the scores change: `build_page.py --lit lit.json`, then `render_art.py lit.json out/` in a Python 3.11 with `bpy==4.5.18`, and save them as WebP in `img/`.
+## The weekly run
+Every Monday at 04:17 UTC, GitHub runs `weekly.py` (`.github/workflows/weekly.yml`). It installs the newest release of each linter, scores it on the same cases, and saves the result:
+
+- `history.json` gets one entry per run: versions, scores, and every verdict that changed.
+- The page and the table above are rebuilt. Trays whose tiles changed are redrawn with `render_art.py`.
+- Times are not measured again, because GitHub's machines differ from the one that made them.
+
+If a new release can't be scored, for example because it has a rule that `linters.py` doesn't know, that linter stays on its last good release. The run is then marked as failed, so GitHub sends an email, and its log says what to do. To try it yourself: `python3 weekly.py`, or `python3 weekly.py --use Squawk=2.76.0` for a version of your choice. This changes the files in the folder.
+
+To redraw pictures by hand: `python render_art.py lit.json img --samples 44 tray-squawk`, in a Python 3.11 with `bpy==4.5.18`.
 
 ## The generator
 1. `space.py` draws a random migration and, independently, random existing schemas. Any two schemas under one migration are "twins": same SQL, different database.
@@ -44,7 +59,7 @@ The pictures show the results, so redraw the trays if the scores change: `build_
 3. `linters.py` asks the tool under test (`--tool`, Squawk by default).
 4. `fuzz.py` compares, shrinks each miss to the one schema difference that causes it, then times it at 100k and 1M rows.
 
-Squawk, seed 1: 4,406 judged cases from 185 distinct migrations, 63,649 twin pairs, 4,843 of which flip between fast and slow.
+Squawk 2.77.0, seed 1: 4,406 judged cases from 185 distinct migrations, 63,649 twin pairs, 4,843 of which flip between fast and slow.
 **12 distinct misses** (`findings.json`, `fuzz_out.txt`).
 
 | Squawk gives no blocking warning for | Slow when |

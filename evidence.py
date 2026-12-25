@@ -1,5 +1,6 @@
 """One worked example per dangerous kind of change: what Postgres did, how long it held the lock on a million rows, and what each tool said.
-Writes evidence.json for the page. Stops if an example disagrees with scoreboard.json.   bash run.sh evidence.py"""
+Writes evidence.json for the page. Stops if an example disagrees with scoreboard.json.   bash run.sh evidence.py [--keep-times]
+--keep-times refreshes what the tools say but keeps the measured times, so they all come from the same machine."""
 import json, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 from judge import Judge
@@ -53,12 +54,14 @@ def said(sql):
         pick("MigrationPilot", [(f"{v['ruleId']}/{v['severity']}", v["message"]) for v in m["violations"]], ["No rule fired. Its risk table lists the lock as: " + x["detail"] for x in m["riskFactors"] if "(long-held)" in x["detail"]])
     return out
 
+OLD = json.load(open("evidence.json")) if "--keep-times" in sys.argv else None
 def one(s):
     sql, slow, fast, when = EX[s]; j = Judge(sys.argv[1], int(sys.argv[2]), "ev_" + "".join(c if c.isalnum() else "_" for c in s))
     r = j({**PLAIN, **slow}, sql); assert r["ok"] and r["slow"], (s, r)
     if fast is not None: q = j({**PLAIN, **fast}, sql); assert q["ok"] and not q["slow"], (s, q)
-    return s, dict(sql=sql, when=when, work=r["work"], table=r["tables"][0], lock=r["lock"], ms=j.time_ms({**PLAIN, **slow}, sql, ROWS),
-                   fast_ms=None if fast is None else j.time_ms({**PLAIN, **fast}, sql, ROWS), said=said(sql))
+    if OLD: assert OLD[s]["sql"] == sql, s; ms, fast_ms = OLD[s]["ms"], OLD[s]["fast_ms"]
+    else: ms, fast_ms = j.time_ms({**PLAIN, **slow}, sql, ROWS), None if fast is None else j.time_ms({**PLAIN, **fast}, sql, ROWS)
+    return s, dict(sql=sql, when=when, work=r["work"], table=r["tables"][0], lock=r["lock"], ms=ms, fast_ms=fast_ms, said=said(sql))
 
 if __name__ == "__main__":
     D = json.load(open("scoreboard.json")); assert set(EX) == set(D["always"] + D["depends"]), set(EX) ^ set(D["always"] + D["depends"])

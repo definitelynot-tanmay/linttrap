@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import psycopg
 import fuzz
 from fuzz import A, explore, plan, shrink, start
-from linters import BIN, lint_all, lint_with_db, warns
+from linters import BIN, check, lint_all, lint_with_db, warns
 from space import build
 TOOLS = list(BIN); ROWS = int(os.environ.get("TWIN_ROWS", 20_000))   # verdicts were the same at 1.1M rows (checked with TWIN_ROWS)
 
@@ -32,7 +32,7 @@ def twin_test(job):
     return {**t, "db": res}
 
 if __name__ == "__main__":
-    t0 = time.time(); jobs = plan(); fired = lint_all(list(jobs)); w = {t: {s: bool(warns(t, r)) for s, r in fired[t].items()} for t in TOOLS}
+    t0 = time.time(); jobs = plan(); fired = lint_all(list(jobs)); check(fired); w = {t: {s: bool(warns(t, r)) for s, r in fired[t].items()} for t in TOOLS}
     with ProcessPoolExecutor(4, initializer=start) as ex: runs = list(ex.map(explore, jobs.values(), chunksize=4))
     slow_sql, fast_sql, pool, judged = defaultdict(set), defaultdict(set), {}, 0
     for kind, sql, res in runs:

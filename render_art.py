@@ -1,10 +1,10 @@
 """Render the page's pictures with Blender (pip install bpy==4.5.18, Python 3.11).
 usage: python render_art.py lit.json out_dir [--scale 1.0] [--samples 96] [scene ...]
-lit.json says which of the dangerous changes each linter spotted, in the order the page lists them; build_page.py writes it."""
+lit.json says which of the dangerous changes each linter spotted, in the order the page lists them, and who spotted the example under "Ask"; build_page.py writes it."""
 import bpy, json, math, random, sys
 from mathutils import Vector
 args = sys.argv[1:]; opt = {k: float(args.pop(args.index(k) + 1)) for k in ("--scale", "--samples") if k in args}; args = [a for a in args if not a.startswith("--")]
-LIT, OUT, want = json.load(open(args[0])), args[1], args[2:]
+LIT, OUT, want = json.load(open(args[0])), args[1], args[2:]; ASK = LIT.pop("ask")
 R = math.radians
 
 def reset(bg=(.80, .84, .95), power=1.0):
@@ -65,9 +65,9 @@ def queue():   # writers wait behind a locked table
     box(0, 2.0, 0, 4.4, 2.6, .5, clay, .12); box(0, .55, .0, 1.5, .55, 1.25, slate, .2); ring(0, .55, 1.3, .46, .13, clay, (R(90), 0, 0)); ball(0, .2, .55, .12, glow)
     for k in range(7): ball([0, .12, -.1, .08, -.05, .15, 0][k], -.75 - k * 1.02, 0, .4, soft if k == 0 else [dusk, pale, clay][k % 3])
     stage((5.4, -6.6, 3.9), (0, -.9, .5), 48, fstop=2.8, focus=(0, 0, .6))
-def tray(tool):   # 28 dangerous changes, lit where this linter warned
+def tray(tool):   # the dangerous changes, lit where this linter warned
     def go():
-        v = LIT[tool]; assert len(v) == 28
+        v = LIT[tool]; assert len(v) == 28   # 4 x 7 tiles
         box(0, 0, 0, 4.9, 8.3, .55, dusk, .3); box(0, 0, .30, 4.5, 7.9, .27, slate, .2)
         for i, s in enumerate(v):
             x, y = -1.62 + (i % 4) * 1.08, 3.24 - (i // 4) * 1.08
@@ -87,9 +87,9 @@ def run():   # the database under test
     ring(0, 0, 1.5, 2.9, .05, soft, (R(14), R(-10), 0))
     for a, m in ((20, frost), (150, slate), (265, soft)): ball(2.9 * math.cos(R(a)), 2.9 * math.sin(R(a)), 1.2, .28, m)
     stage((-4.2, -11.8, 6.4), (0, 0, 1.3), 48, fstop=4)
-def ask():   # four opinions on one change: two saw it, two did not
+def ask():   # four opinions on one change, lit where the linter saw it
     cells(0, 0, .02, glow, (.7, 1.3, .9), .22, .5)
-    for k, x in enumerate((-2.85, -.95, .95, 2.85)): ball(x, 1.75 - .28 * abs(x), 0, .78, soft if k in (0, 2) else frost); disc(x, 1.75 - .28 * abs(x), 0, .95, .1, clay, .04)
+    for k, x in enumerate((-2.85, -.95, .95, 2.85)): ball(x, 1.75 - .28 * abs(x), 0, .78, soft if ASK[k] else frost); disc(x, 1.75 - .28 * abs(x), 0, .95, .1, clay, .04)
     stage((.5, -12.9, 5.7), (.42, .7, .45), 50, fstop=2.8, focus=(0, .4, .5))
 def shrink():   # the same example, cut down until only what matters is left
     x = -4.0
@@ -106,4 +106,4 @@ def table_twin(slow):
 SCENES = {"rewrite": (rewrite, 1100, 900), "scan": (scan, 900, 560), "queue": (queue, 900, 560), "write": (write, 1100, 620), "run": (run, 1100, 620), "ask": (ask, 1100, 620), "shrink": (shrink, 1100, 620), "quick": (table_twin(False), 1000, 700), "slow": (table_twin(True), 1000, 700), **{f"tray-{t.lower()}": (tray(t), 760, 940) for t in LIT}}
 for name, (scene, w, h) in SCENES.items():
     if want and name not in want: continue
-    s = reset(); scene(); s.render.resolution_x, s.render.resolution_y = w, h; s.render.resolution_percentage = int(100 * opt.get("--scale", 1)); s.render.image_settings.file_format = "PNG"; s.render.filepath = f"{OUT}/{name}.png"; bpy.ops.render.render(write_still=True); print("rendered", name, flush=True)
+    s = reset(); scene(); s.render.resolution_x, s.render.resolution_y = w, h; s.render.resolution_percentage = int(100 * opt.get("--scale", 1)); s.render.image_settings.file_format = "WEBP"; s.render.image_settings.color_mode = "RGB"; s.render.image_settings.quality = 84; s.render.filepath = f"{OUT}/{name}.webp"; bpy.ops.render.render(write_still=True); print("rendered", name, flush=True)
