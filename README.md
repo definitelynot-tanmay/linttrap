@@ -4,6 +4,8 @@ Migration linters read a schema change and warn you if it could block your app. 
 
 It makes up random migrations and random databases, watches what Postgres does, asks four linters for their opinion, and shrinks every disagreement to the smallest example that still shows it.
 
+It can also [check your own migration](#check-your-own-migration) the same way, on your machine or in a pull request.
+
 ![The scoreboard page: a pale screen with a huge headline, "Three of four linters miss locks on your tables", and soft glass shapes drifting over it](docs/scoreboard.png)
 
 The full table is in `index.html`, with what each tool actually said.
@@ -28,6 +30,62 @@ On 25 December 2026, seed 2 gave the same scores as seed 1.
 
 Details: `index.html` (page, built from `page.html` by `build_page.py`; pictures in `img/`, drawn in Blender by `render_art.py`), `scoreboard_out.txt`, `scoreboard.json`. Which rules count as a blocking warning is listed in `linters.py`.
 Not tested: pgfence's Docker trace mode and MigrationPilot's simulate mode. Two-danger statements are left out of the scoring.
+
+## Check your own migration
+`check.sh` tells you whether a migration would block your app. It needs only PostgreSQL 16 and Python 3.10+, not the four linters.
+
+```bash
+bash check.sh new.sql --schema schema.sql     # one file, against pg_dump --schema-only --no-owner --no-privileges
+bash check.sh db/migrations                   # the newest file in a folder, after running the older ones
+bash check.sh db/migrations --base main       # every file added or changed since a git branch
+```
+
+Try it with `bash check.sh examples/migrations`:
+
+```
+examples/migrations/002_link_orders.sql
+  line 1  ok      alter table users add column nickname text
+  line 2  BLOCKS  update users set nickname = split_part(email, '@', 1)
+                  Reads every row of users. Until it's done, nobody can read or write users. The lock on users comes from an earlier line in this transaction.
+                  Instead: move it to a separate migration, so the earlier lock is gone by then.
+  line 4  BLOCKS  alter table orders add constraint orders_user foreign key (user_id) references users (id)
+                  Reads every row of orders and users. Until it's done, nobody can read or write users, or write to orders. The lock on users comes from an earlier line in this transaction.
+                  Instead: add it with NOT VALID, then run VALIDATE CONSTRAINT in a later migration.
+  line 5  BLOCKS  create index on orders (user_id)
+                  Reads every row of orders. Until it's done, nobody can read or write users, or write to orders. The lock on users comes from an earlier line in this transaction.
+                  Instead: use CREATE INDEX CONCURRENTLY, in a file that runs without a transaction.
+
+3 of 4 statements would block your app on a big table.
+```
+
+It starts a throwaway Postgres, loads your tables, fills them with 1,000 made-up rows each, runs the migration and watches which tables are read or copied while they are locked. It never connects to your databases, but it does run the SQL you give it, so only use it on files you trust.
+
+- **Transactions:** most migration tools run each file in one transaction, so locks from one line last until the end of the file. `check.sh` does the same, and says when a lock comes from an earlier line. Use `--no-transaction` if your tool doesn't. It also notices `BEGIN`, and the "no transaction" comments of dbmate and goose.
+- **Small tables:** a full read of a tiny table doesn't matter. List those with `--small countries,settings`.
+- **Undo files:** `*.down.sql` files and the "down" part of dbmate and goose files are skipped.
+
+**On GitHub:** add this to a workflow in the repository that holds your migrations. Findings show up next to the lines in the pull request, and the check fails if something blocks.
+
+```yaml
+on: pull_request
+jobs:
+  migrations:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: TanmayRai001/linttrap@main
+        with:
+          migrations: db/migrations
+```
+
+While LintTrap is a private repository, only your own repositories can use this, after you allow it under Settings > Actions > General > Access.
+
+**How far to trust it:** `test_check.py` compares it with LintTrap's own judge on random migrations and schemas. On 3,158 cases it gave the same answer every time. It can still be wrong on real projects:
+- It doesn't know how big your tables are, so it can't say how long a block lasts.
+- A change that is quick can still wait behind a long query and make others queue up behind it. Set a `lock_timeout`.
+- Tables it can't fill, such as ones with unusual column types, are reported as "unsure".
+- Scripts that aren't plain SQL (Rails, Django, Alembic) have to be turned into SQL first.
+- Tested on PostgreSQL 16 only.
 
 ## Run it
 You need PostgreSQL 16, Python 3.10+, Node 20+ and Rust. Tested on Ubuntu. If Postgres isn't in `/usr/lib/postgresql/16/bin`, set `PGBIN`.

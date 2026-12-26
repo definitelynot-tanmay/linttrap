@@ -1,0 +1,29 @@
+# Checks check.py against the judge, and tries the GitHub action on the example.
+name: Tests
+on:
+  push:
+    branches: [main]
+    paths: ["*.py", "*.sh", action.yml, requirements.txt, "examples/**", .github/workflows/test.yml]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Try the action on the example, which should fail
+        id: example
+        continue-on-error: true
+        uses: ./
+        with:
+          migrations: examples/migrations
+      - name: Make sure it did
+        env:
+          OUTCOME: ${{ steps.example.outcome }}
+        run: test "$OUTCOME" = failure
+      - name: The judge
+        run: bash run.sh test_judge.py
+      - name: check.py against the judge
+        run: bash run.sh test_check.py 2000

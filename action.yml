@@ -1,0 +1,40 @@
+name: LintTrap
+description: Runs new Postgres migrations on a throwaway server and fails if they would block your app.
+inputs:
+  migrations:
+    description: Folder with your .sql migrations, or one file
+    required: true
+  schema:
+    description: Schema dump to load first, if the folder doesn't create every table itself
+    default: ""
+  small:
+    description: Tables too small to matter, separated by commas
+    default: ""
+  transaction:
+    description: Set to "false" if your migration tool doesn't run each file in one transaction
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        MIGRATIONS: ${{ inputs.migrations }}
+        SCHEMA: ${{ inputs.schema }}
+        SMALL: ${{ inputs.small }}
+        TRANSACTION: ${{ inputs.transaction }}
+      run: |
+        args=("$MIGRATIONS")
+        if [ -n "$SCHEMA" ]; then args+=(--schema "$SCHEMA"); fi
+        if [ -n "$SMALL" ]; then args+=(--small "$SMALL"); fi
+        if [ "$TRANSACTION" = false ]; then args+=(--no-transaction); fi
+        # In a pull request, check what it adds. Otherwise check the newest file.
+        if [ -n "$GITHUB_BASE_REF" ]; then
+          git fetch -q --depth=1 origin "$GITHUB_BASE_REF"
+          args+=(--base FETCH_HEAD)
+        fi
+        if [ -z "$PGBIN" ] && [ ! -d /usr/lib/postgresql/16/bin ]; then
+          PGBIN=$(find /usr/lib/postgresql -maxdepth 2 -name bin 2>/dev/null | sort -V | tail -1)
+          [ -n "$PGBIN" ] || { echo "::error::LintTrap needs PostgreSQL. Use runs-on: ubuntu-24.04."; exit 2; }
+          export PGBIN
+        fi
+        bash "$GITHUB_ACTION_PATH/check.sh" "${args[@]}"

@@ -129,9 +129,7 @@ footer{background:#1b1c1f;color:#e8eaf0;padding:44px 0 52px}footer .in{display:f
 <li><h3>How a miss is decided</h3><p>A change is dangerous if Postgres rewrote or read a whole table while holding a lock that stops other sessions writing to it. That comes from Postgres's own lock and statistics tables, not from a stopwatch.</p><p>A tool gets credit for any rule that says the statement scans, rewrites or blocks. Style and timeout advice isn't scored.@@mpnote@@</p></li>
 <li><h3>False alarms</h3><p>@@nv@@ kinds of change stayed quick in every database. Some tools warned about a few of them anyway.</p><dl>@@fa@@</dl></li></ul></div></section>
 
-<section class="end" id="run"><h2>Run it yourself</h2><p class="s">You need PostgreSQL 16, Python 3.10+, Node 20+ and Rust. It starts a temporary server and never touches your own databases.</p><pre>bash setup.sh
-bash run.sh scoreboard.py --seed 1 \
-  --contexts 32 --out scoreboard</pre><canvas class="glass" data-set="1" aria-hidden="true"></canvas></section></main>
+<section class="end" id="run"><h2>Check your own</h2><p class="s">Point it at your migrations. It runs the newest one on a throwaway Postgres full of made-up rows, and tells you which lines would block your app. You need PostgreSQL 16 and Python 3.10+. It never connects to your own databases.</p><pre>bash check.sh db/migrations</pre><canvas class="glass" data-set="1" aria-hidden="true"></canvas></section></main>
 <footer><div class="in"><span>Made by <a href="https://github.com/TanmayRai001">Tanmay Rai</a></span><span>Tested: @@vers@@</span></div></footer>
 <script>{
 const D=@@data@@,$=i=>document.getElementById(i),all=(q,r=document)=>[...r.querySelectorAll(q)],clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
