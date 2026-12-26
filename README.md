@@ -10,7 +10,7 @@ It can also [check your own migration](#check-your-own-migration) the same way, 
 
 The full table is in `index.html`, with what each tool actually said.
 
-Made by [Tanmay Rai](https://github.com/TanmayRai001), with help from Claude Code.
+Made by [Tanmay Rai](https://github.com/definitelynot-tanmay), with help from Claude Code.
 
 MIT licensed. The four linters are separate projects with their own licences and are not included here.
 
@@ -73,7 +73,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: TanmayRai001/linttrap@main
+      - uses: definitelynot-tanmay/linttrap@main
         with:
           migrations: db/migrations
 ```
