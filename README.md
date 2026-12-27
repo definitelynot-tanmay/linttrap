@@ -2,36 +2,44 @@
 
 Migration linters read a schema change and warn you if it could block your app. LintTrap checks whether they're right, by running the same change on a real PostgreSQL server.
 
-It makes up random migrations and random databases, watches what Postgres does, asks five linters for their opinion, and shrinks every disagreement to the smallest example that still shows it.
+It makes up random migrations and random databases, watches what Postgres does, asks nine linters for their opinion, and shrinks every disagreement to the smallest example that still shows it.
 
 It can also [check your own migration](#check-your-own-migration) the same way, on your machine or in a pull request.
 
-![The scoreboard page: a pale screen with a huge headline, "Four of five linters miss locks on your tables", and soft glass shapes drifting over it](docs/scoreboard.png)
+![The scoreboard page: a pale screen with a huge headline, "Eight of nine linters miss locks on your tables", and soft glass shapes drifting over it](docs/scoreboard.png)
 
 The full table is in `index.html`, with what each tool actually said.
 
 Made by [Tanmay Rai](https://github.com/definitelynot-tanmay), with help from Claude Code.
 
-MIT licensed. The five linters are separate projects with their own licences and are not included here.
+MIT licensed. The nine linters are separate projects with their own licences and are not included here.
 
 ## Scoreboard
 <!-- scores: build_page.py writes this part -->
 **22 of the 28 kinds of dangerous change it found get past at least one linter.** Last run: 27 December 2026, PostgreSQL 16.16.
 
-| | pgfence 0.10.0 | MigrationPilot 1.6.4 | Squawk 2.77.0 | Eugene 0.8.5 | Bytebase 3.26.0 |
-|---|---|---|---|---|---|
-| Always-slow kinds of change warned about | 14/14 | 10/14 | 11/14 | 10/14 | 5/14 |
-| Schema-dependent kinds warned about | 14/14 | 10/14 | 6/14 | 4/14 | 4/14 |
-| Never-slow kinds warned about anyway | 0/19 | 2/19 | 2/19 | 1/19 | 1/19 |
-| Twins told apart, with database access | 0/14 (2 partly) | 0/14 | not possible | 8/14 | not possible |
+| | pgfence 0.10.0 | pgsafe 0.11.0 | pg-migration-lint 3.0.0 | safe-migrate 0.17.1 | MigrationPilot 1.6.4 | Squawk 2.77.0 | diesel-guard 0.12.0 | Eugene 0.8.5 | Bytebase 3.26.0 |
+|---|---|---|---|---|---|---|---|---|---|
+| Always-slow kinds of change warned about | 14/14 | 14/14 | 14/14 | 14/14 | 10/14 | 11/14 | 10/14 | 10/14 | 5/14 |
+| Schema-dependent kinds warned about | 14/14 | 10/14 | 8/14 | 8/14 | 10/14 | 6/14 | 6/14 | 4/14 | 4/14 |
+| Never-slow kinds warned about anyway | 0/19 | 0/19 | 1/19 | 1/19 | 2/19 | 2/19 | 2/19 | 1/19 | 1/19 |
+| Twins told apart, when the tool can see the schema | 0/14 (2 partly) | not possible | 2/14 (2 partly) | 8/14 (3 partly) | 0/14 | not possible | not possible | 8/14 | not possible |
 <!-- /scores -->
 
-On 27 December 2026, seed 2 gave the same scores as seed 1.
+On 27 December 2026, seed 2 gave the same scores as seed 1, except that safe-migrate told 7 of the 14 twins apart instead of 8.
 
 Details: `index.html` (page, built from `page.html` by `build_page.py`; pictures in `img/`, drawn in Blender by `render_art.py`), `scoreboard_out.txt`, `scoreboard.json`. Which rules count as a blocking warning is listed in `linters.py`.
 Bytebase is a server, but its review rules are a separate Go library, [omni](https://github.com/bytebase/omni) (MIT). `bytebase/main.go` runs every rule that needs no settings, at the version of the library that the Bytebase release uses. Two choices affect its score:
 - `COLUMN_DISALLOW_CHANGE_TYPE` counts as a blocking warning, although Bytebase only says that it "may affect system performance".
 - `STATEMENT_DISALLOW_ADD_COLUMN_WITH_DEFAULT` counts too. Bytebase's documentation says it isn't needed from PostgreSQL 11 on, but its ready-made rule sets switch it on for every version.
+
+How the other newer linters are run:
+- **pg-migration-lint** comes from its GitHub releases, because the package with that name on PyPI is another project. It can't connect to a database: it learns the schema from earlier migrations. For the twins it gets the database's schema (`pg_dump --schema-only`) as the first migration. Its note about defaults that call your own function counts as a warning, because it says that such a default rewrites the table unless the function is marked otherwise.
+- **safe-migrate** runs with `--no-cache` when it only gets the file. For the twins, `safe-migrate sync` reads the schema and the table sizes first. Findings that it labels `[SAFE]` (tier 3) don't count, even when they name a lock.
+- **diesel-guard** is told that the database runs PostgreSQL 16. `DropColumnCheck` counts as a blocking warning, because it says that dropping a column "typically triggers a table rewrite".
+- **pgsafe** runs with its default rules.
+
+These four share one interface in `linters.py`: a `.sql` file (starting with the two timeout lines in `HEAD`) and an optional connection string go in, and `{warned, rules_triggered, raw_output, ...}` comes out.
 
 Not tested: pgfence's Docker trace mode and MigrationPilot's simulate mode. Two-danger statements are left out of the scoring.
 
@@ -41,20 +49,20 @@ The scoreboard uses PostgreSQL 16. `versions.sh` runs the same cases on every ve
 <!-- newer: build_page.py writes this part -->
 **4,406 random cases ran on PostgreSQL 15.20, 16.16, 17.12, 18.7 and 19.0. Not one gave a different answer.** The versions differ in the statements they add:
 
-| Statement | Since | Blocks? | pgfence | MigrationPilot | Squawk | Eugene | Bytebase |
-|---|---|---|---|---|---|---|---|
-| `alter table t add column x int generated always as (id * 2) virtual not null` | 18 | yes | quiet | can't read it | quiet | warns | quiet |
-| `alter table t add column x int generated always as (id * 2) virtual check (x > 0)` | 18 | yes | warns | can't read it | quiet | warns | quiet |
-| `alter table t add constraint c not null a` | 18 | yes | warns | can't read it | warns | warns | quiet |
-| `alter table t alter constraint f enforced` | 18 | yes | warns | can't read it | quiet | quiet | quiet |
-| `alter table t alter constraint c enforced` | 19 | yes | warns | can't read it | quiet | quiet | quiet |
-| `alter table g alter column x set expression as (id * 3)` | 17 | yes | warns | quiet | quiet | quiet | quiet |
-| `repack t` | 19 | yes | can't read it | can't read it | quiet | can't read it | can't read it |
-| `alter table t add column x int generated always as (id * 2) virtual` | 18 | no | quiet | can't read it | quiet | warns | quiet |
-| `alter table t add constraint c not null a not valid` | 18 | no | quiet | can't read it | quiet | quiet | quiet |
-| `alter table t add constraint c check (id > 0) not enforced` | 18 | no | quiet | can't read it | warns | quiet | quiet |
-| `alter table t add constraint f foreign key (id) references r(id) not enforced` | 18 | no | quiet | can't read it | warns | quiet | quiet |
-| `alter table p add constraint f foreign key (id) references r(id) not valid` | 18 | no | quiet | quiet | quiet | quiet | quiet |
+| Statement | Since | Blocks? | pgfence | pgsafe | pg-migration-lint | safe-migrate | MigrationPilot | Squawk | diesel-guard | Eugene | Bytebase |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `alter table t add column x int generated always as (id * 2) virtual not null` | 18 | yes | quiet | can't read it | quiet | warns | can't read it | quiet | can't read it | warns | quiet |
+| `alter table t add column x int generated always as (id * 2) virtual check (x > 0)` | 18 | yes | warns | can't read it | warns | warns | can't read it | quiet | can't read it | warns | quiet |
+| `alter table t add constraint c not null a` | 18 | yes | warns | can't read it | warns | warns | can't read it | warns | can't read it | warns | quiet |
+| `alter table t alter constraint f enforced` | 18 | yes | warns | can't read it | quiet | warns | can't read it | quiet | can't read it | quiet | quiet |
+| `alter table t alter constraint c enforced` | 19 | yes | warns | can't read it | quiet | warns | can't read it | quiet | can't read it | quiet | quiet |
+| `alter table g alter column x set expression as (id * 3)` | 17 | yes | warns | quiet | warns | warns | quiet | quiet | quiet | quiet | quiet |
+| `repack t` | 19 | yes | can't read it | can't read it | can't read it | can't read it | can't read it | quiet | quiet | can't read it | can't read it |
+| `alter table t add column x int generated always as (id * 2) virtual` | 18 | no | quiet | can't read it | quiet | quiet | can't read it | quiet | can't read it | warns | quiet |
+| `alter table t add constraint c not null a not valid` | 18 | no | quiet | can't read it | quiet | quiet | can't read it | quiet | can't read it | quiet | quiet |
+| `alter table t add constraint c check (id > 0) not enforced` | 18 | no | quiet | can't read it | quiet | quiet | can't read it | warns | can't read it | quiet | quiet |
+| `alter table t add constraint f foreign key (id) references r(id) not enforced` | 18 | no | quiet | can't read it | quiet | quiet | can't read it | warns | can't read it | quiet | quiet |
+| `alter table p add constraint f foreign key (id) references r(id) not valid` | 18 | no | quiet | quiet | quiet | quiet | quiet | quiet | quiet | quiet | quiet |
 <!-- /newer -->
 
 "Can't read it" means the tool reported a syntax error, so you'd see it in the output. "Quiet" next to a statement that blocks is a miss. The new statements were picked by hand from the release notes. `REPACK (CONCURRENTLY)` isn't in the table because it can't run in the judge's transaction.
@@ -119,12 +127,12 @@ While LintTrap is a private repository, only your own repositories can use this,
 - Tested on PostgreSQL 15 to 19. Extensions that don't come with Postgres, such as PostGIS, aren't installed.
 
 ## Run it
-You need Python 3.10+, Node 20+, Rust and Go. Tested on Ubuntu. PostgreSQL 16 is downloaded if it isn't in `/usr/lib/postgresql/16/bin`. To use your own, set `PGBIN`.
+You need Linux on x86-64, Python 3.10+, Node 20+, Rust 1.99+ and Go. Tested on Ubuntu. The first install takes about 5 minutes, because four of the linters are compiled. PostgreSQL 16 is downloaded if it isn't in `/usr/lib/postgresql/16/bin`. To use your own, set `PGBIN`.
 
 ```bash
-bash setup.sh                                                   # installs the five linters into this folder
+bash setup.sh                                                   # installs the nine linters into this folder
 bash run.sh test_judge.py                                       # checks the judge against 20 known cases
-bash run.sh scoreboard.py --seed 1 --contexts 32 --out scoreboard   # about 90 s
+bash run.sh scoreboard.py --seed 1 --contexts 32 --out scoreboard   # about 70 s
 bash run.sh evidence.py && .venv/bin/python build_page.py       # times each change on 1M rows, then rebuilds index.html
 bash versions.sh --time                                         # the other Postgres versions, about 75 s
 bash run.sh fuzz.py --seed 1 --contexts 32                      # looks for new Squawk misses and shrinks them

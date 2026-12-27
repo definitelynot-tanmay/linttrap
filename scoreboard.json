@@ -61,196 +61,308 @@
    "Eugene": "yes",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "yes"
+   "Bytebase": "yes",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "add column +check": {
    "Squawk": "no",
    "Eugene": "yes",
    "pgfence": "yes",
    "MigrationPilot": "partly",
-   "Bytebase": "partly"
+   "Bytebase": "partly",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "partly",
+   "pgsafe": "yes"
   },
   "add column +unique": {
    "Squawk": "yes",
    "Eugene": "no",
    "pgfence": "yes",
    "MigrationPilot": "no",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "no",
+   "pgsafe": "yes"
   },
   "add column default +references": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
    "MigrationPilot": "no",
-   "Bytebase": "yes"
+   "Bytebase": "yes",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "no",
+   "pgsafe": "yes"
   },
   "add column default volatile": {
    "Squawk": "yes",
    "Eugene": "no",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "yes"
+   "Bytebase": "yes",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "add column generated stored": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "add column identity": {
    "Squawk": "yes",
    "Eugene": "no",
    "pgfence": "yes",
    "MigrationPilot": "no",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "add column serial": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "add exclusion": {
    "Squawk": "no",
    "Eugene": "yes",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "add foreign key": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "yes"
+   "Bytebase": "yes",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "add primary key": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "add unique": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "cluster": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "no",
+   "pgsafe": "yes"
   },
   "create index": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "yes"
+   "Bytebase": "yes",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "add column (domain)": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
    "MigrationPilot": "no",
-   "Bytebase": "partly"
+   "Bytebase": "partly",
+   "pg-migration-lint": "no",
+   "safe-migrate": "no",
+   "diesel-guard": "no",
+   "pgsafe": "no"
   },
   "add column default f()": {
    "Squawk": "yes",
    "Eugene": "no",
    "pgfence": "yes",
    "MigrationPilot": "no",
-   "Bytebase": "yes"
+   "Bytebase": "yes",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "no",
+   "diesel-guard": "yes",
+   "pgsafe": "no"
   },
   "add primary key using index": {
    "Squawk": "no",
    "Eugene": "yes",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "no",
+   "diesel-guard": "no",
+   "pgsafe": "no"
   },
   "alter column type": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "yes"
+   "Bytebase": "yes",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "attach default partition": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "no",
+   "pgsafe": "yes"
   },
   "attach partition": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "no",
+   "pgsafe": "yes"
   },
   "create index on partitioned": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "yes"
+   "Bytebase": "yes",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "create partition of": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
    "MigrationPilot": "no",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "no",
+   "diesel-guard": "no",
+   "pgsafe": "no"
   },
   "domain add check": {
    "Squawk": "yes",
    "Eugene": "no",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "no",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "domain set not null": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
    "MigrationPilot": "no",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "no",
+   "diesel-guard": "no",
+   "pgsafe": "yes"
   },
   "reindex table": {
    "Squawk": "yes",
    "Eugene": "no",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "set logged": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "yes",
+   "diesel-guard": "no",
+   "pgsafe": "yes"
   },
   "set not null": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "yes"
+   "Bytebase": "yes",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes",
+   "diesel-guard": "yes",
+   "pgsafe": "yes"
   },
   "set unlogged": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
    "MigrationPilot": "yes",
-   "Bytebase": "no"
+   "Bytebase": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "yes",
+   "diesel-guard": "no",
+   "pgsafe": "yes"
   }
  },
  "false_alarms": {
@@ -268,78 +380,117 @@
   ],
   "Bytebase": [
    "add column default stable"
-  ]
+  ],
+  "pg-migration-lint": [
+   "add column +references"
+  ],
+  "safe-migrate": [
+   "add column +references"
+  ],
+  "diesel-guard": [
+   "add column default stable",
+   "drop column"
+  ],
+  "pgsafe": []
  },
  "twin_table": {
   "add column (domain)": {
    "Eugene": "yes",
    "pgfence": "partly",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "yes"
   },
   "add column default f()": {
    "Eugene": "yes",
    "pgfence": "no",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "yes"
   },
   "add primary key using index": {
    "Eugene": "no",
    "pgfence": "no",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "no"
   },
   "alter column type": {
    "Eugene": "yes",
    "pgfence": "partly",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "pg-migration-lint": "partly",
+   "safe-migrate": "partly"
   },
   "attach default partition": {
    "Eugene": "no",
    "pgfence": "no",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "no"
   },
   "attach partition": {
    "Eugene": "no",
    "pgfence": "no",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "pg-migration-lint": "partly",
+   "safe-migrate": "yes"
   },
   "create index on partitioned": {
    "Eugene": "no",
    "pgfence": "no",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "partly"
   },
   "create partition of": {
    "Eugene": "no",
    "pgfence": "no",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "partly"
   },
   "domain add check": {
    "Eugene": "yes",
    "pgfence": "no",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "yes"
   },
   "domain set not null": {
    "Eugene": "yes",
    "pgfence": "no",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "yes"
   },
   "reindex table": {
    "Eugene": "no",
    "pgfence": "no",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "no"
   },
   "set logged": {
    "Eugene": "yes",
    "pgfence": "no",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "yes"
   },
   "set not null": {
    "Eugene": "yes",
    "pgfence": "no",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "pg-migration-lint": "yes",
+   "safe-migrate": "yes"
   },
   "set unlogged": {
    "Eugene": "yes",
    "pgfence": "no",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "pg-migration-lint": "no",
+   "safe-migrate": "yes"
   }
  },
  "twins": [
@@ -400,7 +551,9 @@
     "fast": {
      "Eugene": [],
      "pgfence": [],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -408,7 +561,11 @@
       "E6"
      ],
      "pgfence": [],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
+     ]
     }
    }
   },
@@ -469,7 +626,9 @@
     "fast": {
      "Eugene": [],
      "pgfence": [],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -479,7 +638,11 @@
      "pgfence": [
       "add-column-constrained-domain/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
+     ]
     }
    }
   },
@@ -540,7 +703,9 @@
     "fast": {
      "Eugene": [],
      "pgfence": [],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -548,7 +713,11 @@
       "E6"
      ],
      "pgfence": [],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
+     ]
     }
    }
   },
@@ -609,7 +778,9 @@
     "fast": {
      "Eugene": [],
      "pgfence": [],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -619,7 +790,11 @@
      "pgfence": [
       "add-column-constrained-domain/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
+     ]
     }
    }
   },
@@ -680,7 +855,9 @@
     "fast": {
      "Eugene": [],
      "pgfence": [],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -690,7 +867,11 @@
      "pgfence": [
       "add-column-constrained-domain/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
+     ]
     }
    }
   },
@@ -753,7 +934,11 @@
      "pgfence": [
       "add-column-non-constant-default/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [
+      "PGM006/note"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -763,7 +948,13 @@
      "pgfence": [
       "add-column-non-constant-default/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [
+      "PGM006/note"
+     ],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
+     ]
     }
    }
   },
@@ -826,7 +1017,11 @@
      "pgfence": [
       "add-column-non-constant-default/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [
+      "PGM006/note"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -836,7 +1031,13 @@
      "pgfence": [
       "add-column-non-constant-default/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [
+      "PGM006/note"
+     ],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
+     ]
     }
    }
   },
@@ -899,7 +1100,11 @@
      "pgfence": [
       "add-column-non-constant-default/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [
+      "PGM006/note"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -909,7 +1114,13 @@
      "pgfence": [
       "add-column-non-constant-default/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [
+      "PGM006/note"
+     ],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
+     ]
     }
    }
   },
@@ -972,7 +1183,11 @@
      "pgfence": [
       "add-column-non-constant-default/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [
+      "PGM006/note"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -982,7 +1197,13 @@
      "pgfence": [
       "add-column-non-constant-default/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [
+      "PGM006/note"
+     ],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
+     ]
     }
    }
   },
@@ -1045,7 +1266,11 @@
      "pgfence": [
       "add-column-non-constant-default/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [
+      "PGM006/note"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1055,7 +1280,13 @@
      "pgfence": [
       "add-column-non-constant-default/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [
+      "PGM006/note"
+     ],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
+     ]
     }
    }
   },
@@ -1122,7 +1353,9 @@
      ],
      "MigrationPilot": [
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1134,7 +1367,11 @@
      ],
      "MigrationPilot": [
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [
+      "PGM016/error"
+     ],
+     "safe-migrate": []
     }
    }
   },
@@ -1200,7 +1437,11 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1214,6 +1455,12 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": [
+      "type-change-rewrite/Tier2"
      ]
     }
    }
@@ -1278,7 +1525,9 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1292,6 +1541,12 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": [
+      "type-change-rewrite/Tier2"
      ]
     }
    }
@@ -1357,7 +1612,11 @@
       "MP007/critical",
       "MP044/warning",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1372,6 +1631,12 @@
       "MP007/critical",
       "MP044/warning",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": [
+      "type-change-rewrite/Tier2"
      ]
     }
    }
@@ -1436,7 +1701,9 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1450,6 +1717,12 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": [
+      "type-change-rewrite/Tier2"
      ]
     }
    }
@@ -1515,7 +1788,11 @@
       "MP007/critical",
       "MP044/warning",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1530,6 +1807,12 @@
       "MP007/critical",
       "MP044/warning",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": [
+      "type-change-rewrite/Tier2"
      ]
     }
    }
@@ -1594,7 +1877,11 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1608,6 +1895,12 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": [
+      "type-change-rewrite/Tier2"
      ]
     }
    }
@@ -1672,7 +1965,9 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1686,6 +1981,12 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": [
+      "type-change-rewrite/Tier2"
      ]
     }
    }
@@ -1750,7 +2051,9 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1762,7 +2065,9 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     }
    }
   },
@@ -1826,7 +2131,11 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1838,7 +2147,11 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": []
     }
    }
   },
@@ -1904,7 +2217,11 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1916,7 +2233,11 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": []
     }
    }
   },
@@ -1980,7 +2301,9 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1992,7 +2315,9 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     }
    }
   },
@@ -2056,7 +2381,11 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -2068,7 +2397,11 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": []
     }
    }
   },
@@ -2132,7 +2465,9 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -2144,7 +2479,9 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     }
    }
   },
@@ -2208,7 +2545,11 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -2220,7 +2561,11 @@
      "MigrationPilot": [
       "MP007/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [
+      "PGM007/error"
+     ],
+     "safe-migrate": []
     }
    }
   },
@@ -2286,6 +2631,12 @@
      "MigrationPilot": [
       "MP072/warning",
       "MP094/warning"
+     ],
+     "pg-migration-lint": [
+      "PGM005/warning"
+     ],
+     "safe-migrate": [
+      "blocking-partition-mutation/Tier2"
      ]
     },
     "slow": {
@@ -2296,6 +2647,12 @@
      "MigrationPilot": [
       "MP072/warning",
       "MP094/warning"
+     ],
+     "pg-migration-lint": [
+      "PGM005/warning"
+     ],
+     "safe-migrate": [
+      "blocking-partition-mutation/Tier2"
      ]
     }
    }
@@ -2362,7 +2719,9 @@
      "MigrationPilot": [
       "MP072/warning",
       "MP094/warning"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [],
@@ -2372,6 +2731,10 @@
      "MigrationPilot": [
       "MP072/warning",
       "MP094/warning"
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": [
+      "blocking-partition-mutation/Tier2"
      ]
     }
    }
@@ -2438,7 +2801,9 @@
      "MigrationPilot": [
       "MP072/warning",
       "MP094/warning"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [],
@@ -2448,6 +2813,12 @@
      "MigrationPilot": [
       "MP072/warning",
       "MP094/warning"
+     ],
+     "pg-migration-lint": [
+      "PGM005/warning"
+     ],
+     "safe-migrate": [
+      "blocking-partition-mutation/Tier2"
      ]
     }
    }
@@ -2516,7 +2887,11 @@
      "MigrationPilot": [
       "MP001/critical",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [
+      "PGM001/error"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -2528,6 +2903,12 @@
      "MigrationPilot": [
       "MP001/critical",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM001/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-index/Tier2"
      ]
     }
    }
@@ -2596,6 +2977,12 @@
      "MigrationPilot": [
       "MP001/critical",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM001/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-index/Tier2"
      ]
     },
     "slow": {
@@ -2608,6 +2995,12 @@
      "MigrationPilot": [
       "MP001/critical",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM001/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-index/Tier2"
      ]
     }
    }
@@ -2676,6 +3069,12 @@
      "MigrationPilot": [
       "MP001/critical",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM001/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-index/Tier2"
      ]
     },
     "slow": {
@@ -2688,6 +3087,12 @@
      "MigrationPilot": [
       "MP001/critical",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM001/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-index/Tier2"
      ]
     }
    }
@@ -2751,14 +3156,24 @@
      "pgfence": [
       "create-table-partition-of/MEDIUM"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [
+      "PGM024/warning"
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [],
      "pgfence": [
       "create-table-partition-of/MEDIUM"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [
+      "PGM024/warning"
+     ],
+     "safe-migrate": [
+      "blocking-partition-mutation/Tier2"
+     ]
     }
    }
   },
@@ -2821,14 +3236,26 @@
      "pgfence": [
       "create-table-partition-of/MEDIUM"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [
+      "PGM024/warning"
+     ],
+     "safe-migrate": [
+      "blocking-partition-mutation/Tier2"
+     ]
     },
     "slow": {
      "Eugene": [],
      "pgfence": [
       "create-table-partition-of/MEDIUM"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [
+      "PGM024/warning"
+     ],
+     "safe-migrate": [
+      "blocking-partition-mutation/Tier2"
+     ]
     }
    }
   },
@@ -2893,7 +3320,9 @@
      ],
      "MigrationPilot": [
       "MP043/warning"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -2904,6 +3333,10 @@
      ],
      "MigrationPilot": [
       "MP043/warning"
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": [
+      "blocking-constraint/Tier2"
      ]
     }
    }
@@ -2967,7 +3400,9 @@
      "pgfence": [
       "alter-domain-validate/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -2976,7 +3411,11 @@
      "pgfence": [
       "alter-domain-validate/HIGH"
      ],
-     "MigrationPilot": []
+     "MigrationPilot": [],
+     "pg-migration-lint": [],
+     "safe-migrate": [
+      "blocking-constraint/Tier2"
+     ]
     }
    }
   },
@@ -3045,6 +3484,12 @@
      "MigrationPilot": [
       "MP021/warning",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM022/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-reindex/Tier2"
      ]
     },
     "slow": {
@@ -3058,6 +3503,12 @@
      "MigrationPilot": [
       "MP021/warning",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM022/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-reindex/Tier2"
      ]
     }
    }
@@ -3127,6 +3578,12 @@
      "MigrationPilot": [
       "MP021/warning",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM022/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-reindex/Tier2"
      ]
     },
     "slow": {
@@ -3140,6 +3597,12 @@
      "MigrationPilot": [
       "MP021/warning",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM022/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-reindex/Tier2"
      ]
     }
    }
@@ -3205,7 +3668,9 @@
      ],
      "MigrationPilot": [
       "MP047/critical"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -3217,6 +3682,10 @@
      ],
      "MigrationPilot": [
       "MP047/critical"
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": [
+      "table-rewrite-access-method/Tier2"
      ]
     }
    }
@@ -3284,7 +3753,9 @@
       "MP002/critical",
       "MP018/warning",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -3297,6 +3768,12 @@
       "MP002/critical",
       "MP018/warning",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM013/error"
+     ],
+     "safe-migrate": [
+      "blocking-constraint/Tier2"
      ]
     }
    }
@@ -3368,7 +3845,9 @@
       "MP002/critical",
       "MP018/warning",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -3381,6 +3860,12 @@
       "MP002/critical",
       "MP018/warning",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM013/error"
+     ],
+     "safe-migrate": [
+      "blocking-constraint/Tier2"
      ]
     }
    }
@@ -3448,7 +3933,9 @@
       "MP002/critical",
       "MP018/warning",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -3461,6 +3948,12 @@
       "MP002/critical",
       "MP018/warning",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM013/error"
+     ],
+     "safe-migrate": [
+      "blocking-constraint/Tier2"
      ]
     }
    }
@@ -3528,7 +4021,9 @@
       "MP002/critical",
       "MP018/warning",
       "long-lock-yes"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -3541,6 +4036,12 @@
       "MP002/critical",
       "MP018/warning",
       "long-lock-yes"
+     ],
+     "pg-migration-lint": [
+      "PGM013/error"
+     ],
+     "safe-migrate": [
+      "blocking-constraint/Tier2"
      ]
     }
    }
@@ -3606,7 +4107,9 @@
      ],
      "MigrationPilot": [
       "MP047/critical"
-     ]
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -3618,6 +4121,10 @@
      ],
      "MigrationPilot": [
       "MP047/critical"
+     ],
+     "pg-migration-lint": [],
+     "safe-migrate": [
+      "table-rewrite-access-method/Tier2"
      ]
     }
    }
@@ -3652,6 +4159,30 @@
    "always": 5,
    "depends": 4,
    "false": 1,
+   "twins": null
+  },
+  "pg-migration-lint": {
+   "always": 14,
+   "depends": 8,
+   "false": 1,
+   "twins": 2
+  },
+  "safe-migrate": {
+   "always": 14,
+   "depends": 8,
+   "false": 1,
+   "twins": 8
+  },
+  "diesel-guard": {
+   "always": 10,
+   "depends": 6,
+   "false": 2,
+   "twins": null
+  },
+  "pgsafe": {
+   "always": 14,
+   "depends": 10,
+   "false": 0,
    "twins": null
   }
  }

@@ -22,7 +22,11 @@
     "MigrationPilot": "unread",
     "Squawk": "no",
     "Eugene": "yes",
-    "Bytebase": "no"
+    "Bytebase": "no",
+    "pg-migration-lint": "no",
+    "safe-migrate": "yes",
+    "diesel-guard": "unread",
+    "pgsafe": "unread"
    }
   },
   {
@@ -38,7 +42,11 @@
     "MigrationPilot": "unread",
     "Squawk": "no",
     "Eugene": "yes",
-    "Bytebase": "no"
+    "Bytebase": "no",
+    "pg-migration-lint": "yes",
+    "safe-migrate": "yes",
+    "diesel-guard": "unread",
+    "pgsafe": "unread"
    }
   },
   {
@@ -54,7 +62,11 @@
     "MigrationPilot": "unread",
     "Squawk": "yes",
     "Eugene": "yes",
-    "Bytebase": "no"
+    "Bytebase": "no",
+    "pg-migration-lint": "yes",
+    "safe-migrate": "yes",
+    "diesel-guard": "unread",
+    "pgsafe": "unread"
    }
   },
   {
@@ -70,7 +82,11 @@
     "MigrationPilot": "unread",
     "Squawk": "no",
     "Eugene": "no",
-    "Bytebase": "no"
+    "Bytebase": "no",
+    "pg-migration-lint": "no",
+    "safe-migrate": "yes",
+    "diesel-guard": "unread",
+    "pgsafe": "unread"
    }
   },
   {
@@ -86,7 +102,11 @@
     "MigrationPilot": "unread",
     "Squawk": "no",
     "Eugene": "no",
-    "Bytebase": "no"
+    "Bytebase": "no",
+    "pg-migration-lint": "no",
+    "safe-migrate": "yes",
+    "diesel-guard": "unread",
+    "pgsafe": "unread"
    }
   },
   {
@@ -102,7 +122,11 @@
     "MigrationPilot": "no",
     "Squawk": "no",
     "Eugene": "no",
-    "Bytebase": "no"
+    "Bytebase": "no",
+    "pg-migration-lint": "yes",
+    "safe-migrate": "yes",
+    "diesel-guard": "no",
+    "pgsafe": "no"
    }
   },
   {
@@ -118,7 +142,11 @@
     "MigrationPilot": "unread",
     "Squawk": "no",
     "Eugene": "unread",
-    "Bytebase": "unread"
+    "Bytebase": "unread",
+    "pg-migration-lint": "unread",
+    "safe-migrate": "unread",
+    "diesel-guard": "no",
+    "pgsafe": "unread"
    }
   },
   {
@@ -134,7 +162,11 @@
     "MigrationPilot": "unread",
     "Squawk": "no",
     "Eugene": "yes",
-    "Bytebase": "no"
+    "Bytebase": "no",
+    "pg-migration-lint": "no",
+    "safe-migrate": "no",
+    "diesel-guard": "unread",
+    "pgsafe": "unread"
    }
   },
   {
@@ -150,7 +182,11 @@
     "MigrationPilot": "unread",
     "Squawk": "no",
     "Eugene": "no",
-    "Bytebase": "no"
+    "Bytebase": "no",
+    "pg-migration-lint": "no",
+    "safe-migrate": "no",
+    "diesel-guard": "unread",
+    "pgsafe": "unread"
    }
   },
   {
@@ -166,7 +202,11 @@
     "MigrationPilot": "unread",
     "Squawk": "yes",
     "Eugene": "no",
-    "Bytebase": "no"
+    "Bytebase": "no",
+    "pg-migration-lint": "no",
+    "safe-migrate": "no",
+    "diesel-guard": "unread",
+    "pgsafe": "unread"
    }
   },
   {
@@ -182,7 +222,11 @@
     "MigrationPilot": "unread",
     "Squawk": "yes",
     "Eugene": "no",
-    "Bytebase": "no"
+    "Bytebase": "no",
+    "pg-migration-lint": "no",
+    "safe-migrate": "no",
+    "diesel-guard": "unread",
+    "pgsafe": "unread"
    }
   },
   {
@@ -198,7 +242,11 @@
     "MigrationPilot": "no",
     "Squawk": "no",
     "Eugene": "no",
-    "Bytebase": "no"
+    "Bytebase": "no",
+    "pg-migration-lint": "no",
+    "safe-migrate": "no",
+    "diesel-guard": "no",
+    "pgsafe": "no"
    }
   }
  ]

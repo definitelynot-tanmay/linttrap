@@ -4,7 +4,7 @@ Writes evidence.json for the page. Stops if an example disagrees with scoreboard
 import json, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 from judge import Judge
-from linters import BIN, HEAD, bytebase, eugene_rules, load, run, warns
+from linters import ADAPTERS, BIN, HEAD, bytebase, eugene_rules, load, run, warns
 from space import PLAIN
 ROWS = 1_000_000
 # shape: (statement, schema features that make it slow, features that make it fast or None, when it is slow)
@@ -53,6 +53,7 @@ def said(sql):
         pick("pgfence", [(f"{c['ruleId']}/{c['risk']}", c["message"]) for c in load(run(BIN["pgfence"], "analyze", "--min-pg-version", "16", "--output", "json", f), "pgfence")["results"][0]["checks"]])
         m = load(run(BIN["MigrationPilot"], "analyze", f, "--format", "json", "--offline", "--no-config", "--pg-version", "16"), "MigrationPilot")
         pick("MigrationPilot", [(f"{v['ruleId']}/{v['severity']}", v["message"]) for v in m["violations"]], ["No rule fired. Its risk table lists the lock as: " + x["detail"] for x in m["riskFactors"] if "(long-held)" in x["detail"]])
+        for t, lint in ADAPTERS.items(): pick(t, lint(f)["messages"])
     return out
 
 OLD = json.load(open("evidence.json")) if "--keep-times" in sys.argv else None

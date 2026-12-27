@@ -37,6 +37,30 @@
     [
      "CHECK constraint \"c9\" on \"t\" without NOT VALID scans the entire table under ACCESS EXCLUSIVE lock, blocking all reads and writes."
     ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "Adding CHECK constraint on existing table 't' without NOT VALID will scan the entire table while holding an ACCESS EXCLUSIVE lock, blocking concurrent reads and writes. Use ADD CONSTRAINT ... NOT VALID, then VALIDATE CONSTRAINT in a separate migration."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Synchronous CHECK constraint 'c9' addition on public.t (inferred) scans the table (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Adding a check constraint 'c9' on table 't' without NOT VALID scans the entire table to validate existing rows,which can block autovacuum. On larger tables this can cause performance issues."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "Adding a CHECK constraint without NOT VALID scans the whole table under an ACCESS EXCLUSIVE lock."
+    ]
    ]
   }
  },
@@ -79,6 +103,30 @@
    "MigrationPilot": [
     false,
     []
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "ADD COLUMN ... CHECK on existing table 't' will scan the entire table while holding an ACCESS EXCLUSIVE lock, blocking concurrent reads and writes. Add the column without the CHECK, use ADD CONSTRAINT ... NOT VALID, then VALIDATE CONSTRAINT in a separate migration."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Synchronous CHECK constraint 'unnamed' addition on public.t (inferred) scans the table (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    false,
+    [
+     "ALTER TABLE ADD COLUMN for 't.x' is not idempotent. If this migration is retried after a partial failure, it can error because the column already exists."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "An inline CHECK on a new column scans the whole table to validate it under an ACCESS EXCLUSIVE lock."
+    ]
    ]
   }
  },
@@ -118,6 +166,30 @@
    "MigrationPilot": [
     false,
     []
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "ADD COLUMN ... UNIQUE on existing table 't' builds a unique index on column(s) [x] while the table is locked. Add the column without UNIQUE, create a unique index CONCURRENTLY, then use ADD CONSTRAINT ... UNIQUE USING INDEX."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Building an index for a UNIQUE or PRIMARY KEY constraint on public.t (inferred) (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    false,
+    [
+     "ALTER TABLE ADD COLUMN for 't.x' is not idempotent. If this migration is retried after a partial failure, it can error because the column already exists."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "Adding a UNIQUE constraint inline builds its underlying index while holding ACCESS EXCLUSIVE on the table for the whole build."
+    ]
    ]
   }
  },
@@ -157,6 +229,30 @@
    "MigrationPilot": [
     false,
     []
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "Adding FOREIGN KEY constraint on existing table 't' without NOT VALID will scan the entire table while holding a SHARE ROW EXCLUSIVE lock on both the referencing and referenced tables. Use ADD CONSTRAINT ... NOT VALID, then VALIDATE CONSTRAINT in a separate migration."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Synchronous FOREIGN KEY constraint 'unnamed' addition on public.t (inferred) scans the referencing table (the referenced table public.r (inferred) is verified via index) (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    false,
+    [
+     "ALTER TABLE ADD COLUMN for 't.x' is not idempotent. If this migration is retried after a partial failure, it can error because the column already exists."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "An inline FOREIGN KEY on a new column with a DEFAULT validates the default against every existing row while holding locks on both tables."
+    ]
    ]
   }
  },
@@ -196,6 +292,30 @@
     true,
     [
      "ADD COLUMN \"x\" DEFAULT gen_random_uuid() on \"t\" uses a volatile default, so PostgreSQL rewrites the entire table and every index on it while holding ACCESS EXCLUSIVE. gen_random_uuid() has to be evaluated once per existing row, which rules out the pg_attribute.attmissingval fast path a constant default takes."
+    ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "Adding column 'x' to 't' with the volatile default 'gen_random_uuid()' rewrites the whole table under an ACCESS EXCLUSIVE lock, which blocks all reads and writes until it finishes: the default is computed for every existing row. Add the column without a default, set the default with ALTER COLUMN ... SET DEFAULT (a catalog-only change that applies to new rows), then backfill the existing rows with batched UPDATEs."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Adding column with volatile DEFAULT to public.t (inferred) triggers a table rewrite (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Adding column 'x' with DEFAULT on table 't' requires a full table rewrite on Postgres < 11, which acquires an ACCESS EXCLUSIVE lock and blocks all operations. Duration depends on table size."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "ADD COLUMN with a volatile DEFAULT (e.g. random(), gen_random_uuid()) rewrites every existing row under an ACCESS EXCLUSIVE lock."
     ]
    ]
   }
@@ -240,6 +360,30 @@
     [
      "Adding stored generated column \"x\" to \"t\" causes a full table rewrite. Use a regular column with a trigger, or a virtual generated column (PG 17+)."
     ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "Adding stored generated column 'x' to 't' rewrites the whole table under an ACCESS EXCLUSIVE lock, which blocks all reads and writes until it finishes: the expression is computed and stored for every existing row. On PostgreSQL 18 or later, a VIRTUAL generated column is computed when it is read and rewrites nothing. Otherwise add a plain column, backfill the existing rows with batched UPDATEs, and keep it up to date with a trigger or in the application."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Adding a STORED generated column to public.t (inferred) triggers a table rewrite (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Adding column 'x' with GENERATED ALWAYS AS ... STORED on table 't' triggers a full table rewrite because Postgres must compute and store the expression value for every existing row. This acquires an ACCESS EXCLUSIVE lock and blocks all operations. Duration depends on table size."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "ADD COLUMN ... GENERATED ALWAYS AS (...) STORED computes and writes the value for every existing row, rewriting the table under an ACCESS EXCLUSIVE lock."
+    ]
    ]
   }
  },
@@ -279,6 +423,30 @@
    "MigrationPilot": [
     false,
     []
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "Adding identity column 'x' to 't' rewrites the whole table under an ACCESS EXCLUSIVE lock, which blocks all reads and writes until it finishes: a sequence value is written to every existing row. To avoid the rewrite, create a sequence, add the column as a plain integer type without a default, set the default to nextval() with ALTER COLUMN ... SET DEFAULT (a catalog-only change that applies to new rows), then backfill the existing rows with batched UPDATEs. That column takes its values from the sequence, as a serial column does; it is not an identity column."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Adding an identity column to public.t (inferred) triggers a table rewrite (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Adding column 'x' with GENERATED AS IDENTITY on table 't' requires a full table rewrite to populate sequence values for existing rows, which acquires an ACCESS EXCLUSIVE lock and blocks all operations. Duration depends on table size and number of indexes."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "ADD COLUMN ... GENERATED AS IDENTITY creates a sequence and rewrites every existing row under an ACCESS EXCLUSIVE lock."
+    ]
    ]
   }
  },
@@ -321,6 +489,30 @@
     [
      "ADD COLUMN \"x\" with BIGSERIAL on \"t\" creates an implicit sequence and may cause table rewrite."
     ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "Adding column 'x' to 't' with a sequence default (smallserial, serial or bigserial, or nextval()) rewrites the whole table under an ACCESS EXCLUSIVE lock, which blocks all reads and writes until it finishes: a sequence value is written to every existing row. Create the sequence, add the column as a plain integer type without a default, set the default to nextval() with ALTER COLUMN ... SET DEFAULT (a catalog-only change that applies to new rows), then backfill the existing rows with batched UPDATEs."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Adding a serial column to public.t (inferred) triggers a table rewrite (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Adding column 'x' with SERIAL type on table 't' requires a full table rewrite to populate sequence values for existing rows, which acquires an ACCESS EXCLUSIVE lock and blocks all operations. Duration depends on table size and number of indexes."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "ADD COLUMN with a serial type (e.g. bigserial) creates a sequence and rewrites every existing row under an ACCESS EXCLUSIVE lock."
+    ]
    ]
   }
  },
@@ -361,6 +553,30 @@
     true,
     [
      "EXCLUSION constraint \"x9\" on \"t\" builds a GiST index under ACCESS EXCLUSIVE lock. This cannot use NOT VALID and blocks all reads and writes for the full scan."
+    ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "Adding EXCLUDE constraint on existing table 't' acquires ACCESS EXCLUSIVE lock and scans all rows. There is no online alternative \u2014 consider scheduling this during a maintenance window."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Building an index for an EXCLUDE constraint on public.t (inferred) (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Adding exclusion constraint 'x9' on table 't' scans the entire table while holding a SHARE ROW EXCLUSIVE lock. Unlike CHECK or FOREIGN KEY constraints, there is no NOT VALID escape hatch \u2014 exclusion constraints must be validated immediately."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "ALTER TABLE ... ADD CONSTRAINT ... EXCLUDE builds an index under an ACCESS EXCLUSIVE lock, scanning the whole table."
     ]
    ]
   }
@@ -404,6 +620,30 @@
     [
      "FK constraint \"fk9\" on \"t\" \u2192 \"r\" without NOT VALID. This scans the entire table under ACCESS EXCLUSIVE lock, blocking all reads and writes."
     ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "Adding FOREIGN KEY constraint on existing table 't' without NOT VALID will scan the entire table while holding a SHARE ROW EXCLUSIVE lock on both the referencing and referenced tables. Use ADD CONSTRAINT ... NOT VALID, then VALIDATE CONSTRAINT in a separate migration."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Synchronous FOREIGN KEY constraint 'fk9' addition on public.t (inferred) scans the referencing table (the referenced table public.r (inferred) is verified via index) (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Adding a foreign key constraint 'fk9' on table 't' (id) without NOT VALID scans the entire table to validate existing rows,acquiring ShareRowExclusiveLock for the duration. On large tables this blocks writes and is a common cause of migration-induced outages."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "Adding a FOREIGN KEY without NOT VALID validates every existing row while holding locks on both tables."
+    ]
    ]
   }
  },
@@ -445,6 +685,30 @@
     true,
     [
      "No rule fired. Its risk table lists the lock as: ACCESS EXCLUSIVE (long-held)"
+    ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "ADD PRIMARY KEY on existing table 't' without USING INDEX on column(s) [id]. Create a UNIQUE index CONCURRENTLY first, then use ADD PRIMARY KEY USING INDEX."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Building an index for a UNIQUE or PRIMARY KEY constraint on public.t (inferred) (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Adding PRIMARY KEY constraint 't_pkey' on table 't' (id) via ALTER TABLE acquires an ACCESS EXCLUSIVE lock, blocking all reads and writes. This also implicitly creates a unique index (blocking operation) and validates all rows for uniqueness."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "Adding a PRIMARY KEY inline builds its unique index (and may scan for NOT NULL) under an ACCESS EXCLUSIVE lock."
     ]
    ]
   }
@@ -488,6 +752,30 @@
     [
      "Adding UNIQUE constraint \"u9\" on \"t\" scans the entire table under ACCESS EXCLUSIVE lock. Create the index concurrently first, then use USING INDEX."
     ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "ADD UNIQUE on existing table 't' without USING INDEX on column(s) [id]. Create a unique index CONCURRENTLY first, then use ADD CONSTRAINT ... UNIQUE USING INDEX."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Building an index for a UNIQUE or PRIMARY KEY constraint on public.t (inferred) (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Adding UNIQUE constraint 'u9' on table 't' (id) via ALTER TABLE acquires an ACCESS EXCLUSIVE lock, blocking all reads and writes during index creation. Duration depends on table size."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "Adding a UNIQUE constraint inline builds its underlying index while holding ACCESS EXCLUSIVE on the table for the whole build."
+    ]
    ]
   }
  },
@@ -522,6 +810,28 @@
     true,
     [
      "CLUSTER on \"t\" USING \"t_idx\" rewrites the entire table under ACCESS EXCLUSIVE lock. This blocks ALL reads and writes for the entire duration."
+    ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "CLUSTER on table 't' USING 't_idx' rewrites the entire table under ACCESS EXCLUSIVE lock for the full duration. All reads and writes are blocked. This is rarely appropriate in an online migration."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "CLUSTER rewrites the entire table under an ACCESS EXCLUSIVE lock (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    false,
+    []
+   ],
+   "pgsafe": [
+    true,
+    [
+     "VACUUM FULL and CLUSTER rewrite the entire table under an ACCESS EXCLUSIVE lock \u2014 minutes to hours of blocked reads and writes, plus 2x disk."
     ]
    ]
   }
@@ -564,6 +874,30 @@
     [
      "CREATE INDEX \"i9\" without CONCURRENTLY will lock all writes on \"t\" for the entire duration of index creation."
     ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "CREATE INDEX on existing table 't' should use CONCURRENTLY to avoid holding a SHARE lock that blocks writes."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Synchronous index creation on public.t (inferred) (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Creating index 'i9' on table 't' without CONCURRENTLY acquires a SHARE lock, blocking writes (INSERT, UPDATE, DELETE). Duration depends on table size. Reads are still allowed."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "CREATE INDEX without CONCURRENTLY takes a lock that blocks writes to the table for the entire build."
+    ]
    ]
   }
  },
@@ -603,6 +937,26 @@
    "MigrationPilot": [
     false,
     []
+   ],
+   "pg-migration-lint": [
+    false,
+    []
+   ],
+   "safe-migrate": [
+    false,
+    [
+     "ALTER TABLE public.t (inferred) ADD COLUMN x without IF NOT EXISTS"
+    ]
+   ],
+   "diesel-guard": [
+    false,
+    [
+     "ALTER TABLE ADD COLUMN for 't.x' is not idempotent. If this migration is retried after a partial failure, it can error because the column already exists."
+    ]
+   ],
+   "pgsafe": [
+    false,
+    []
    ]
   }
  },
@@ -639,6 +993,28 @@
     ]
    ],
    "MigrationPilot": [
+    false,
+    []
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "Column 'x' on 't' uses function 'f()' as default. If this function is volatile (the default for user-defined functions), it forces a full table rewrite under an ACCESS EXCLUSIVE lock instead of a cheap catalog-only change. Verify the function's volatility classification."
+    ]
+   ],
+   "safe-migrate": [
+    false,
+    [
+     "ALTER TABLE public.t (inferred) ADD COLUMN x without IF NOT EXISTS"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Adding column 'x' with DEFAULT on table 't' requires a full table rewrite on Postgres < 11, which acquires an ACCESS EXCLUSIVE lock and blocks all operations. Duration depends on table size."
+    ]
+   ],
+   "pgsafe": [
     false,
     []
    ]
@@ -683,6 +1059,24 @@
     [
      "No rule fired. Its risk table lists the lock as: ACCESS EXCLUSIVE (long-held)"
     ]
+   ],
+   "pg-migration-lint": [
+    false,
+    []
+   ],
+   "safe-migrate": [
+    false,
+    [
+     "Adding a PRIMARY KEY constraint using an existing index takes ACCESS EXCLUSIVE on table public.t (inferred), scanning the table if the indexed columns are not already NOT NULL. This blocks reads and writes. The lock is held until the transaction ends."
+    ]
+   ],
+   "diesel-guard": [
+    false,
+    []
+   ],
+   "pgsafe": [
+    false,
+    []
    ]
   }
  },
@@ -723,6 +1117,30 @@
     true,
     [
      "ALTER COLUMN TYPE on \"t\".\"a\" rewrites the entire table under ACCESS EXCLUSIVE lock, blocking all reads and writes."
+    ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "The linter cannot tell whether changing column type on existing table 't' ('a': unknown \u2192 varchar(100)) rewrites the table, because it does not know the column's current type. The change rewrites the entire table under an ACCESS EXCLUSIVE lock unless it is one of the safe casts, such as widening a varchar. For large tables, a rewrite causes extended downtime. Consider creating a new column, backfilling, and swapping instead."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Changing column public.t (inferred).a type from unknown to varchar(100) causes a table rewrite (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Changing column 'a' type to 'varchar' on table 't' typically requires an ACCESS EXCLUSIVE lock and may trigger a full table rewrite, blocking all operations. Duration depends on table size and the specific type change."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "ALTER COLUMN ... TYPE usually rewrites the whole table and rebuilds its indexes under an ACCESS EXCLUSIVE lock. Even a metadata-only change that does not rewrite (widening a varchar/numeric/timestamp precision, or varchar->text) changes the column's result type and breaks cached query plans and prepared statements in live sessions ('cached plan must not change result type') until they re-plan."
     ]
    ]
   }
@@ -765,6 +1183,28 @@
      "ATTACH PARTITION \"t\" to \"p\" scans the DEFAULT partition under ACCESS EXCLUSIVE lock. Ensure the default partition is small or empty.",
      "ATTACH PARTITION \"t\" onto \"p\" has no matching CHECK constraint on \"t\", so PostgreSQL scans the whole table to validate the bound while holding ACCESS EXCLUSIVE on both tables."
     ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "ATTACH PARTITION of existing table 't' to 'p' will scan the entire child table under ACCESS EXCLUSIVE lock to verify the partition bound. Add a CHECK constraint mirroring the partition bound, validate it separately, then attach."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Attaching partition public.t (inferred) to public.p (inferred) scans the partition (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    false,
+    []
+   ],
+   "pgsafe": [
+    true,
+    [
+     "ATTACH PARTITION takes an ACCESS EXCLUSIVE lock on the table being attached and scans it to validate the partition bound (the parent stays available under SHARE UPDATE EXCLUSIVE), so the table being attached is unavailable for the scan's duration. The child table is not created in this migration, so it may already be receiving traffic; the validation scan blocks it under ACCESS EXCLUSIVE for the scan's duration."
+    ]
    ]
   }
  },
@@ -805,6 +1245,28 @@
     [
      "ATTACH PARTITION \"t\" to \"p\" scans the DEFAULT partition under ACCESS EXCLUSIVE lock. Ensure the default partition is small or empty.",
      "ATTACH PARTITION \"t\" onto \"p\" has no matching CHECK constraint on \"t\", so PostgreSQL scans the whole table to validate the bound while holding ACCESS EXCLUSIVE on both tables."
+    ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "ATTACH PARTITION of existing table 't' to 'p' will scan the entire child table under ACCESS EXCLUSIVE lock to verify the partition bound. Add a CHECK constraint mirroring the partition bound, validate it separately, then attach."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Attaching partition public.t (inferred) to public.p (inferred) scans the partition (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    false,
+    []
+   ],
+   "pgsafe": [
+    true,
+    [
+     "ATTACH PARTITION takes an ACCESS EXCLUSIVE lock on the table being attached and scans it to validate the partition bound (the parent stays available under SHARE UPDATE EXCLUSIVE), so the table being attached is unavailable for the scan's duration. The child table is not created in this migration, so it may already be receiving traffic; the validation scan blocks it under ACCESS EXCLUSIVE for the scan's duration."
     ]
    ]
   }
@@ -847,6 +1309,30 @@
     [
      "CREATE INDEX \"i9\" without CONCURRENTLY will lock all writes on \"p\" for the entire duration of index creation."
     ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "CREATE INDEX on existing table 'p' should use CONCURRENTLY to avoid holding a SHARE lock that blocks writes."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Synchronous index creation on public.p (inferred) (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Creating index 'i9' on table 'p' without CONCURRENTLY acquires a SHARE lock, blocking writes (INSERT, UPDATE, DELETE). Duration depends on table size. Reads are still allowed."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "CREATE INDEX without CONCURRENTLY takes a lock that blocks writes to the table for the entire build."
+    ]
    ]
   }
  },
@@ -887,6 +1373,30 @@
     [
      "CREATE TABLE \"p_new\" without IF NOT EXISTS will fail if the table already exists. Use IF NOT EXISTS for idempotent migrations."
     ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "CREATE TABLE 'p_new' PARTITION OF 'p' acquires ACCESS EXCLUSIVE on 'p' for the duration, blocking all reads and writes routed through it until commit. Create 'p_new' as a standalone table and ATTACH PARTITION it instead \u2014 ATTACH only takes SHARE UPDATE EXCLUSIVE on the parent."
+    ]
+   ],
+   "safe-migrate": [
+    false,
+    [
+     "Creating a partition attached to a partitioned table takes ACCESS EXCLUSIVE on parent table public.p (inferred). This blocks reads and writes. The lock is held until the transaction ends.",
+     "CREATE TABLE public.p_new (inferred) without IF NOT EXISTS"
+    ]
+   ],
+   "diesel-guard": [
+    false,
+    [
+     "Table 'p_new' is defined without a primary key. Tables without a primary key cannot use logical replication: replication slots require a primary key or an explicit REPLICA IDENTITY setting. They are also harder to work with \u2014 without a PK there is no guaranteed way to uniquely identify a row for updates, deletes, or foreign key references.",
+     "CREATE TABLE for 'p_new' is not idempotent. If this migration is retried after a partial failure, it can error because the table already exists."
+    ]
+   ],
+   "pgsafe": [
+    false,
+    []
    ]
   }
  },
@@ -924,6 +1434,26 @@
     [
      "ALTER DOMAIN \"d\" ADD CONSTRAINT validates against ALL columns using this domain, potentially scanning many tables."
     ]
+   ],
+   "pg-migration-lint": [
+    false,
+    []
+   ],
+   "safe-migrate": [
+    false,
+    []
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Adding CHECK constraint 'd9' to domain 'd' without NOT VALID causes Postgres to validate all columns using this domain across all tables, which can be a slow, lock-holding full-scan operation."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "ALTER DOMAIN ... ADD CONSTRAINT without NOT VALID validates the new CHECK against every existing value of the domain type across all dependent tables, scanning and locking them."
+    ]
    ]
   }
  },
@@ -957,6 +1487,24 @@
    "MigrationPilot": [
     false,
     []
+   ],
+   "pg-migration-lint": [
+    false,
+    []
+   ],
+   "safe-migrate": [
+    false,
+    []
+   ],
+   "diesel-guard": [
+    false,
+    []
+   ],
+   "pgsafe": [
+    true,
+    [
+     "ALTER DOMAIN ... ADD/SET NOT NULL checks that no existing value of the domain type is null across every dependent table, scanning them and holding a lock that blocks writes for the scan's duration."
+    ]
    ]
   }
  },
@@ -993,6 +1541,30 @@
     true,
     [
      "REINDEX TABLE \"t\" without CONCURRENTLY blocks all writes (or reads for tables). On PostgreSQL 16, use REINDEX CONCURRENTLY instead."
+    ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "REINDEX TABLE 't' blocks writes and nearly all reads on the table until its transaction ends. Use REINDEX TABLE CONCURRENTLY 't'."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Synchronous REINDEX on public.t (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "REINDEX TABLE 't' without CONCURRENTLY acquires an ACCESS EXCLUSIVE lock, blocking all operations on the TABLE 't' until complete. Duration depends on index size."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "REINDEX without CONCURRENTLY takes an ACCESS EXCLUSIVE lock on each index it rebuilds, blocking writes (and reads through that index)."
     ]
    ]
   }
@@ -1032,6 +1604,26 @@
     true,
     [
      "SET LOGGED on \"t\" rewrites the entire table under ACCESS EXCLUSIVE lock. This blocks all reads and writes for the full duration."
+    ]
+   ],
+   "pg-migration-lint": [
+    false,
+    []
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "ALTER TABLE public.t (inferred) SET LOGGED rewrites the entire table under an ACCESS EXCLUSIVE lock (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    false,
+    []
+   ],
+   "pgsafe": [
+    true,
+    [
+     "ALTER TABLE ... SET LOGGED/UNLOGGED rewrites the entire table and its indexes under an ACCESS EXCLUSIVE lock."
     ]
    ]
   }
@@ -1075,6 +1667,30 @@
      "SET NOT NULL on \"t\".\"a\" requires a full table scan under ACCESS EXCLUSIVE lock. Use the CHECK constraint pattern for zero-downtime.",
      "SET NOT NULL on \"t\".\"a\" scans the entire table under ACCESS EXCLUSIVE lock to verify no NULLs."
     ]
+   ],
+   "pg-migration-lint": [
+    true,
+    [
+     "SET NOT NULL on column 'a' of existing table 't' requires an ACCESS EXCLUSIVE lock and full table scan. Use a CHECK constraint with NOT VALID, validate it, then set NOT NULL."
+    ]
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "Synchronous SET NOT NULL on public.t (inferred).a (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    true,
+    [
+     "Adding NOT NULL constraint to column 'a' on table 't' requires a full table scan to verify all values are non-null, acquiring an ACCESS EXCLUSIVE lock and blocking all operations. Duration depends on table size."
+    ]
+   ],
+   "pgsafe": [
+    true,
+    [
+     "ALTER COLUMN ... SET NOT NULL scans the entire table under an ACCESS EXCLUSIVE lock."
+    ]
    ]
   }
  },
@@ -1113,6 +1729,26 @@
     true,
     [
      "SET UNLOGGED on \"t\" rewrites the entire table under ACCESS EXCLUSIVE lock. This blocks all reads and writes for the full duration. UNLOGGED tables lose all data on crash."
+    ]
+   ],
+   "pg-migration-lint": [
+    false,
+    []
+   ],
+   "safe-migrate": [
+    true,
+    [
+     "ALTER TABLE public.t (inferred) SET UNLOGGED rewrites the entire table under an ACCESS EXCLUSIVE lock (unknown row count \u2014 run `safe-migrate sync` for size-aware tiering)"
+    ]
+   ],
+   "diesel-guard": [
+    false,
+    []
+   ],
+   "pgsafe": [
+    true,
+    [
+     "ALTER TABLE ... SET LOGGED/UNLOGGED rewrites the entire table and its indexes under an ACCESS EXCLUSIVE lock."
     ]
    ]
   }

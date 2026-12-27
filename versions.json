@@ -3,5 +3,9 @@
  "MigrationPilot": "1.6.4",
  "Squawk": "2.77.0",
  "Eugene": "0.8.5",
- "Bytebase": "3.26.0"
+ "Bytebase": "3.26.0",
+ "pg-migration-lint": "3.0.0",
+ "safe-migrate": "0.17.1",
+ "diesel-guard": "0.12.0",
+ "pgsafe": "0.11.0"
 }
