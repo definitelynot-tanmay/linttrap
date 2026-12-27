@@ -42,8 +42,11 @@ class Judge:
 
     def time_ms(self, ctx, sql, rows):
         """Median of 3 wall-clock runs at a given table size (independent of the lock/scan bookkeeping)."""
+        return self.time_raw(build(ctx, rows), sql)
+
+    def time_raw(self, setup, sql):
         import statistics, time
-        self.c.execute("drop schema if exists s cascade; create schema s;"); self.c.execute(build(ctx, rows)); ms = []
+        self.c.execute("drop schema if exists s cascade; create schema s;"); self.c.execute(setup); ms = []
         for _ in range(3):
             with self.c.transaction(force_rollback=True):
                 t = time.perf_counter(); self.c.execute(sql); ms.append((time.perf_counter() - t) * 1000)

@@ -31,13 +31,38 @@ On 25 December 2026, seed 2 gave the same scores as seed 1.
 Details: `index.html` (page, built from `page.html` by `build_page.py`; pictures in `img/`, drawn in Blender by `render_art.py`), `scoreboard_out.txt`, `scoreboard.json`. Which rules count as a blocking warning is listed in `linters.py`.
 Not tested: pgfence's Docker trace mode and MigrationPilot's simulate mode. Two-danger statements are left out of the scoring.
 
+## Other Postgres versions
+The scoreboard uses PostgreSQL 16. `versions.sh` runs the same cases on every version that is still supported, and tries the statements that only newer versions have.
+
+<!-- newer: build_page.py writes this part -->
+**4,406 random cases ran on PostgreSQL 15.20, 16.16, 17.12, 18.7 and 19.0. Not one gave a different answer.** The versions differ in the statements they add:
+
+| Statement | Since | Blocks? | pgfence | MigrationPilot | Squawk | Eugene |
+|---|---|---|---|---|---|---|
+| `alter table t add column x int generated always as (id * 2) virtual not null` | 18 | yes | quiet | can't read it | quiet | warns |
+| `alter table t add column x int generated always as (id * 2) virtual check (x > 0)` | 18 | yes | warns | can't read it | quiet | warns |
+| `alter table t add constraint c not null a` | 18 | yes | warns | can't read it | warns | warns |
+| `alter table t alter constraint f enforced` | 18 | yes | warns | can't read it | quiet | quiet |
+| `alter table t alter constraint c enforced` | 19 | yes | warns | can't read it | quiet | quiet |
+| `alter table g alter column x set expression as (id * 3)` | 17 | yes | warns | quiet | quiet | quiet |
+| `repack t` | 19 | yes | can't read it | can't read it | quiet | can't read it |
+| `alter table t add column x int generated always as (id * 2) virtual` | 18 | no | quiet | can't read it | quiet | warns |
+| `alter table t add constraint c not null a not valid` | 18 | no | quiet | can't read it | quiet | quiet |
+| `alter table t add constraint c check (id > 0) not enforced` | 18 | no | quiet | can't read it | warns | quiet |
+| `alter table t add constraint f foreign key (id) references r(id) not enforced` | 18 | no | quiet | can't read it | warns | quiet |
+| `alter table p add constraint f foreign key (id) references r(id) not valid` | 18 | no | quiet | quiet | quiet | quiet |
+<!-- /newer -->
+
+"Can't read it" means the tool reported a syntax error, so you'd see it in the output. "Quiet" next to a statement that blocks is a miss. The new statements were picked by hand from the release notes. `REPACK (CONCURRENTLY)` isn't in the table because it can't run in the judge's transaction.
+
 ## Check your own migration
-`check.sh` tells you whether a migration would block your app. It needs only PostgreSQL 16 and Python 3.10+, not the four linters.
+`check.sh` tells you whether a migration would block your app. It needs only Python 3.10+, not the four linters.
 
 ```bash
 bash check.sh new.sql --schema schema.sql     # one file, against pg_dump --schema-only --no-owner --no-privileges
 bash check.sh db/migrations                   # the newest file in a folder, after running the older ones
 bash check.sh db/migrations --base main       # every file added or changed since a git branch
+bash check.sh db/migrations --pg 18           # on the Postgres version you use, 15 to 19 (default 16)
 ```
 
 Try it with `bash check.sh examples/migrations`:
@@ -61,6 +86,7 @@ examples/migrations/002_link_orders.sql
 It starts a throwaway Postgres, loads your tables, fills them with 1,000 made-up rows each, runs the migration and watches which tables are read or copied while they are locked. It never connects to your databases, but it does run the SQL you give it, so only use it on files you trust.
 
 - **Transactions:** most migration tools run each file in one transaction, so locks from one line last until the end of the file. `check.sh` does the same, and says when a lock comes from an earlier line. Use `--no-transaction` if your tool doesn't. It also notices `BEGIN`, and the "no transaction" comments of dbmate and goose.
+- **Postgres versions:** a version that isn't installed is downloaded from conda-forge into `tools/` (Linux x64, about 150 MB each). Elsewhere, install it yourself and set `PGBIN` to its `bin` folder.
 - **Small tables:** a full read of a tiny table doesn't matter. List those with `--small countries,settings`.
 - **Undo files:** `*.down.sql` files and the "down" part of dbmate and goose files are skipped.
 
@@ -76,25 +102,27 @@ jobs:
       - uses: definitelynot-tanmay/linttrap@main
         with:
           migrations: db/migrations
+          postgres: "18"   # the version your database runs
 ```
 
 While LintTrap is a private repository, only your own repositories can use this, after you allow it under Settings > Actions > General > Access.
 
-**How far to trust it:** `test_check.py` compares it with LintTrap's own judge on random migrations and schemas. On 3,158 cases it gave the same answer every time. It can still be wrong on real projects:
+**How far to trust it:** `test_check.py` compares it with LintTrap's own judge on random migrations and schemas. On 3,158 cases on PostgreSQL 16, and several hundred on each of the other versions, it gave the same answer every time. It can still be wrong on real projects:
 - It doesn't know how big your tables are, so it can't say how long a block lasts.
 - A change that is quick can still wait behind a long query and make others queue up behind it. Set a `lock_timeout`.
 - Tables it can't fill, such as ones with unusual column types, are reported as "unsure".
 - Scripts that aren't plain SQL (Rails, Django, Alembic) have to be turned into SQL first.
-- Tested on PostgreSQL 16 only.
+- Tested on PostgreSQL 15 to 19. Extensions that don't come with Postgres, such as PostGIS, aren't installed.
 
 ## Run it
-You need PostgreSQL 16, Python 3.10+, Node 20+ and Rust. Tested on Ubuntu. If Postgres isn't in `/usr/lib/postgresql/16/bin`, set `PGBIN`.
+You need Python 3.10+, Node 20+ and Rust. Tested on Ubuntu. PostgreSQL 16 is downloaded if it isn't in `/usr/lib/postgresql/16/bin`. To use your own, set `PGBIN`.
 
 ```bash
 bash setup.sh                                                   # installs the four linters into this folder
 bash run.sh test_judge.py                                       # checks the judge against 20 known cases
 bash run.sh scoreboard.py --seed 1 --contexts 32 --out scoreboard   # about 90 s
 bash run.sh evidence.py && .venv/bin/python build_page.py       # times each change on 1M rows, then rebuilds index.html
+bash versions.sh --time                                         # the other Postgres versions, about 75 s
 bash run.sh fuzz.py --seed 1 --contexts 32                      # looks for new Squawk misses and shrinks them
 ```
 

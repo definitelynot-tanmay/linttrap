@@ -18,14 +18,14 @@ BLOCKING = dict(
  pgfence="add-column-constrained-domain add-column-identity add-column-inline-check add-column-inline-foreign-key/HIGH add-column-inline-unique "
          "add-column-non-constant-default add-column-stored-generated add-constraint-check-no-not-valid add-constraint-exclude add-constraint-fk-no-not-valid "
          "add-constraint-unique add-pk-using-index add-pk-without-using-index alter-column-set-not-null alter-column-type alter-domain-validate attach-partition "
-         "ban-alter-domain-add-constraint cluster create-index-not-concurrent create-index-partitioned-parent add-column-unresolved-custom-type create-table-partition-of reindex-non-concurrent set-logged-unlogged",
+         "add-constraint-not-null-no-not-valid alter-column-set-expression alter-constraint-enforced ban-alter-domain-add-constraint cluster create-index-not-concurrent create-index-partitioned-parent add-column-unresolved-custom-type create-table-partition-of reindex-non-concurrent set-logged-unlogged",
  MigrationPilot="MP001 MP002 MP003/critical MP005 MP007 MP014 MP015 MP018 MP021 MP027 MP030 MP031 MP032 MP043 MP044 MP047 MP062 MP072 MP094 MP104 long-lock-yes")
 # Style, timeouts, app compatibility, data loss, or a lock the message itself calls brief. Fair advice, never scored.
 NOT_BLOCKING = dict(
  Squawk="require-lock-timeout require-statement-timeout prefer-robust-stmts prefer-text-field prefer-bigint-over-int prefer-bigint-over-smallint prefer-identity "
         "prefer-timestamp-tz ban-char-field ban-drop-column ban-drop-constraint ban-drop-default ban-drop-not-null renaming-column",
  Eugene="E3 E4 E9 E15 W12 W13",
- pgfence="add-column-constant-default add-column-inline-foreign-key/MEDIUM add-column-serial add-column-stable-default add-constraint-check-not-valid add-constraint-unique-using-index "
+ pgfence="add-column-constant-default add-column-inline-foreign-key/MEDIUM add-column-serial add-column-stable-default add-constraint-check-not-valid add-constraint-not-null-not-valid add-constraint-unique-using-index "
          "alter-column-default alter-column-set-not-null/LOW alter-column-type/LOW create-trigger drop-column drop-constraint drop-not-null enable-rls fk-missing-index prefer-bigint-over-int "
          "prefer-identity rename-column replica-identity-full validate-constraint add-column-constrained-domain/LOW add-column-json ban-char-field brief-access-exclusive prefer-text-field prefer-timestamptz",
  MigrationPilot="MP003/warning MP010 MP013 MP016 MP017 MP019 MP023 MP029 MP052 MP057 MP069 MP071 MP074 MP086 MP090 MP100 MP101 MP102 MP103 MP110")
@@ -90,6 +90,17 @@ def lint_fresh(sqls):
         with ThreadPoolExecutor(4) as ex:
             for s, e, m, p in ex.map(one, sqls): out["Eugene"][s] = e; out["MigrationPilot"][s] = m; out["pgfence"][s] = p
     return out
+
+def lint_one(sql, pg):
+    """One statement, for one Postgres version. -> {tool: set(fired), or None if the tool says it can't read the statement}"""
+    with tempfile.TemporaryDirectory() as d:
+        f = f"{d}/m.sql"; open(f, "w").write(HEAD + sql + "\n")
+        sq = {v["rule_name"] for v in load(run(BIN["Squawk"], "--pg-version", pg, "--reporter", "json", f), "Squawk") if v["line"] >= 2}
+        p = load(run(BIN["pgfence"], "analyze", "--min-pg-version", pg, "--output", "json", f), "pgfence")
+        e = run(BIN["Eugene"], "lint", "-a", "-f", "json", f); m = run(BIN["MigrationPilot"], "analyze", f, "--format", "json", "--offline", "--no-config", "--pg-version", pg)
+    refused = lambda r: "syntax error" in r.stderr + r.stdout and not r.stdout.lstrip().startswith("{")
+    return {"pgfence": None if "syntax error" in json.dumps(p) else {f"{c['ruleId']}/{c['risk']}" for c in p["results"][0]["checks"]}, "MigrationPilot": None if refused(m) else mp_rules(load(m, "MigrationPilot")),
+            "Squawk": None if "syntax-error" in sq else sq, "Eugene": None if refused(e) else eugene_rules(load(e, "Eugene"), sql)}
 
 def lint_with_db(sql, port, db):
     """The same tools, allowed to look at the database the migration will run on (Squawk has no such mode)."""

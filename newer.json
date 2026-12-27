@@ -1,0 +1,193 @@
+{
+ "versions": [
+  "15.20",
+  "16.16",
+  "17.12",
+  "18.7",
+  "19.0"
+ ],
+ "cases": 4406,
+ "differ": [],
+ "new": [
+  {
+   "name": "Add a virtual column that is required",
+   "since": 18,
+   "slow": true,
+   "sql": "alter table t add column x int generated always as (id * 2) virtual not null;",
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "ms": 54.4,
+   "said": {
+    "pgfence": "no",
+    "MigrationPilot": "unread",
+    "Squawk": "no",
+    "Eugene": "yes"
+   }
+  },
+  {
+   "name": "Add a virtual column with a CHECK rule",
+   "since": 18,
+   "slow": true,
+   "sql": "alter table t add column x int generated always as (id * 2) virtual check (x > 0);",
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "ms": 28.7,
+   "said": {
+    "pgfence": "yes",
+    "MigrationPilot": "unread",
+    "Squawk": "no",
+    "Eugene": "yes"
+   }
+  },
+  {
+   "name": "Add a named NOT NULL rule",
+   "since": 18,
+   "slow": true,
+   "sql": "alter table t add constraint c not null a;",
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "ms": 38.8,
+   "said": {
+    "pgfence": "yes",
+    "MigrationPilot": "unread",
+    "Squawk": "yes",
+    "Eugene": "yes"
+   }
+  },
+  {
+   "name": "Start enforcing a foreign key",
+   "since": 18,
+   "slow": true,
+   "sql": "alter table t alter constraint f enforced;",
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "ms": 645.4,
+   "said": {
+    "pgfence": "yes",
+    "MigrationPilot": "unread",
+    "Squawk": "no",
+    "Eugene": "no"
+   }
+  },
+  {
+   "name": "Start enforcing a CHECK rule",
+   "since": 19,
+   "slow": true,
+   "sql": "alter table t alter constraint c enforced;",
+   "work": "scan",
+   "lock": "AccessExclusiveLock",
+   "ms": 26.5,
+   "said": {
+    "pgfence": "yes",
+    "MigrationPilot": "unread",
+    "Squawk": "no",
+    "Eugene": "no"
+   }
+  },
+  {
+   "name": "Change the formula of a stored column",
+   "since": 17,
+   "slow": true,
+   "sql": "alter table g alter column x set expression as (id * 3);",
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "ms": 366.9,
+   "said": {
+    "pgfence": "yes",
+    "MigrationPilot": "no",
+    "Squawk": "no",
+    "Eugene": "no"
+   }
+  },
+  {
+   "name": "Repack a table",
+   "since": 19,
+   "slow": true,
+   "sql": "repack t;",
+   "work": "rewrite",
+   "lock": "AccessExclusiveLock",
+   "ms": 141.4,
+   "said": {
+    "pgfence": "unread",
+    "MigrationPilot": "unread",
+    "Squawk": "no",
+    "Eugene": "unread"
+   }
+  },
+  {
+   "name": "Add a virtual column",
+   "since": 18,
+   "slow": false,
+   "sql": "alter table t add column x int generated always as (id * 2) virtual;",
+   "work": "none",
+   "lock": null,
+   "ms": 0.2,
+   "said": {
+    "pgfence": "no",
+    "MigrationPilot": "unread",
+    "Squawk": "no",
+    "Eugene": "yes"
+   }
+  },
+  {
+   "name": "Add a NOT NULL rule without checking old rows",
+   "since": 18,
+   "slow": false,
+   "sql": "alter table t add constraint c not null a not valid;",
+   "work": "none",
+   "lock": null,
+   "ms": 0.3,
+   "said": {
+    "pgfence": "no",
+    "MigrationPilot": "unread",
+    "Squawk": "no",
+    "Eugene": "no"
+   }
+  },
+  {
+   "name": "Add a CHECK rule that isn't enforced",
+   "since": 18,
+   "slow": false,
+   "sql": "alter table t add constraint c check (id > 0) not enforced;",
+   "work": "none",
+   "lock": null,
+   "ms": 0.6,
+   "said": {
+    "pgfence": "no",
+    "MigrationPilot": "unread",
+    "Squawk": "yes",
+    "Eugene": "no"
+   }
+  },
+  {
+   "name": "Add a foreign key that isn't enforced",
+   "since": 18,
+   "slow": false,
+   "sql": "alter table t add constraint f foreign key (id) references r(id) not enforced;",
+   "work": "none",
+   "lock": null,
+   "ms": 0.8,
+   "said": {
+    "pgfence": "no",
+    "MigrationPilot": "unread",
+    "Squawk": "yes",
+    "Eugene": "no"
+   }
+  },
+  {
+   "name": "Link a partitioned table without checking old rows",
+   "since": 18,
+   "slow": false,
+   "sql": "alter table p add constraint f foreign key (id) references r(id) not valid;",
+   "work": "none",
+   "lock": null,
+   "ms": 0.5,
+   "said": {
+    "pgfence": "no",
+    "MigrationPilot": "no",
+    "Squawk": "no",
+    "Eugene": "no"
+   }
+  }
+ ]
+}

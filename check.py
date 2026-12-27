@@ -2,6 +2,7 @@
 usage: bash check.sh new.sql --schema schema.sql     check one file against a schema (pg_dump --schema-only --no-owner --no-privileges)
        bash check.sh db/migrations                   check the newest file in a folder, after running all the older ones
        bash check.sh db/migrations --base main       check every file that was added or changed since a git branch
+--pg 18       the Postgres version to test on, 15 to 19 (default 16; downloaded if it isn't installed)
 --small a,b   tables too small to matter      --no-transaction   your tool doesn't wrap each file in a transaction
 Exit code: 0 = nothing blocks, 1 = something would block, 2 = the migration could not be run."""
 import argparse, os, re, subprocess, sys, tempfile
@@ -162,6 +163,7 @@ class Checker:
         old = self.files()
         try: self.c.execute(sql)
         except psycopg.Error as e: return dict(line=line, sql=sql, verdict="failed", error=e)
+        if re.match(r"repack\s*\([^)]*\bconcurrently\b(?!\s+(false|off|0)\b)", sql, re.I): return self.verdict(line, sql, dict(read=set(), copied=set(), unsure=set(), locks={}))
         new = self.files(); copied = {o for o in self.kind if new.get(o) != old.get(o) and o in new}; whole = re.match(r"reindex\b", sql, re.I) and not re.search(r"\bconcurrently\b", sql, re.I)
         read = {o for o, k in self.kind.items() if k == "r"} if whole else set()
         return self.verdict(line, sql, dict(read=read, copied=copied, unsure=set(), locks={o: "all" for o in copied} | {o: "writes" for o in read}))
@@ -197,10 +199,11 @@ class Checker:
 INSTEAD = [  # (statement, what to do instead); test_check.py runs each of these to make sure it doesn't block
  (r"create\s+(unique\s+)?index\b", "use CREATE INDEX CONCURRENTLY, in a file that runs without a transaction."),
  (r"reindex\b", "use REINDEX ... CONCURRENTLY, in a file that runs without a transaction."),
- (r"alter\s+table\b.*\badd\s+(constraint\s+\S+\s+)?(foreign\s+key|check)\b", "add it with NOT VALID, then run VALIDATE CONSTRAINT in a later migration."),
+ (r"alter\s+table\b.*\badd\s+(constraint\s+\S+\s+)?(foreign\s+key|check|not\s+null)\b", "add it with NOT VALID, then run VALIDATE CONSTRAINT in a later migration."),
  (r"alter\s+table\b.*\bset\s+not\s+null\b", "add CHECK (column IS NOT NULL) NOT VALID, run VALIDATE CONSTRAINT in a later migration, then SET NOT NULL is instant."),
  (r"alter\s+table\b.*\badd\s+(constraint\s+\S+\s+)?unique\b", "build the index with CREATE UNIQUE INDEX CONCURRENTLY, then add the constraint with USING INDEX."),
- (r"alter\s+table\b.*\badd\s+(column\s+)?\S+\s+[^,]*\bdefault\b", "add the column without the default, set the default separately, then fill old rows in small batches.")]
+ (r"alter\s+table\b.*\badd\s+(column\s+)?\S+\s+[^,]*\bdefault\b", "add the column without the default, set the default separately, then fill old rows in small batches."),
+ (r"(repack|cluster|vacuum\s*(\([^)]*)?\bfull)\b", "use REPACK (CONCURRENTLY), in a file that runs without a transaction. The table needs a primary key.", 19)]
 SHOW = {"unsure": "unsure", "unfit": "unsure"}
 def tell(k, r):
     """-> (what happens, what to do instead or None)"""
@@ -216,7 +219,7 @@ def tell(k, r):
     s = work[0].upper() + work[1:] + ". Until it's done, nobody can " + ", or ".join(x for x in (f"read or write {N(full)}" if full else "", f"write to {N(part)}" if part else "") if x) + "."
     if r["earlier"]: s += f" The lock on {N(r['earlier'])} comes from an earlier line in this transaction."
     if r.get("alone") == "ok": return s, "move it to a separate migration, so the earlier lock is gone by then."
-    hint = next((h for p, h in INSTEAD if re.match(p, r["sql"], re.I | re.S)), None)
+    hint = next((h for p, h, *since in INSTEAD if re.match(p, r["sql"], re.I | re.S) and k.c.info.server_version >= 10000 * sum(since)), None)
     return s, None if any(k.kind[o] == "p" for o in r["blocked"]) else hint
 
 def main():
@@ -238,7 +241,7 @@ def main():
     for f in new + old:
         if not f.is_file(): die(f"no such file: {f}")
     if not new: print("No new migrations to check."); return
-    conn = f"host={a.sock} port={a.port} user=postgres"; psql = os.path.join(os.environ.get("PGBIN", "/usr/lib/postgresql/16/bin"), "psql"); trouble = []
+    conn = f"host={a.sock} port={a.port} user=postgres"; psql = os.path.join(os.environ["PGBIN"], "psql"); trouble = []
     with psycopg.connect(conn + " dbname=postgres", autocommit=True) as c: c.execute("create database app")
     with tempfile.TemporaryDirectory() as d:
         for i, f in enumerate(old):

@@ -58,13 +58,20 @@ def hand():
     k = fresh("tc_own", T); res, _ = k.run("alter table t add column x int; create index on t(a); create table z as select * from u; alter table u alter column id set not null;")
     same("whose lock is it", [(r["verdict"], sorted(k.name[o] for o in r["earlier"]), "separate migration" in str(tell(k, r)[1])) for r in res], [("ok", [], False), ("BLOCKS", ["t"], False), ("BLOCKS", ["t"], True), ("BLOCKS", ["t"], False)]); k.c.close()
     # every tip: the original blocks, and doing what the tip says does not
-    for sql, tip in [("create index i on t(a);", "create index concurrently i on t(a);"), ("create unique index i on t(a);", "create unique index concurrently i on t(a);"), ("reindex table r;", "reindex table concurrently r;"),
+    pg = psycopg.connect(DSN + "postgres").info.server_version // 10000
+    new = [(18, "alter table t add column x int generated always as (id) virtual;", "ok"), (18, "alter table t add column x int generated always as (id) virtual not null;", "BLOCKS"), (18, "alter table t add constraint c check (id > 0) not enforced;", "ok"),
+           (19, "alter table t add constraint c check (id > 0) not enforced; alter table t alter constraint c enforced;", "BLOCKS"), (18, "alter table t add constraint f foreign key (id) references r(id) not enforced; alter table t alter constraint f enforced;", "BLOCKS"),
+           (19, "repack r;", "BLOCKS"), (19, "repack (concurrently, verbose) r;", "ok"), (19, "repack (concurrently off) r;", "BLOCKS"), (19, "repack;", "BLOCKS"), (17, "alter table g alter column x set expression as (id * 3);", "BLOCKS")]
+    for since, sql, want in new:
+        if pg >= since: same(sql, one(T + "create table g(id int, x int generated always as (id * 2) stored);", sql, False)[-1], want)
+    later = [("alter table t add constraint n not null a;", "alter table t add constraint n not null a not valid; alter table t validate constraint n;")] * (pg >= 18) + [(s, "repack (concurrently) r;") for s in ("repack r;", "vacuum full r;", "vacuum (verbose, full) r;", "cluster r using r_pkey;")] * (pg >= 19)
+    for sql, tip in later + [("create index i on t(a);", "create index concurrently i on t(a);"), ("create unique index i on t(a);", "create unique index concurrently i on t(a);"), ("reindex table r;", "reindex table concurrently r;"),
                      ("alter table t add constraint f foreign key (id) references r(id);", "alter table t add constraint f foreign key (id) references r(id) not valid; alter table t validate constraint f;"),
                      ("alter table t add check (id > 0);", "alter table t add constraint c check (id > 0) not valid; alter table t validate constraint c;"),
                      ("alter table t alter column a set not null;", "alter table t add constraint c check (a is not null) not valid; alter table t validate constraint c; alter table t alter column a set not null;"),
                      ("alter table t add constraint q unique (a);", "create unique index concurrently q on t(a); alter table t add constraint q unique using index q;"),
                      ("alter table t add column x uuid default gen_random_uuid();", "alter table t add column x uuid; alter table t alter column x set default gen_random_uuid(); update t set x = gen_random_uuid() where id < 100;")]:
-        k = fresh("tc_tip", T); (r,), _ = k.run(sql); same("has a tip: " + sql, (r["verdict"], bool(tell(k, r)[1])), ("BLOCKS", True)); k.c.close()
+        k = fresh("tc_tip", T); (r,), _ = k.run(sql, not sql.startswith("vacuum")); same("has a tip: " + sql, (r["verdict"], bool(tell(k, r)[1])), ("BLOCKS", True)); k.c.close()
         same("tip: " + tip, set(one(T, tip, False)), {"ok"})
     print("hand-made cases:", "all as expected" if not bad else f"{bad} differ"); return bad
 

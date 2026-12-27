@@ -58,6 +58,7 @@ jobs:
             index.html
             lit.json
             needs_you.txt
+            newer.json
             scoreboard.json
             scoreboard_out.txt
             versions.json
@@ -78,10 +79,10 @@ jobs:
       - name: Save the results
         run: |
           cd "$RUNNER_TEMP/results"
-          cp README.md evidence.json history.json index.html lit.json scoreboard.json scoreboard_out.txt versions.json "$GITHUB_WORKSPACE/"
+          cp README.md evidence.json history.json index.html lit.json newer.json scoreboard.json scoreboard_out.txt versions.json "$GITHUB_WORKSPACE/"
           cp img/*.webp "$GITHUB_WORKSPACE/img/"
           cd "$GITHUB_WORKSPACE"
-          git add README.md evidence.json history.json img index.html lit.json scoreboard.json scoreboard_out.txt versions.json
+          git add README.md evidence.json history.json img index.html lit.json newer.json scoreboard.json scoreboard_out.txt versions.json
           if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

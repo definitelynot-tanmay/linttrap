@@ -30,7 +30,7 @@ def wrong(versions):
 def score(versions):
     write("versions.json", versions)
     return (step("bash", "setup.sh") or wrong(versions) or step("bash", "run.sh", "scoreboard.py", "--seed", "1", "--contexts", "32", "--out", "scoreboard", out="scoreboard_out.txt")
-            or step("bash", "run.sh", "evidence.py", "--keep-times"))
+            or step("bash", "run.sh", "evidence.py", "--keep-times") or step("bash", "versions.sh"))
 
 def summary(D):
     danger = D["always"] + D["depends"]

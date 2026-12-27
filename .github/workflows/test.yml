@@ -1,4 +1,4 @@
-# Checks check.py against the judge, and tries the GitHub action on the example.
+# Checks check.py against the judge and tries the GitHub action on the example, on every supported Postgres.
 name: Tests
 on:
   push:
@@ -11,6 +11,10 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: ["15", "16", "17", "18", "19"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Try the action on the example, which should fail
@@ -19,11 +23,18 @@ jobs:
         uses: ./
         with:
           migrations: examples/migrations
+          postgres: ${{ matrix.postgres }}
       - name: Make sure it did
         env:
           OUTCOME: ${{ steps.example.outcome }}
-        run: test "$OUTCOME" = failure
+        run: |
+          test "$OUTCOME" = failure
+          grep -q "3 of 4 statements would block" "$RUNNER_TEMP/linttrap.txt"
       - name: The judge
+        env:
+          PG: ${{ matrix.postgres }}
         run: bash run.sh test_judge.py
       - name: check.py against the judge
-        run: bash run.sh test_check.py 2000
+        env:
+          PG: ${{ matrix.postgres }}
+        run: bash run.sh test_check.py 1200
