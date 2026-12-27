@@ -552,8 +552,8 @@
      "Eugene": [],
      "pgfence": [],
      "MigrationPilot": [],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -562,10 +562,10 @@
      ],
      "pgfence": [],
      "MigrationPilot": [],
+     "pg-migration-lint": [],
      "safe-migrate": [
       "size-aware-add-column/Tier2"
-     ],
-     "pg-migration-lint": []
+     ]
     }
    }
   },
@@ -627,8 +627,8 @@
      "Eugene": [],
      "pgfence": [],
      "MigrationPilot": [],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -639,10 +639,10 @@
       "add-column-constrained-domain/HIGH"
      ],
      "MigrationPilot": [],
+     "pg-migration-lint": [],
      "safe-migrate": [
       "size-aware-add-column/Tier2"
-     ],
-     "pg-migration-lint": []
+     ]
     }
    }
   },
@@ -704,8 +704,8 @@
      "Eugene": [],
      "pgfence": [],
      "MigrationPilot": [],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -714,10 +714,10 @@
      ],
      "pgfence": [],
      "MigrationPilot": [],
+     "pg-migration-lint": [],
      "safe-migrate": [
       "size-aware-add-column/Tier2"
-     ],
-     "pg-migration-lint": []
+     ]
     }
    }
   },
@@ -779,8 +779,8 @@
      "Eugene": [],
      "pgfence": [],
      "MigrationPilot": [],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -791,10 +791,10 @@
       "add-column-constrained-domain/HIGH"
      ],
      "MigrationPilot": [],
+     "pg-migration-lint": [],
      "safe-migrate": [
       "size-aware-add-column/Tier2"
-     ],
-     "pg-migration-lint": []
+     ]
     }
    }
   },
@@ -856,8 +856,8 @@
      "Eugene": [],
      "pgfence": [],
      "MigrationPilot": [],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -868,10 +868,10 @@
       "add-column-constrained-domain/HIGH"
      ],
      "MigrationPilot": [],
+     "pg-migration-lint": [],
      "safe-migrate": [
       "size-aware-add-column/Tier2"
-     ],
-     "pg-migration-lint": []
+     ]
     }
    }
   },
@@ -935,10 +935,10 @@
       "add-column-non-constant-default/HIGH"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM006/note"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -949,11 +949,11 @@
       "add-column-non-constant-default/HIGH"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [
-      "size-aware-add-column/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM006/note"
+     ],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
      ]
     }
    }
@@ -1018,10 +1018,10 @@
       "add-column-non-constant-default/HIGH"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM006/note"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1032,11 +1032,11 @@
       "add-column-non-constant-default/HIGH"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [
-      "size-aware-add-column/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM006/note"
+     ],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
      ]
     }
    }
@@ -1101,10 +1101,10 @@
       "add-column-non-constant-default/HIGH"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM006/note"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1115,11 +1115,11 @@
       "add-column-non-constant-default/HIGH"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [
-      "size-aware-add-column/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM006/note"
+     ],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
      ]
     }
    }
@@ -1184,10 +1184,10 @@
       "add-column-non-constant-default/HIGH"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM006/note"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1198,11 +1198,11 @@
       "add-column-non-constant-default/HIGH"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [
-      "size-aware-add-column/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM006/note"
+     ],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
      ]
     }
    }
@@ -1267,10 +1267,10 @@
       "add-column-non-constant-default/HIGH"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM006/note"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1281,11 +1281,11 @@
       "add-column-non-constant-default/HIGH"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [
-      "size-aware-add-column/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM006/note"
+     ],
+     "safe-migrate": [
+      "size-aware-add-column/Tier2"
      ]
     }
    }
@@ -1354,8 +1354,8 @@
      "MigrationPilot": [
       "long-lock-yes"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1368,10 +1368,10 @@
      "MigrationPilot": [
       "long-lock-yes"
      ],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM016/error"
-     ]
+     ],
+     "safe-migrate": []
     }
    }
   },
@@ -1438,10 +1438,10 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM007/error"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1456,11 +1456,11 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "type-change-rewrite/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM007/error"
+     ],
+     "safe-migrate": [
+      "type-change-rewrite/Tier2"
      ]
     }
    }
@@ -1526,8 +1526,8 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1542,11 +1542,11 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "type-change-rewrite/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM007/error"
+     ],
+     "safe-migrate": [
+      "type-change-rewrite/Tier2"
      ]
     }
    }
@@ -1613,10 +1613,10 @@
       "MP044/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM007/error"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1632,11 +1632,11 @@
       "MP044/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "type-change-rewrite/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM007/error"
+     ],
+     "safe-migrate": [
+      "type-change-rewrite/Tier2"
      ]
     }
    }
@@ -1702,8 +1702,8 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1718,11 +1718,11 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "type-change-rewrite/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM007/error"
+     ],
+     "safe-migrate": [
+      "type-change-rewrite/Tier2"
      ]
     }
    }
@@ -1789,10 +1789,10 @@
       "MP044/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM007/error"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1808,11 +1808,11 @@
       "MP044/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "type-change-rewrite/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM007/error"
+     ],
+     "safe-migrate": [
+      "type-change-rewrite/Tier2"
      ]
     }
    }
@@ -1878,10 +1878,10 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM007/error"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1896,11 +1896,11 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "type-change-rewrite/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM007/error"
+     ],
+     "safe-migrate": [
+      "type-change-rewrite/Tier2"
      ]
     }
    }
@@ -1966,8 +1966,8 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -1982,11 +1982,11 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "type-change-rewrite/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM007/error"
+     ],
+     "safe-migrate": [
+      "type-change-rewrite/Tier2"
      ]
     }
    }
@@ -2052,8 +2052,8 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -2066,8 +2066,8 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     }
    }
   },
@@ -2132,10 +2132,10 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM007/error"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -2148,10 +2148,10 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM007/error"
-     ]
+     ],
+     "safe-migrate": []
     }
    }
   },
@@ -2218,10 +2218,10 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM007/error"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -2234,10 +2234,10 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM007/error"
-     ]
+     ],
+     "safe-migrate": []
     }
    }
   },
@@ -2302,8 +2302,8 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -2316,8 +2316,8 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     }
    }
   },
@@ -2382,10 +2382,10 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM007/error"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -2398,10 +2398,10 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM007/error"
-     ]
+     ],
+     "safe-migrate": []
     }
    }
   },
@@ -2466,8 +2466,8 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -2480,8 +2480,8 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     }
    }
   },
@@ -2546,10 +2546,10 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM007/error"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -2562,10 +2562,10 @@
       "MP007/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM007/error"
-     ]
+     ],
+     "safe-migrate": []
     }
    }
   },
@@ -2632,11 +2632,11 @@
       "MP072/warning",
       "MP094/warning"
      ],
-     "safe-migrate": [
-      "blocking-partition-mutation/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM005/warning"
+     ],
+     "safe-migrate": [
+      "blocking-partition-mutation/Tier2"
      ]
     },
     "slow": {
@@ -2648,11 +2648,11 @@
       "MP072/warning",
       "MP094/warning"
      ],
-     "safe-migrate": [
-      "blocking-partition-mutation/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM005/warning"
+     ],
+     "safe-migrate": [
+      "blocking-partition-mutation/Tier2"
      ]
     }
    }
@@ -2720,8 +2720,8 @@
       "MP072/warning",
       "MP094/warning"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [],
@@ -2732,10 +2732,10 @@
       "MP072/warning",
       "MP094/warning"
      ],
+     "pg-migration-lint": [],
      "safe-migrate": [
       "blocking-partition-mutation/Tier2"
-     ],
-     "pg-migration-lint": []
+     ]
     }
    }
   },
@@ -2802,8 +2802,8 @@
       "MP072/warning",
       "MP094/warning"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [],
@@ -2814,11 +2814,11 @@
       "MP072/warning",
       "MP094/warning"
      ],
-     "safe-migrate": [
-      "blocking-partition-mutation/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM005/warning"
+     ],
+     "safe-migrate": [
+      "blocking-partition-mutation/Tier2"
      ]
     }
    }
@@ -2888,10 +2888,10 @@
       "MP001/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM001/error"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -2904,11 +2904,11 @@
       "MP001/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "require-concurrent-index/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM001/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-index/Tier2"
      ]
     }
    }
@@ -2978,11 +2978,11 @@
       "MP001/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "require-concurrent-index/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM001/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-index/Tier2"
      ]
     },
     "slow": {
@@ -2996,11 +2996,11 @@
       "MP001/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "require-concurrent-index/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM001/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-index/Tier2"
      ]
     }
    }
@@ -3070,11 +3070,11 @@
       "MP001/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "require-concurrent-index/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM001/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-index/Tier2"
      ]
     },
     "slow": {
@@ -3088,11 +3088,11 @@
       "MP001/critical",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "require-concurrent-index/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM001/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-index/Tier2"
      ]
     }
    }
@@ -3157,10 +3157,10 @@
       "create-table-partition-of/MEDIUM"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [],
      "pg-migration-lint": [
       "PGM024/warning"
-     ]
+     ],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [],
@@ -3168,11 +3168,11 @@
       "create-table-partition-of/MEDIUM"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [
-      "blocking-partition-mutation/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM024/warning"
+     ],
+     "safe-migrate": [
+      "blocking-partition-mutation/Tier2"
      ]
     }
    }
@@ -3237,11 +3237,11 @@
       "create-table-partition-of/MEDIUM"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [
-      "blocking-partition-mutation/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM024/warning"
+     ],
+     "safe-migrate": [
+      "blocking-partition-mutation/Tier2"
      ]
     },
     "slow": {
@@ -3250,11 +3250,11 @@
       "create-table-partition-of/MEDIUM"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [
-      "blocking-partition-mutation/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM024/warning"
+     ],
+     "safe-migrate": [
+      "blocking-partition-mutation/Tier2"
      ]
     }
    }
@@ -3321,8 +3321,8 @@
      "MigrationPilot": [
       "MP043/warning"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -3334,10 +3334,10 @@
      "MigrationPilot": [
       "MP043/warning"
      ],
+     "pg-migration-lint": [],
      "safe-migrate": [
       "blocking-constraint/Tier2"
-     ],
-     "pg-migration-lint": []
+     ]
     }
    }
   },
@@ -3401,8 +3401,8 @@
       "alter-domain-validate/HIGH"
      ],
      "MigrationPilot": [],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -3412,10 +3412,10 @@
       "alter-domain-validate/HIGH"
      ],
      "MigrationPilot": [],
+     "pg-migration-lint": [],
      "safe-migrate": [
       "blocking-constraint/Tier2"
-     ],
-     "pg-migration-lint": []
+     ]
     }
    }
   },
@@ -3485,11 +3485,11 @@
       "MP021/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "require-concurrent-reindex/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM022/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-reindex/Tier2"
      ]
     },
     "slow": {
@@ -3504,11 +3504,11 @@
       "MP021/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "require-concurrent-reindex/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM022/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-reindex/Tier2"
      ]
     }
    }
@@ -3579,11 +3579,11 @@
       "MP021/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "require-concurrent-reindex/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM022/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-reindex/Tier2"
      ]
     },
     "slow": {
@@ -3598,11 +3598,11 @@
       "MP021/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "require-concurrent-reindex/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM022/error"
+     ],
+     "safe-migrate": [
+      "require-concurrent-reindex/Tier2"
      ]
     }
    }
@@ -3669,8 +3669,8 @@
      "MigrationPilot": [
       "MP047/critical"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -3683,10 +3683,10 @@
      "MigrationPilot": [
       "MP047/critical"
      ],
+     "pg-migration-lint": [],
      "safe-migrate": [
       "table-rewrite-access-method/Tier2"
-     ],
-     "pg-migration-lint": []
+     ]
     }
    }
   },
@@ -3754,8 +3754,8 @@
       "MP018/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -3769,11 +3769,11 @@
       "MP018/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "blocking-constraint/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM013/error"
+     ],
+     "safe-migrate": [
+      "blocking-constraint/Tier2"
      ]
     }
    }
@@ -3846,8 +3846,8 @@
       "MP018/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -3861,11 +3861,11 @@
       "MP018/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "blocking-constraint/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM013/error"
+     ],
+     "safe-migrate": [
+      "blocking-constraint/Tier2"
      ]
     }
    }
@@ -3934,8 +3934,8 @@
       "MP018/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -3949,11 +3949,11 @@
       "MP018/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "blocking-constraint/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM013/error"
+     ],
+     "safe-migrate": [
+      "blocking-constraint/Tier2"
      ]
     }
    }
@@ -4022,8 +4022,8 @@
       "MP018/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -4037,11 +4037,11 @@
       "MP018/warning",
       "long-lock-yes"
      ],
-     "safe-migrate": [
-      "blocking-constraint/Tier2"
-     ],
      "pg-migration-lint": [
       "PGM013/error"
+     ],
+     "safe-migrate": [
+      "blocking-constraint/Tier2"
      ]
     }
    }
@@ -4108,8 +4108,8 @@
      "MigrationPilot": [
       "MP047/critical"
      ],
-     "safe-migrate": [],
-     "pg-migration-lint": []
+     "pg-migration-lint": [],
+     "safe-migrate": []
     },
     "slow": {
      "Eugene": [
@@ -4122,10 +4122,10 @@
      "MigrationPilot": [
       "MP047/critical"
      ],
+     "pg-migration-lint": [],
      "safe-migrate": [
       "table-rewrite-access-method/Tier2"
-     ],
-     "pg-migration-lint": []
+     ]
     }
    }
   }

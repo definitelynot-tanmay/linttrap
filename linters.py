@@ -197,5 +197,6 @@ def lint_with_db(sql, port, db):
         out["pgfence"] = {f"{c['ruleId']}/{c['risk']}" for c in rs[0]["checks"]}
         m = load(run(BIN["MigrationPilot"], "analyze", f, "--format", "json", "--no-config", "--pg-version", "16", "--database-url", url), "MigrationPilot")
         out["MigrationPilot"] = mp_rules(m)
-        for t in ADAPTERS.keys() - NO_DB: out[t] = set(ADAPTERS[t](f, url)["rules_triggered"])
+        for t in ADAPTERS:
+            if t not in NO_DB: out[t] = set(ADAPTERS[t](f, url)["rules_triggered"])
     return out
