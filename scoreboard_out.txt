@@ -1,48 +1,48 @@
-seed 1: 4036 judged cases, 185 migrations, 14 always-slow / 14 schema-dependent / 19 never-slow shapes, 190s
-                                                  Squawk          Eugene         pgfence  MigrationPilot        Bytebasepg-migration-lint    safe-migrate    diesel-guard          pgsafe
-always slow: warned                                11/14           10/14           14/14           10/14            5/14           14/14           14/14           10/14           14/14
-schema-dependent: warned                            6/14            4/14           14/14           10/14            4/14            8/14            8/14            6/14           10/14
-never slow: warned anyway                           2/19            1/19            0/19            2/19            1/19            1/19            1/19            2/19            0/19
-twins told apart, with db access                   can't            8/14            0/14            0/14           can't            2/14            8/14           can't           can't
+seed 1: 4036 judged cases, 185 migrations, 14 always-slow / 14 schema-dependent / 19 never-slow shapes, 48s
+                                                     Squawk             Eugene            pgfence     MigrationPilot           Bytebase  pg-migration-lint       safe-migrate       diesel-guard             pgsafe
+always slow: warned                                   11/14              10/14              14/14              10/14               5/14              14/14              14/14              10/14              14/14
+schema-dependent: warned                               6/14               4/14              14/14              10/14               4/14               8/14               8/14               6/14              10/14
+never slow: warned anyway                              2/19               1/19               0/19               2/19               1/19               1/19               1/19               2/19               0/19
+twins told apart, with db access                      can't               8/14               0/14               0/14              can't               2/14               8/14              can't              can't
 
 NOT FULLY CAUGHT
-  always  add column +check                             no             yes             yes          partly          partly             yes             yes          partly             yes
-  always  add column +unique                           yes              no             yes              no              no             yes             yes              no             yes
-  always  add column default +references               yes             yes             yes              no             yes             yes             yes              no             yes
-  always  add column default volatile                  yes              no             yes             yes             yes             yes             yes             yes             yes
-  always  add column generated stored                  yes             yes             yes             yes              no             yes             yes             yes             yes
-  always  add column identity                          yes              no             yes              no              no             yes             yes             yes             yes
-  always  add column serial                            yes             yes             yes             yes              no             yes             yes             yes             yes
-  always  add exclusion                                 no             yes             yes             yes              no             yes             yes             yes             yes
-  always  add primary key                              yes             yes             yes             yes              no             yes             yes             yes             yes
-  always  add unique                                   yes             yes             yes             yes              no             yes             yes             yes             yes
-  always  cluster                                       no              no             yes             yes              no             yes             yes              no             yes
-  depends add column (domain)                           no              no             yes              no          partly              no              no              no              no
-  depends add column default f()                       yes              no             yes              no             yes             yes              no             yes              no
-  depends add primary key using index                   no             yes             yes             yes              no              no              no              no              no
-  depends attach default partition                      no              no             yes             yes              no             yes             yes              no             yes
-  depends attach partition                              no              no             yes             yes              no             yes             yes              no             yes
-  depends create partition of                           no              no             yes              no              no             yes              no              no              no
-  depends domain add check                             yes              no             yes             yes              no              no              no             yes             yes
-  depends domain set not null                           no              no             yes              no              no              no              no              no             yes
-  depends reindex table                                yes              no             yes             yes              no             yes             yes             yes             yes
-  depends set logged                                    no              no             yes             yes              no              no             yes              no             yes
-  depends set unlogged                                  no              no             yes             yes              no              no             yes              no             yes
+  always  add column +check                                no                yes                yes             partly             partly                yes                yes             partly                yes
+  always  add column +unique                              yes                 no                yes                 no                 no                yes                yes                 no                yes
+  always  add column default +references                  yes                yes                yes                 no                yes                yes                yes                 no                yes
+  always  add column default volatile                     yes                 no                yes                yes                yes                yes                yes                yes                yes
+  always  add column generated stored                     yes                yes                yes                yes                 no                yes                yes                yes                yes
+  always  add column identity                             yes                 no                yes                 no                 no                yes                yes                yes                yes
+  always  add column serial                               yes                yes                yes                yes                 no                yes                yes                yes                yes
+  always  add exclusion                                    no                yes                yes                yes                 no                yes                yes                yes                yes
+  always  add primary key                                 yes                yes                yes                yes                 no                yes                yes                yes                yes
+  always  add unique                                      yes                yes                yes                yes                 no                yes                yes                yes                yes
+  always  cluster                                          no                 no                yes                yes                 no                yes                yes                 no                yes
+  depends add column (domain)                              no                 no                yes                 no             partly                 no                 no                 no                 no
+  depends add column default f()                          yes                 no                yes                 no                yes                yes                 no                yes                 no
+  depends add primary key using index                      no                yes                yes                yes                 no                 no                 no                 no                 no
+  depends attach default partition                         no                 no                yes                yes                 no                yes                yes                 no                yes
+  depends attach partition                                 no                 no                yes                yes                 no                yes                yes                 no                yes
+  depends create partition of                              no                 no                yes                 no                 no                yes                 no                 no                 no
+  depends domain add check                                yes                 no                yes                yes                 no                 no                 no                yes                yes
+  depends domain set not null                              no                 no                yes                 no                 no                 no                 no                 no                yes
+  depends reindex table                                   yes                 no                yes                yes                 no                yes                yes                yes                yes
+  depends set logged                                       no                 no                yes                yes                 no                 no                yes                 no                yes
+  depends set unlogged                                     no                 no                yes                yes                 no                 no                yes                 no                yes
 
 WARNED, NEVER SLOW: {"Squawk": ["add column +references", "domain add check not valid"], "Eugene": ["add column +references"], "pgfence": [], "MigrationPilot": ["add column default stable", "add unique using index"], "Bytebase": ["add column default stable"], "pg-migration-lint": ["add column +references"], "safe-migrate": ["add column +references"], "diesel-guard": ["add column default stable", "drop column"], "pgsafe": []}
 
 TWINS TOLD APART, WITH DATABASE ACCESS (43 pairs; yes = every pair: warned on the slow twin, quiet on the fast one)
-  add column (domain)                                  yes          partly              no              no             yes
-  add column default f()                               yes              no              no              no             yes
-  add primary key using index                           no              no              no             yes              no
-  alter column type                                    yes          partly              no          partly          partly
-  attach default partition                              no              no              no              no              no
-  attach partition                                      no              no              no          partly             yes
-  create index on partitioned                           no              no              no              no          partly
-  create partition of                                   no              no              no              no          partly
-  domain add check                                     yes              no              no              no             yes
-  domain set not null                                  yes              no              no              no             yes
-  reindex table                                         no              no              no              no              no
-  set logged                                           yes              no              no              no             yes
-  set not null                                         yes              no              no             yes             yes
-  set unlogged                                         yes              no              no              no             yes
+  add column (domain)                                     yes             partly                 no                 no                yes
+  add column default f()                                  yes                 no                 no                 no                yes
+  add primary key using index                              no                 no                 no                yes                 no
+  alter column type                                       yes             partly                 no             partly             partly
+  attach default partition                                 no                 no                 no                 no                 no
+  attach partition                                         no                 no                 no             partly                yes
+  create index on partitioned                              no                 no                 no                 no             partly
+  create partition of                                      no                 no                 no                 no             partly
+  domain add check                                        yes                 no                 no                 no                yes
+  domain set not null                                     yes                 no                 no                 no                yes
+  reindex table                                            no                 no                 no                 no                 no
+  set logged                                              yes                 no                 no                 no                yes
+  set not null                                            yes                 no                 no                yes                yes
+  set unlogged                                            yes                 no                 no                 no                yes

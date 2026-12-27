@@ -62,13 +62,13 @@ if __name__ == "__main__":
                    score={t: dict(always=sum(table[s][t] == "yes" for s in always), depends=sum(table[s][t] == "yes" for s in depends), false=len(false[t]),
                                   twins=sum(v[t] == 'yes' for v in tw.values()) if t in right else None) for t in TOOLS}), open(A.out + ".json", "w"), indent=1)
     print(f"seed {A.seed}: {judged} judged cases, {len(jobs)} migrations, {len(always)} always-slow / {len(depends)} schema-dependent / {len(never)} never-slow shapes, {round(time.time()-t0)}s")
-    print(f"{'':40}" + "".join(f"{t:>16}" for t in TOOLS))
+    print(f"{'':40}" + "".join(f"{t:>19}" for t in TOOLS))
     for n, f in [("always slow: warned", lambda t: f"{sum(table[s][t]=='yes' for s in always)}/{len(always)}"), ("schema-dependent: warned", lambda t: f"{sum(table[s][t]=='yes' for s in depends)}/{len(depends)}"),
                  ("never slow: warned anyway", lambda t: f"{len(false[t])}/{len(never)}"), ("twins told apart, with db access", lambda t: f"{sum(v[t] == 'yes' for v in tw.values())}/{len(tw)}" if t in right else "can't")]:
-        print(f"{n:40}" + "".join(f"{f(t):>16}" for t in TOOLS))
+        print(f"{n:40}" + "".join(f"{f(t):>19}" for t in TOOLS))
     print("\nNOT FULLY CAUGHT")
     for s in always + depends:
-        if any(v != "yes" for v in table[s].values()): print(f"  {'always ' if s in always else 'depends'} {s:32}" + "".join(f"{table[s][t]:>16}" for t in TOOLS))
+        if any(v != "yes" for v in table[s].values()): print(f"  {'always ' if s in always else 'depends'} {s:32}" + "".join(f"{table[s][t]:>19}" for t in TOOLS))
     print("\nWARNED, NEVER SLOW:", json.dumps(false))
     print(f"\nTWINS TOLD APART, WITH DATABASE ACCESS ({len(pairs)} pairs; yes = every pair: warned on the slow twin, quiet on the fast one)")
-    for u, v in tw.items(): print(f"  {u:40}" + "".join(f"{v[t]:>16}" for t in DBT))
+    for u, v in tw.items(): print(f"  {u:40}" + "".join(f"{v[t]:>19}" for t in DBT))
