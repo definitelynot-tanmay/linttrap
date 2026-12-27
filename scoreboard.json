@@ -60,169 +60,197 @@
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "yes"
   },
   "add column +check": {
    "Squawk": "no",
    "Eugene": "yes",
    "pgfence": "yes",
-   "MigrationPilot": "partly"
+   "MigrationPilot": "partly",
+   "Bytebase": "partly"
   },
   "add column +unique": {
    "Squawk": "yes",
    "Eugene": "no",
    "pgfence": "yes",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "Bytebase": "no"
   },
   "add column default +references": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "Bytebase": "yes"
   },
   "add column default volatile": {
    "Squawk": "yes",
    "Eugene": "no",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "yes"
   },
   "add column generated stored": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "no"
   },
   "add column identity": {
    "Squawk": "yes",
    "Eugene": "no",
    "pgfence": "yes",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "Bytebase": "no"
   },
   "add column serial": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "no"
   },
   "add exclusion": {
    "Squawk": "no",
    "Eugene": "yes",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "no"
   },
   "add foreign key": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "yes"
   },
   "add primary key": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "no"
   },
   "add unique": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "no"
   },
   "cluster": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "no"
   },
   "create index": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "yes"
   },
   "add column (domain)": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "Bytebase": "partly"
   },
   "add column default f()": {
    "Squawk": "yes",
    "Eugene": "no",
    "pgfence": "yes",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "Bytebase": "yes"
   },
   "add primary key using index": {
    "Squawk": "no",
    "Eugene": "yes",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "no"
   },
   "alter column type": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "yes"
   },
   "attach default partition": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "no"
   },
   "attach partition": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "no"
   },
   "create index on partitioned": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "yes"
   },
   "create partition of": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "Bytebase": "no"
   },
   "domain add check": {
    "Squawk": "yes",
    "Eugene": "no",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "no"
   },
   "domain set not null": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
-   "MigrationPilot": "no"
+   "MigrationPilot": "no",
+   "Bytebase": "no"
   },
   "reindex table": {
    "Squawk": "yes",
    "Eugene": "no",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "no"
   },
   "set logged": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "no"
   },
   "set not null": {
    "Squawk": "yes",
    "Eugene": "yes",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "yes"
   },
   "set unlogged": {
    "Squawk": "no",
    "Eugene": "no",
    "pgfence": "yes",
-   "MigrationPilot": "yes"
+   "MigrationPilot": "yes",
+   "Bytebase": "no"
   }
  },
  "false_alarms": {
@@ -237,6 +265,9 @@
   "MigrationPilot": [
    "add column default stable",
    "add unique using index"
+  ],
+  "Bytebase": [
+   "add column default stable"
   ]
  },
  "twin_table": {
@@ -3616,6 +3647,12 @@
    "depends": 10,
    "false": 2,
    "twins": 0
+  },
+  "Bytebase": {
+   "always": 5,
+   "depends": 4,
+   "false": 1,
+   "twins": null
   }
  }
 }

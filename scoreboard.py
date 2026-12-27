@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import psycopg
 import fuzz
 from fuzz import A, explore, plan, shrink, start
-from linters import BIN, check, lint_all, lint_with_db, warns
+from linters import BIN, NO_DB, check, lint_all, lint_with_db, warns
 from space import build
 TOOLS = list(BIN); ROWS = int(os.environ.get("TWIN_ROWS", 20_000))   # verdicts were the same at 1.1M rows (checked with TWIN_ROWS)
 
@@ -52,7 +52,7 @@ if __name__ == "__main__":
     for p in pairs: uniq.setdefault((p["sql"], json.dumps(p["cause"])), p)
     pairs = list(uniq.values())
     with ThreadPoolExecutor(3) as ex: pairs = list(ex.map(twin_test, enumerate(pairs)))
-    DBT = [t for t in TOOLS if t != "Squawk"]
+    DBT = [t for t in TOOLS if t not in NO_DB]
     right = {t: [bool(p["db"]["slow"][t]) and not p["db"]["fast"][t] for p in pairs] for t in DBT}
     units = defaultdict(list)   # one unit per schema-dependent shape
     for i, p in enumerate(pairs): units[shape(p["kind"])].append(i)
@@ -64,7 +64,7 @@ if __name__ == "__main__":
     print(f"seed {A.seed}: {judged} judged cases, {len(jobs)} migrations, {len(always)} always-slow / {len(depends)} schema-dependent / {len(never)} never-slow shapes, {round(time.time()-t0)}s")
     print(f"{'':40}" + "".join(f"{t:>16}" for t in TOOLS))
     for n, f in [("always slow: warned", lambda t: f"{sum(table[s][t]=='yes' for s in always)}/{len(always)}"), ("schema-dependent: warned", lambda t: f"{sum(table[s][t]=='yes' for s in depends)}/{len(depends)}"),
-                 ("never slow: warned anyway", lambda t: f"{len(false[t])}/{len(never)}"), ("twins told apart, with db access", lambda t: f"{sum(v[t] == 'yes' for v in tw.values())}/{len(tw)}" if t in right else "no such mode")]:
+                 ("never slow: warned anyway", lambda t: f"{len(false[t])}/{len(never)}"), ("twins told apart, with db access", lambda t: f"{sum(v[t] == 'yes' for v in tw.values())}/{len(tw)}" if t in right else "can't")]:
         print(f"{n:40}" + "".join(f"{f(t):>16}" for t in TOOLS))
     print("\nNOT FULLY CAUGHT")
     for s in always + depends:

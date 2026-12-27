@@ -14,6 +14,12 @@
      "by default new constraints require a table scan and block writes to the table while that scan occurs"
     ]
    ],
+   "Bytebase": [
+    true,
+    [
+     "Adding check constraints with validation will block reads and writes. You can add check constraints not valid and then validate separately"
+    ]
+   ],
    "Eugene": [
     true,
     [
@@ -50,6 +56,14 @@
      "using 32-bit integer fields can result in hitting the max `int` limit"
     ]
    ],
+   "Bytebase": [
+    false,
+    [
+     "Column \"x\" in \"public\".\"t\" cannot have NULL value",
+     "Column \"t\".\"x\" in schema \"public\" doesn't have DEFAULT",
+     "unqualified object name: 't'"
+    ]
+   ],
    "Eugene": [
     true,
     [
@@ -83,6 +97,14 @@
      "adding a `unique` constraint requires an `access exclusive` lock which blocks reads and writes to the table while the index is built"
     ]
    ],
+   "Bytebase": [
+    false,
+    [
+     "Column \"x\" in \"public\".\"t\" cannot have NULL value",
+     "Column \"t\".\"x\" in schema \"public\" doesn't have DEFAULT",
+     "unqualified object name: 't'"
+    ]
+   ],
    "Eugene": [
     false,
     []
@@ -112,6 +134,12 @@
     true,
     [
      "adding a foreign key constraint requires a table scan and a `share row exclusive` lock on both tables, which blocks writes to each table"
+    ]
+   ],
+   "Bytebase": [
+    true,
+    [
+     "Adding column with DEFAULT will locked the whole table and rewriting each rows"
     ]
    ],
    "Eugene": [
@@ -147,6 +175,13 @@
      "adding a column with a volatile default rewrites the table under an `access exclusive` lock"
     ]
    ],
+   "Bytebase": [
+    true,
+    [
+     "Column \"t\".\"x\" in schema \"public\" has volatile DEFAULT",
+     "Adding column with DEFAULT will locked the whole table and rewriting each rows"
+    ]
+   ],
    "Eugene": [
     false,
     []
@@ -178,6 +213,14 @@
     true,
     [
      "adding a generated column rewrites the table under an `access exclusive` lock"
+    ]
+   ],
+   "Bytebase": [
+    false,
+    [
+     "Column \"x\" in \"public\".\"t\" cannot have NULL value",
+     "Column \"t\".\"x\" in schema \"public\" doesn't have DEFAULT",
+     "unqualified object name: 't'"
     ]
    ],
    "Eugene": [
@@ -215,6 +258,14 @@
      "adding a generated column rewrites the table under an `access exclusive` lock"
     ]
    ],
+   "Bytebase": [
+    false,
+    [
+     "Column \"x\" in \"public\".\"t\" cannot have NULL value",
+     "Column \"t\".\"x\" in schema \"public\" doesn't have DEFAULT",
+     "unqualified object name: 't'"
+    ]
+   ],
    "Eugene": [
     false,
     []
@@ -244,6 +295,13 @@
     true,
     [
      "adding a `serial` column rewrites the table under an `access exclusive` lock"
+    ]
+   ],
+   "Bytebase": [
+    false,
+    [
+     "Column \"x\" in \"public\".\"t\" cannot have NULL value",
+     "unqualified object name: 't'"
     ]
    ],
    "Eugene": [
@@ -279,6 +337,12 @@
     false,
     [
      "missing transaction, the migration can't be rerun if it fails part way through"
+    ]
+   ],
+   "Bytebase": [
+    false,
+    [
+     "unqualified object name: 't'"
     ]
    ],
    "Eugene": [
@@ -317,6 +381,12 @@
      "adding a foreign key constraint requires a table scan and a `share row exclusive` lock on both tables, which blocks writes to each table"
     ]
    ],
+   "Bytebase": [
+    true,
+    [
+     "Adding foreign keys with validation will block reads and writes. You can add check foreign keys not valid and then validate separately"
+    ]
+   ],
    "Eugene": [
     true,
     [
@@ -350,6 +420,13 @@
     true,
     [
      "adding a primary key constraint requires an `access exclusive` lock that will block all reads and writes to the table while the primary key index is built"
+    ]
+   ],
+   "Bytebase": [
+    false,
+    [
+     "unqualified object name: 't'",
+     "\"alter table t add primary key (id)\" may cause incompatibility with the existing data and code"
     ]
    ],
    "Eugene": [
@@ -387,6 +464,13 @@
      "adding a `unique` constraint requires an `access exclusive` lock which blocks reads and writes to the table while the index is built"
     ]
    ],
+   "Bytebase": [
+    false,
+    [
+     "unqualified object name: 't'",
+     "\"alter table t add constraint u9 unique (id)\" may cause incompatibility with the existing data and code"
+    ]
+   ],
    "Eugene": [
     true,
     [
@@ -417,6 +501,10 @@
   "fast_ms": null,
   "said": {
    "Squawk": [
+    false,
+    []
+   ],
+   "Bytebase": [
     false,
     []
    ],
@@ -451,6 +539,12 @@
     true,
     [
      "during normal index creation, table updates are blocked, but reads are still allowed"
+    ]
+   ],
+   "Bytebase": [
+    true,
+    [
+     "Creating indexes will block writes on the table, unless use CONCURRENTLY"
     ]
    ],
    "Eugene": [
@@ -488,6 +582,14 @@
      "missing `if not exists`, the migration can't be rerun if it fails part way through"
     ]
    ],
+   "Bytebase": [
+    false,
+    [
+     "Column \"x\" in \"public\".\"t\" cannot have NULL value",
+     "Column \"t\".\"x\" in schema \"public\" doesn't have DEFAULT",
+     "unqualified object name: 't'"
+    ]
+   ],
    "Eugene": [
     false,
     []
@@ -519,6 +621,13 @@
      "adding a column with a volatile default rewrites the table under an `access exclusive` lock"
     ]
    ],
+   "Bytebase": [
+    true,
+    [
+     "Column \"t\".\"x\" in schema \"public\" has volatile DEFAULT",
+     "Adding column with DEFAULT will locked the whole table and rewriting each rows"
+    ]
+   ],
    "Eugene": [
     false,
     []
@@ -548,6 +657,13 @@
     false,
     [
      "missing transaction, the migration can't be rerun if it fails part way through"
+    ]
+   ],
+   "Bytebase": [
+    false,
+    [
+     "unqualified object name: 't'",
+     "\"alter table t add constraint t_pk primary key using index t_idx\" may cause incompatibility with the existing data and code"
     ]
    ],
    "Eugene": [
@@ -585,6 +701,12 @@
      "changing a column type rewrites the table under an `access exclusive` lock"
     ]
    ],
+   "Bytebase": [
+    true,
+    [
+     "The statement \"alter table t alter column a type varchar(100)\" changes column type"
+    ]
+   ],
    "Eugene": [
     true,
     [
@@ -618,6 +740,13 @@
     false,
     [
      "missing transaction, the migration can't be rerun if it fails part way through"
+    ]
+   ],
+   "Bytebase": [
+    false,
+    [
+     "unqualified object name: 'p'",
+     "Table partition is forbidden, but \"alter table p attach partition t default\" creates"
     ]
    ],
    "Eugene": [
@@ -654,6 +783,13 @@
      "missing transaction, the migration can't be rerun if it fails part way through"
     ]
    ],
+   "Bytebase": [
+    false,
+    [
+     "unqualified object name: 'p'",
+     "Table partition is forbidden, but \"alter table p attach partition t for values from (0) to (1000000000)\" creates"
+    ]
+   ],
    "Eugene": [
     false,
     []
@@ -686,6 +822,12 @@
     true,
     [
      "during normal index creation, table updates are blocked, but reads are still allowed"
+    ]
+   ],
+   "Bytebase": [
+    true,
+    [
+     "Creating indexes will block writes on the table, unless use CONCURRENTLY"
     ]
    ],
    "Eugene": [
@@ -723,6 +865,13 @@
      "missing `if not exists`, the migration can't be rerun if it fails part way through"
     ]
    ],
+   "Bytebase": [
+    false,
+    [
+     "unqualified object name: 'p_new'",
+     "Table schema should be specified."
+    ]
+   ],
    "Eugene": [
     false,
     []
@@ -756,6 +905,10 @@
      "domains with constraints have poor support for online migrations"
     ]
    ],
+   "Bytebase": [
+    false,
+    []
+   ],
    "Eugene": [
     false,
     []
@@ -784,6 +937,10 @@
   "fast_ms": 0.2,
   "said": {
    "Squawk": [
+    false,
+    []
+   ],
+   "Bytebase": [
     false,
     []
    ],
@@ -818,6 +975,10 @@
      "reindexing a table or index without `concurrently` blocks reads and writes"
     ]
    ],
+   "Bytebase": [
+    false,
+    []
+   ],
    "Eugene": [
     false,
     []
@@ -851,6 +1012,12 @@
      "missing transaction, the migration can't be rerun if it fails part way through"
     ]
    ],
+   "Bytebase": [
+    false,
+    [
+     "unqualified object name: 't'"
+    ]
+   ],
    "Eugene": [
     false,
     []
@@ -882,6 +1049,12 @@
     true,
     [
      "setting a column `not null` blocks reads while the table is scanned"
+    ]
+   ],
+   "Bytebase": [
+    true,
+    [
+     "Setting NOT NULL will block reads and writes. You can use CHECK (\"a\" IS NOT NULL) instead"
     ]
    ],
    "Eugene": [
@@ -918,6 +1091,12 @@
     false,
     [
      "missing transaction, the migration can't be rerun if it fails part way through"
+    ]
+   ],
+   "Bytebase": [
+    false,
+    [
+     "unqualified object name: 't'"
     ]
    ],
    "Eugene": [

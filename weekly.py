@@ -1,7 +1,7 @@
 """The weekly run: install the newest release of each linter, score it on the same cases, then update history.json, the page and the README.
 usage: python3 weekly.py [--use Tool=version ...]
 If a new release can't be scored (say it has a rule linters.py doesn't know), that linter stays on its last good release and needs_you.txt says why."""
-import datetime, json, os, subprocess, sys, urllib.request
+import datetime, json, os, re, subprocess, sys, urllib.request
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 read = lambda f: json.load(open(f))
 def write(f, d): open(f, "w").write(json.dumps(d, indent=1) + "\n")
@@ -10,8 +10,10 @@ def get(url): return urllib.request.urlopen(url, timeout=60).read().decode()
 def newest():
     npm = lambda p: json.loads(get(f"https://registry.npmjs.org/{p}/latest"))["version"]
     crates = [json.loads(l) for l in get("https://index.crates.io/eu/ge/eugene").splitlines()]
+    tags = subprocess.run(["git", "ls-remote", "--tags", "https://github.com/bytebase/bytebase"], text=True, capture_output=True, check=True).stdout
+    last = lambda vs: max(vs, key=lambda v: [int(x) for x in v.split(".")])
     return {"pgfence": npm("@flvmnt%2fpgfence"), "MigrationPilot": npm("migrationpilot"), "Squawk": json.loads(get("https://pypi.org/pypi/squawk-cli/json"))["info"]["version"],
-            "Eugene": max((c["vers"] for c in crates if not c["yanked"] and "-" not in c["vers"]), key=lambda v: [int(x) for x in v.split(".")])}
+            "Eugene": last(c["vers"] for c in crates if not c["yanked"] and "-" not in c["vers"]), "Bytebase": last(re.findall(r"refs/tags/(\d+\.\d+\.\d+)$", tags, re.M))}
 
 def step(*cmd, out=None):
     """-> None if it worked, otherwise the last lines it printed"""
@@ -23,7 +25,7 @@ def step(*cmd, out=None):
 def wrong(versions):
     """Ask the installed tools themselves, so a score can't end up under the wrong version."""
     ask = lambda *cmd: subprocess.run(cmd, text=True, capture_output=True).stdout.split()[-1:]; pkg = lambda p: [read(f"tools/node_modules/{p}/package.json")["version"]]
-    have = {"pgfence": pkg("@flvmnt/pgfence"), "MigrationPilot": pkg("migrationpilot"), "Squawk": ask(".venv/bin/squawk", "--version"), "Eugene": ask("tools/cargo/bin/eugene", "--version")}
+    have = {"pgfence": pkg("@flvmnt/pgfence"), "MigrationPilot": pkg("migrationpilot"), "Squawk": ask(".venv/bin/squawk", "--version"), "Eugene": ask("tools/cargo/bin/eugene", "--version"), "Bytebase": ask("tools/bytebase/bytebase-lint", "--version")}
     bad = [f"{t} is {have[t]}, not {v}" for t, v in versions.items() if have[t] != [v]]
     return "wrong version installed: " + ", ".join(bad) if bad else None
 
@@ -38,8 +40,8 @@ def summary(D):
 
 def compare(a, b):
     """Every verdict that differs between two scoreboards."""
-    out = [dict(tool=t, change=s, was=a["table"][s][t], now=v) for s in b["table"] if s in a["table"] for t, v in b["table"][s].items() if a["table"][s][t] != v]
-    for t in b["false_alarms"]:
+    out = [dict(tool=t, change=s, was=a["table"][s][t], now=v) for s in b["table"] if s in a["table"] for t, v in b["table"][s].items() if a["table"][s].get(t, v) != v]   # a linter that is new has nothing to compare with
+    for t in a["false_alarms"]:
         x, y = set(a["false_alarms"][t]), set(b["false_alarms"][t]); out += [dict(tool=t, change=s, false_alarm=s in y) for s in sorted(x ^ y)]
     return out
 

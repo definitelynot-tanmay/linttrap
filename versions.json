@@ -2,5 +2,6 @@
  "pgfence": "0.10.0",
  "MigrationPilot": "1.6.4",
  "Squawk": "2.77.0",
- "Eugene": "0.8.5"
+ "Eugene": "0.8.5",
+ "Bytebase": "3.26.0"
 }

@@ -21,7 +21,8 @@
     "pgfence": "no",
     "MigrationPilot": "unread",
     "Squawk": "no",
-    "Eugene": "yes"
+    "Eugene": "yes",
+    "Bytebase": "no"
    }
   },
   {
@@ -36,7 +37,8 @@
     "pgfence": "yes",
     "MigrationPilot": "unread",
     "Squawk": "no",
-    "Eugene": "yes"
+    "Eugene": "yes",
+    "Bytebase": "no"
    }
   },
   {
@@ -51,7 +53,8 @@
     "pgfence": "yes",
     "MigrationPilot": "unread",
     "Squawk": "yes",
-    "Eugene": "yes"
+    "Eugene": "yes",
+    "Bytebase": "no"
    }
   },
   {
@@ -66,7 +69,8 @@
     "pgfence": "yes",
     "MigrationPilot": "unread",
     "Squawk": "no",
-    "Eugene": "no"
+    "Eugene": "no",
+    "Bytebase": "no"
    }
   },
   {
@@ -81,7 +85,8 @@
     "pgfence": "yes",
     "MigrationPilot": "unread",
     "Squawk": "no",
-    "Eugene": "no"
+    "Eugene": "no",
+    "Bytebase": "no"
    }
   },
   {
@@ -96,7 +101,8 @@
     "pgfence": "yes",
     "MigrationPilot": "no",
     "Squawk": "no",
-    "Eugene": "no"
+    "Eugene": "no",
+    "Bytebase": "no"
    }
   },
   {
@@ -111,7 +117,8 @@
     "pgfence": "unread",
     "MigrationPilot": "unread",
     "Squawk": "no",
-    "Eugene": "unread"
+    "Eugene": "unread",
+    "Bytebase": "unread"
    }
   },
   {
@@ -126,7 +133,8 @@
     "pgfence": "no",
     "MigrationPilot": "unread",
     "Squawk": "no",
-    "Eugene": "yes"
+    "Eugene": "yes",
+    "Bytebase": "no"
    }
   },
   {
@@ -141,7 +149,8 @@
     "pgfence": "no",
     "MigrationPilot": "unread",
     "Squawk": "no",
-    "Eugene": "no"
+    "Eugene": "no",
+    "Bytebase": "no"
    }
   },
   {
@@ -156,7 +165,8 @@
     "pgfence": "no",
     "MigrationPilot": "unread",
     "Squawk": "yes",
-    "Eugene": "no"
+    "Eugene": "no",
+    "Bytebase": "no"
    }
   },
   {
@@ -171,7 +181,8 @@
     "pgfence": "no",
     "MigrationPilot": "unread",
     "Squawk": "yes",
-    "Eugene": "no"
+    "Eugene": "no",
+    "Bytebase": "no"
    }
   },
   {
@@ -186,7 +197,8 @@
     "pgfence": "no",
     "MigrationPilot": "no",
     "Squawk": "no",
-    "Eugene": "no"
+    "Eugene": "no",
+    "Bytebase": "no"
    }
   }
  ]

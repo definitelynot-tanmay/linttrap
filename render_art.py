@@ -87,10 +87,11 @@ def run():   # the database under test
     ring(0, 0, 1.5, 2.9, .05, soft, (R(14), R(-10), 0))
     for a, m in ((20, frost), (150, slate), (265, soft)): ball(2.9 * math.cos(R(a)), 2.9 * math.sin(R(a)), 1.2, .28, m)
     stage((-4.2, -11.8, 6.4), (0, 0, 1.3), 48, fstop=4)
-def ask():   # four opinions on one change, lit where the linter saw it
+def ask():   # one opinion per linter on one change, lit where the linter saw it
     cells(0, 0, .02, glow, (.7, 1.3, .9), .22, .5)
-    for k, x in enumerate((-2.85, -.95, .95, 2.85)): ball(x, 1.75 - .28 * abs(x), 0, .78, soft if ASK[k] else frost); disc(x, 1.75 - .28 * abs(x), 0, .95, .1, clay, .04)
-    stage((.5, -12.9, 5.7), (.42, .7, .45), 50, fstop=2.8, focus=(0, .4, .5))
+    step = 7.6 / len(ASK)
+    for k, a in enumerate(ASK): x = (k - (len(ASK) - 1) / 2) * step; y = 1.75 - .24 * abs(x); ball(x, y, 0, step * .41, soft if a else frost); disc(x, y, 0, step * .49, .1, clay, .04)
+    stage((.5, -13.6, 6.0), (.42, .7, .45), 50, fstop=2.8, focus=(0, .4, .5))
 def shrink():   # the same example, cut down until only what matters is left
     x = -4.0
     for k, s in enumerate((2.2, 1.55, 1.08, .74, .48, .3)): box(x + s / 2, .0, 0, s, s, s, [dusk, dusk, clay, frost, soft, glow][k], .12 * s ** .6, (0, 0, R(18))); x += s * 1.12 + .28

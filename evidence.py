@@ -4,7 +4,7 @@ Writes evidence.json for the page. Stops if an example disagrees with scoreboard
 import json, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 from judge import Judge
-from linters import BIN, HEAD, eugene_rules, load, run, warns
+from linters import BIN, HEAD, bytebase, eugene_rules, load, run, warns
 from space import PLAIN
 ROWS = 1_000_000
 # shape: (statement, schema features that make it slow, features that make it fast or None, when it is slow)
@@ -47,6 +47,7 @@ def said(sql):
             hit = [(r, m) for r, m in found if warns(tool, [r])]
             out[tool] = (bool(hit or extra), list(dict.fromkeys([m for _, m in hit] or list(extra) or [m for _, m in found])))
         pick("Squawk", [(v["rule_name"], v["message"]) for v in load(run(BIN["Squawk"], "--pg-version", "16", "--reporter", "json", f), "Squawk") if v["line"] >= 2])
+        pick("Bytebase", bytebase(f)[f])
         e = load(run(BIN["Eugene"], "lint", "-a", "-f", "json", f), "Eugene"); eugene_rules(e, sql)
         pick("Eugene", [(h["id"], h["help"]) for h in e["statements"][-1]["triggered_rules"]])
         pick("pgfence", [(f"{c['ruleId']}/{c['risk']}", c["message"]) for c in load(run(BIN["pgfence"], "analyze", "--min-pg-version", "16", "--output", "json", f), "pgfence")["results"][0]["checks"]])

@@ -5,7 +5,8 @@ import json, os, subprocess, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 BIN = dict(Squawk=f"{HERE}/.venv/bin/squawk", Eugene=f"{HERE}/tools/cargo/bin/eugene", pgfence=f"{HERE}/tools/node_modules/.bin/pgfence",
-           MigrationPilot=f"{HERE}/tools/node_modules/.bin/migrationpilot")
+           MigrationPilot=f"{HERE}/tools/node_modules/.bin/migrationpilot", Bytebase=f"{HERE}/tools/bytebase/bytebase-lint")
+NO_DB = {"Squawk", "Bytebase"}   # Squawk can't connect to a database. Bytebase can, but its rules that claim blocking only look at the statement.
 ENV = {**os.environ, "DO_NOT_TRACK": "1", "PGFENCE_TELEMETRY": "0", "PGPASS": "x"}
 # Timeouts are set the way the tools recommend, so only findings about the statement itself remain.
 HEAD = "set lock_timeout='2s';\nset statement_timeout='60s';\n"
@@ -19,7 +20,10 @@ BLOCKING = dict(
          "add-column-non-constant-default add-column-stored-generated add-constraint-check-no-not-valid add-constraint-exclude add-constraint-fk-no-not-valid "
          "add-constraint-unique add-pk-using-index add-pk-without-using-index alter-column-set-not-null alter-column-type alter-domain-validate attach-partition "
          "add-constraint-not-null-no-not-valid alter-column-set-expression alter-constraint-enforced ban-alter-domain-add-constraint cluster create-index-not-concurrent create-index-partitioned-parent add-column-unresolved-custom-type create-table-partition-of reindex-non-concurrent set-logged-unlogged",
- MigrationPilot="MP001 MP002 MP003/critical MP005 MP007 MP014 MP015 MP018 MP021 MP027 MP030 MP031 MP032 MP043 MP044 MP047 MP062 MP072 MP094 MP104 long-lock-yes")
+ MigrationPilot="MP001 MP002 MP003/critical MP005 MP007 MP014 MP015 MP018 MP021 MP027 MP030 MP031 MP032 MP043 MP044 MP047 MP062 MP072 MP094 MP104 long-lock-yes",
+ # Benefit of the doubt: the type rule only speaks of "system performance". The default rule is meant for Postgres before 11, but Bytebase's own rule sets turn it on for every version.
+ Bytebase="INDEX_CREATE_CONCURRENTLY STATEMENT_ADD_FOREIGN_KEY_NOT_VALID STATEMENT_ADD_CHECK_NOT_VALID STATEMENT_DISALLOW_ADD_NOT_NULL STATEMENT_DISALLOW_ADD_COLUMN_WITH_DEFAULT "
+          "COLUMN_DEFAULT_DISALLOW_VOLATILE COLUMN_DISALLOW_CHANGE_TYPE")
 # Style, timeouts, app compatibility, data loss, or a lock the message itself calls brief. Fair advice, never scored.
 NOT_BLOCKING = dict(
  Squawk="require-lock-timeout require-statement-timeout prefer-robust-stmts prefer-text-field prefer-bigint-over-int prefer-bigint-over-smallint prefer-identity "
@@ -28,7 +32,8 @@ NOT_BLOCKING = dict(
  pgfence="add-column-constant-default add-column-inline-foreign-key/MEDIUM add-column-serial add-column-stable-default add-constraint-check-not-valid add-constraint-not-null-not-valid add-constraint-unique-using-index "
          "alter-column-default alter-column-set-not-null/LOW alter-column-type/LOW create-trigger drop-column drop-constraint drop-not-null enable-rls fk-missing-index prefer-bigint-over-int "
          "prefer-identity rename-column replica-identity-full validate-constraint add-column-constrained-domain/LOW add-column-json ban-char-field brief-access-exclusive prefer-text-field prefer-timestamptz",
- MigrationPilot="MP003/warning MP010 MP013 MP016 MP017 MP019 MP023 MP029 MP052 MP057 MP069 MP071 MP074 MP086 MP090 MP100 MP101 MP102 MP103 MP110")
+ MigrationPilot="MP003/warning MP010 MP013 MP016 MP017 MP019 MP023 MP029 MP052 MP057 MP069 MP071 MP074 MP086 MP090 MP100 MP101 MP102 MP103 MP110",
+ Bytebase="COLUMN_NO_NULL COLUMN_REQUIRE_DEFAULT NAMING_FULLY_QUALIFIED SCHEMA_BACKWARD_COMPATIBILITY STATEMENT_CREATE_SPECIFY_SCHEMA TABLE_DISALLOW_PARTITION TABLE_NO_FOREIGN_KEY STATEMENT_NON_TRANSACTIONAL")
 BLOCKING, NOT_BLOCKING = ({t: set(v.split()) for t, v in d.items()} for d in (BLOCKING, NOT_BLOCKING))
 
 def warns(tool, fired):
@@ -61,6 +66,11 @@ def mp_rules(d):
     # Its report also has a "Long lock? YES" column, sometimes next to "No violations found. Migration is safe". It gets credit for the column.
     return {f"{v['ruleId']}/{v['severity']}" for v in d["violations"]} | ({"long-lock-yes"} if any("(long-held)" in f["detail"] for f in d["riskFactors"]) else set())
 
+def bytebase(*files):
+    """-> {file: [(rule, message)] about the migration's own statement, or None if it can't read the file}"""
+    d = load(run(BIN["Bytebase"], *files), "Bytebase")
+    return {f: None if isinstance(x, dict) else [(v["rule"], v["message"]) for v in x if v["line"] >= 3] for f, x in d.items()}
+
 def lint_all(sqls):
     """Cached on disk for the versions in versions.json."""
     path = f"{HERE}/.lint_cache.json"; now = json.load(open(f"{HERE}/versions.json")); c = json.load(open(path)) if os.path.exists(path) else {}
@@ -82,6 +92,9 @@ def lint_fresh(sqls):
         back = {p: s for s, p in path.items()}; files = list(back)
         for v in load(run(BIN["Squawk"], "--pg-version", "16", "--reporter", "json", *files), "Squawk"):
             if v["line"] >= 2: out["Squawk"][back[v["file"]]].add(v["rule_name"])
+        for f, x in bytebase(*files).items():
+            if x is None: raise SystemExit(f"Bytebase can't read: {back[f]}")
+            out["Bytebase"][back[f]] = {r for r, _ in x}
         def one(s):  # pgfence too: it carries schema knowledge across files given in one call, which would leak between cases
             p = load(run(BIN["pgfence"], "analyze", "--min-pg-version", "16", "--output", "json", path[s]), "pgfence")["results"][0]["checks"]
             e = eugene_rules(load(run(BIN["Eugene"], "lint", "-a", "-f", "json", path[s]), "Eugene"), s)
@@ -97,13 +110,14 @@ def lint_one(sql, pg):
         f = f"{d}/m.sql"; open(f, "w").write(HEAD + sql + "\n")
         sq = {v["rule_name"] for v in load(run(BIN["Squawk"], "--pg-version", pg, "--reporter", "json", f), "Squawk") if v["line"] >= 2}
         p = load(run(BIN["pgfence"], "analyze", "--min-pg-version", pg, "--output", "json", f), "pgfence")
-        e = run(BIN["Eugene"], "lint", "-a", "-f", "json", f); m = run(BIN["MigrationPilot"], "analyze", f, "--format", "json", "--offline", "--no-config", "--pg-version", pg)
+        b = bytebase(f)[f]; e = run(BIN["Eugene"], "lint", "-a", "-f", "json", f); m = run(BIN["MigrationPilot"], "analyze", f, "--format", "json", "--offline", "--no-config", "--pg-version", pg)
     refused = lambda r: "syntax error" in r.stderr + r.stdout and not r.stdout.lstrip().startswith("{")
     return {"pgfence": None if "syntax error" in json.dumps(p) else {f"{c['ruleId']}/{c['risk']}" for c in p["results"][0]["checks"]}, "MigrationPilot": None if refused(m) else mp_rules(load(m, "MigrationPilot")),
-            "Squawk": None if "syntax-error" in sq else sq, "Eugene": None if refused(e) else eugene_rules(load(e, "Eugene"), sql)}
+            "Squawk": None if "syntax-error" in sq else sq, "Eugene": None if refused(e) else eugene_rules(load(e, "Eugene"), sql),
+            "Bytebase": None if b is None else {r for r, _ in b}}
 
 def lint_with_db(sql, port, db):
-    """The same tools, allowed to look at the database the migration will run on (Squawk has no such mode)."""
+    """The same tools, allowed to look at the database the migration will run on (all but NO_DB)."""
     url = f"postgresql://postgres@127.0.0.1:{port}/{db}"; out = {}
     with tempfile.TemporaryDirectory() as d:
         f, snap = f"{d}/m.sql", f"{d}/snap.json"; open(f, "w").write(HEAD + sql + "\n")
