@@ -1,4 +1,4 @@
-seed 1: 4036 judged cases, 185 migrations, 14 always-slow / 14 schema-dependent / 19 never-slow shapes, 53s
+seed 1: 4036 judged cases, 185 migrations, 14 always-slow / 14 schema-dependent / 19 never-slow shapes, 195s
                                                   Squawk          Eugene         pgfence  MigrationPilot        Bytebase
 always slow: warned                                11/14           10/14           14/14           10/14            5/14
 schema-dependent: warned                            6/14            4/14           14/14           10/14            4/14
