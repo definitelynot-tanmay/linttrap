@@ -36,5 +36,43 @@
   },
   "changes": [],
   "held": {}
+ },
+ {
+  "date": "2026-12-27",
+  "postgres": "16.16",
+  "versions": {
+   "pgfence": "0.10.0",
+   "MigrationPilot": "1.6.4",
+   "Squawk": "2.77.0",
+   "Eugene": "0.8.5"
+  },
+  "score": {
+   "pgfence": {
+    "spotted": 28,
+    "partly": 0,
+    "false_alarms": 0,
+    "twins": 0
+   },
+   "MigrationPilot": {
+    "spotted": 20,
+    "partly": 1,
+    "false_alarms": 2,
+    "twins": 0
+   },
+   "Squawk": {
+    "spotted": 17,
+    "partly": 0,
+    "false_alarms": 2,
+    "twins": null
+   },
+   "Eugene": {
+    "spotted": 14,
+    "partly": 0,
+    "false_alarms": 1,
+    "twins": 8
+   }
+  },
+  "changes": [],
+  "held": {}
  }
 ]
