@@ -1,5 +1,7 @@
 # LintTrap
 
+**[See the live scoreboard](https://definitelynot-tanmay.github.io/linttrap/)**
+
 Migration linters read a schema change and warn you if it could block your app. LintTrap checks whether they're right, by running the same change on a real PostgreSQL server.
 
 It makes up random migrations and random databases, watches what Postgres does, asks nine linters for their opinion, and shrinks every disagreement to the smallest example that still shows it.
