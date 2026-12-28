@@ -117,8 +117,6 @@ jobs:
           postgres: "18"   # the version your database runs
 ```
 
-While LintTrap is a private repository, only your own repositories can use this, after you allow it under Settings > Actions > General > Access.
-
 **How far to trust it:** `test_check.py` compares it with LintTrap's own judge on random migrations and schemas. On 3,158 cases on PostgreSQL 16, and several hundred on each of the other versions, it gave the same answer every time. It can still be wrong on real projects:
 - It doesn't know how big your tables are, so it can't say how long a block lasts.
 - A change that is quick can still wait behind a long query and make others queue up behind it. Set a `lock_timeout`.
