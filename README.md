@@ -18,7 +18,7 @@ MIT licensed. The nine linters are separate projects with their own licences and
 
 ## Scoreboard
 <!-- scores: build_page.py writes this part -->
-**22 of the 28 kinds of dangerous change it found get past at least one linter.** Last run: 27 December 2026, PostgreSQL 16.16.
+**22 of the 28 kinds of dangerous change it found get past at least one linter.** Last run: 28 December 2026, PostgreSQL 16.16.
 
 | | pgfence 0.10.0 | pgsafe 0.11.0 | pg-migration-lint 3.0.0 | safe-migrate 0.17.1 | MigrationPilot 1.6.4 | Squawk 2.77.0 | diesel-guard 0.12.0 | Eugene 0.8.5 | Bytebase 3.26.0 |
 |---|---|---|---|---|---|---|---|---|---|
